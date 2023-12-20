@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class PickupCollisions : MonoBehaviour
 {
+    //The pickup on this object
     private Pickup pickup;
     void Start()
     {

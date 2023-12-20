@@ -50,4 +50,5 @@ public class PlayerController : MonoBehaviour
     {
         moveDir = value.Get<Vector2>();
     }
+
 }

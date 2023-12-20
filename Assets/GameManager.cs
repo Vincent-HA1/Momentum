@@ -1,0 +1,55 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+    [Header("References")]
+    [SerializeField] private PickupManager pickupManager;
+    [SerializeField] private UIManager uiManager;
+    [SerializeField] private FinishZone finishZone;
+
+    /// <summary>
+    /// Indicates whether all the pickups in the stage are collected
+    /// </summary>
+    private bool allPickupsCollected = false;
+    // Start is called before the first frame update
+    void Start()
+    {
+        Initialise();
+    }
+
+    /// <summary>
+    /// Sets up the Events for Game Manager to handle the game
+    /// Pickup manager event indicates when all pickups are collected, so we set the boolean to true
+    /// Finish zone event triggers when the player enters the zone, so we run end stage to end the level if the pickups have been collected
+    /// </summary>
+    private void Initialise()
+    {
+        pickupManager.PickupsCollected += AllPickupsCollected;
+        finishZone.EnterFinishZone += EndStage;
+    }
+
+    /// <summary>
+    /// Run when all pickups have been collected
+    /// Sets the boolean to true
+    /// </summary>
+    private void AllPickupsCollected()
+    {
+        allPickupsCollected = true;
+    }
+
+    /// <summary>
+    /// Ends the level if all pickups have been collected
+    /// Run when the player enters the finish zone
+    /// </summary>
+    private void EndStage()
+    {
+        if(allPickupsCollected)
+        {
+            //the level has been completed, so show the UI
+            uiManager.ShowEndLevelText();
+        }
+
+    }
+}
