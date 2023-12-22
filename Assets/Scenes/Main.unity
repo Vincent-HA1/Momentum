@@ -5506,6 +5506,7 @@ GameObject:
   - component: {fileID: 534669905}
   - component: {fileID: 534669904}
   - component: {fileID: 534669903}
+  - component: {fileID: 534669906}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: Untagged
@@ -5571,13 +5572,26 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 534669902}
-  m_LocalRotation: {x: 0.36497167, y: 0.27781588, z: -0.1150751, w: 0.8811196}
-  m_LocalPosition: {x: -2.352, y: 4.651, z: -3.125}
+  m_LocalRotation: {x: 0.38268343, y: 0, z: 0, w: 0.92387956}
+  m_LocalPosition: {x: 0, y: 4.651, z: -2.55}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 45, y: 35, z: 0}
+  m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
+--- !u!114 &534669906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534669902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e35949ede63094288b9d38d4727d48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Player: {fileID: 1342394705}
 --- !u!1 &551526768
 GameObject:
   m_ObjectHideFlags: 0
@@ -6023,7 +6037,7 @@ GameObject:
   - component: {fileID: 1043251729}
   - component: {fileID: 1043251728}
   - component: {fileID: 1043251727}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6282,6 +6296,7 @@ GameObject:
   - component: {fileID: 1342394706}
   - component: {fileID: 1342394708}
   - component: {fileID: 1342394707}
+  - component: {fileID: 1342394709}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6361,7 +6376,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1342394701}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 9.33, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_Children: []
   m_Father: {fileID: 0}
@@ -6397,7 +6412,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30169315f5c2f8a438f9c8b87d69c20b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 6
+  speed: 7
+  airSpeed: 5
+  groundOffset: -0.14
+  playerRadius: 0.5
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 8
+  jumpForce: 0.1
+  gravityForce: -0.2
 --- !u!114 &1342394708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6429,6 +6452,19 @@ MonoBehaviour:
   m_DefaultActionMap: Movement
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 534669904}
+--- !u!114 &1342394709
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1342394701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0a49875164d5e84d9e8605cf6b9a1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  jumpPressed: 0
 --- !u!1 &1396122850
 GameObject:
   m_ObjectHideFlags: 0
