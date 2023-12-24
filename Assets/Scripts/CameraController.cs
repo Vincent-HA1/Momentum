@@ -5,6 +5,7 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     [SerializeField] private Transform Player;
+    [SerializeField] private float heightFromPlayer = 6;
     private Vector3 offset;
     // Start is called before the first frame update
     void Start()
@@ -13,11 +14,11 @@ public class CameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// Set offset to be the position of the camera at the start 
+    /// Set the offset using the height specified to be a set distance above and behind the player
     /// </summary>
     void InitialiseCamera()
     {
-        offset = transform.position;
+        offset = new Vector3(0, heightFromPlayer, -heightFromPlayer + 1.5f); 
     }
 
     // Update is called once per frame

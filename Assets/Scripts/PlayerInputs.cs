@@ -14,7 +14,6 @@ public class PlayerInputs : MonoBehaviour
     /// </summary>
     public Vector2 moveDir { get; private set; }
     private PlayerInput inputHandler;
-
     // Start is called before the first frame update
     void Start()
     {
@@ -34,9 +33,9 @@ public class PlayerInputs : MonoBehaviour
     /// Assigns the move Dir to the input from the player
     /// </summary>
     /// <param name="value"> The input value from the input system for this action</param>
-    void OnMove(InputValue value)
+    public void OnMove(InputAction.CallbackContext context)
     {
-        moveDir = value.Get<Vector2>();
+        moveDir = context.ReadValue<Vector2>();
     }
 
     /// <summary>
@@ -44,9 +43,12 @@ public class PlayerInputs : MonoBehaviour
     /// Assigns the jumpPressed bool to the pressed value from the input (for the jump button)
     /// </summary>
     /// <param name="value">The input value from the input system for this action</param>
-    void OnJump(InputValue value)
+    public void OnJump(InputAction.CallbackContext context)
     {
-        jumpPressed = value.isPressed;
+        if(context.started)
+        {
+            jumpPressed = true;
+        }
     }
 
 }

@@ -7,13 +7,13 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Attributes")]
     [Tooltip("The player's speed when moving on the ground")]
-    [SerializeField] private float speed = 5;
-    [Tooltip("The player's speed when moving in the air")]
-    [SerializeField] private float airSpeed = 3;
+    [SerializeField] private float movementSpeed = 8;
+    [Tooltip("How fast the player can change direction in the air")]
+    [SerializeField] private float aerialDirectionChangeSpeed = 3;
     [Tooltip("The offset from the player's position to the ground")]
-    [SerializeField] private float groundOffset = -0.14f;
+    [SerializeField] private float groundOffset = -0.5f;
     [Tooltip("The radius of the grounded check. Should match the radius of the CharacterController on the Player")]
-    [SerializeField] private float playerRadius = 0.5f;
+    [SerializeField] private float playerRadius = 0.1f;
     [Tooltip("The layers that count as ground")]
     [SerializeField] private LayerMask groundLayers;
     [Tooltip("How high the player's jump goes")]
@@ -32,6 +32,11 @@ public class PlayerController : MonoBehaviour
     private bool hasJumped = false;
     private bool isFalling = false;
     private bool storingJump = false;
+    private Vector2 lastMovementDir;
+    private Vector2 startingMovementDir;
+    private Vector2 movementDirection;
+    private float changingAerialDirLerp = 0;
+    private bool changingAerialDir = false;
     private float verticalVelocity = 0;
     private float jumpBuffer = 0;
     private float timeSinceBeingOnLedge = 0;
@@ -64,19 +69,58 @@ public class PlayerController : MonoBehaviour
     private void Move()
     {
         JumpAndSetVerticalVelocity();
-        Vector3 movement = new Vector3(playerInput.moveDir.x, 0, playerInput.moveDir.y);
-        //move by air or ground speed depending on whether the player is in the air or ground
-        if (!isGrounded)
-        {
-            playerController.Move(movement.normalized * airSpeed * Time.deltaTime);
-        }
-        else
-        {
-            playerController.Move(movement.normalized * speed * Time.deltaTime);
-        }
+        SetMovementDirection();
+        Vector3 movement = new Vector3(movementDirection.x, 0, movementDirection.y);
+        playerController.Move(movement * movementSpeed * Time.deltaTime); 
         //move player vertically
         float verticalMovement = verticalVelocity * Time.deltaTime + gravityForce * Time.deltaTime * Time.deltaTime;
         playerController.Move(new Vector3(0, verticalMovement, 0));
+    }
+
+    /// <summary>
+    /// Sets the movement direction of the player.
+    /// Handles setting the movement direction specifically when the player is in the air
+    /// Makes it so the change in movement direction in the air is gradual, meaning the player cannot instantly switch directions
+    /// </summary>
+    private void SetMovementDirection()
+    {
+        //if on the ground, set the movement direction instantly.
+        if (isGrounded)
+        {
+            movementDirection = playerInput.moveDir;
+            changingAerialDirLerp = 0;
+            changingAerialDir = false;
+        }
+        else if(playerInput.moveDir!= movementDirection)
+        {
+            if (changingAerialDir && playerInput.moveDir==lastMovementDir)
+            {
+                //if we have finished changing direction, stop lerping
+                if(changingAerialDirLerp >= 1)
+                {
+                    changingAerialDir = false;
+                    changingAerialDirLerp = 0;
+                }
+                else
+                {
+                    //if the direction has changed, the moveDir should slowly transition to the new one 
+                    movementDirection = Vector3.Lerp(startingMovementDir, playerInput.moveDir, changingAerialDirLerp);
+                    changingAerialDirLerp += aerialDirectionChangeSpeed * Time.deltaTime;
+                }
+
+            }
+            else
+            {
+                changingAerialDirLerp = 0;
+                //if the direction has changed, the moveDir should slowly transition to the new one 
+                startingMovementDir = movementDirection;
+                movementDirection = Vector3.Lerp(startingMovementDir, playerInput.moveDir, changingAerialDirLerp);
+                lastMovementDir = playerInput.moveDir;
+                changingAerialDirLerp += aerialDirectionChangeSpeed * Time.deltaTime;
+                changingAerialDir = true;
+            }
+
+        }
     }
 
     /// <summary>
@@ -104,9 +148,10 @@ public class PlayerController : MonoBehaviour
                 isFalling = false;
                 hasJumped = false;
             }
+            //if the player has pressed jump or the jump input is being stored
             if (playerInput.jumpPressed|| storingJump)
             {
-                //set velocity and set hasJumped to true and reset the two jumping variables
+                //jump
                 verticalVelocity = jumpForce;
                 hasJumped = true;
                 storingJump = false;
@@ -121,7 +166,7 @@ public class PlayerController : MonoBehaviour
                 timeSinceBeingOnLedge = coyoteTime;
                 isFalling = true;
             }
-            verticalVelocity = Mathf.Max(_maxNegativeVerticalVelocity, verticalVelocity + gravityForce * Time.deltaTime);//gravityForce * Time.deltaTime;//
+            verticalVelocity = Mathf.Max(_maxNegativeVerticalVelocity, verticalVelocity + gravityForce * Time.deltaTime);
         }
         //If the jump buffer has run out, no longer store the jump input
         if(jumpBuffer<=0)
@@ -136,10 +181,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void CheckForGround()
     {
-        Debug.DrawLine(transform.position, transform.position + new Vector3(0, 1, 0), Color.red, 10);
         Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
         isGrounded = Physics.CheckSphere(positionToCheck, playerRadius, groundLayers, QueryTriggerInteraction.Ignore);
     }
-
-
 }

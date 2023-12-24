@@ -8,7 +8,7 @@
                 {
                     "name": "Move",
                     "type": "Value",
-                    "id": "9ec5c0d8-2f63-448b-92cd-bd136a28e14e",
+                    "id": "8e4d5c7a-fd5f-4ace-8b3b-7313f526e3aa",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": ""
@@ -25,8 +25,8 @@
             "bindings": [
                 {
                     "name": "WASD",
-                    "id": "edb2efb9-a629-42dc-a970-57eb23a9eadb",
-                    "path": "2DVector(mode=1)",
+                    "id": "a0718624-4b60-40f3-9104-8f44d1245795",
+                    "path": "CustomVector2",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -35,45 +35,45 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
-                    "id": "31367b37-76d5-4be2-b202-62966233e3e8",
+                    "name": "Up",
+                    "id": "92d27c70-b3dc-4cd8-837c-5f76b46fddd6",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard",
+                    "groups": "",
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
-                    "id": "4735342b-5f88-484c-908c-948a25f98207",
+                    "name": "Down",
+                    "id": "78db83db-fe3f-4d30-b5fb-cccac44c990e",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard",
+                    "groups": "",
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "left",
-                    "id": "40c423d8-1cb8-4a3b-8e35-a389cf30bced",
+                    "name": "Left",
+                    "id": "b01a630b-d56e-48ff-88f2-6ea4f3bbb2eb",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard",
+                    "groups": "",
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "right",
-                    "id": "7e6ed277-2f76-43f3-84aa-aad97f5f5301",
+                    "name": "Right",
+                    "id": "6dea63c8-8b69-447c-bb64-b64e2e6074be",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
-                    "groups": "Keyboard",
+                    "groups": "",
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
@@ -81,10 +81,10 @@
                 {
                     "name": "",
                     "id": "1de8a014-2c29-4584-a1a1-029bdd777275",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/l",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": "Keyboard",
                     "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
