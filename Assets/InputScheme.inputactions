@@ -2,7 +2,7 @@
     "name": "InputScheme",
     "maps": [
         {
-            "name": "Movement",
+            "name": "Player",
             "id": "9fa97405-c7bc-4a80-a560-e0c346b3eda1",
             "actions": [
                 {
@@ -17,6 +17,14 @@
                     "name": "Jump",
                     "type": "Button",
                     "id": "2497b8df-4258-4724-b4f1-1cfc597adf5c",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
+                },
+                {
+                    "name": "StoreMomentum",
+                    "type": "Value",
+                    "id": "4bdc64bd-5b28-45ff-b1a6-fd60c0e65710",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": ""
@@ -86,6 +94,17 @@
                     "processors": "",
                     "groups": "Keyboard",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f1a5f497-80da-48ee-9f56-c2290d191e45",
+                    "path": "<Keyboard>/k",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "StoreMomentum",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

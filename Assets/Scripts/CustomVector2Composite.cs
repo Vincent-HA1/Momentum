@@ -45,7 +45,7 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
     private bool upPressedBefore;
     private bool downPressedBefore;
     private bool leftPressedBefore;
-    private bool rightPressedBedore;
+    private bool rightPressedBefore;
     private float upPressedTime;
     private float downPressedTime;
     private float leftPressedTime;
@@ -74,7 +74,12 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
         if (upIsPressed && !upPressedBefore) upPressedTime = Time.time;
         if (downIsPressed && !downPressedBefore) downPressedTime = Time.time;
         if (leftIsPressed && !leftPressedBefore) leftPressedTime = Time.time;
-        if (rightIsPressed && !rightPressedBedore) rightPressedTime = Time.time;
+        if (rightIsPressed && !rightPressedBefore) rightPressedTime = Time.time;
+
+        upPressedBefore = upIsPressed;
+        downPressedBefore = downIsPressed;
+        rightPressedBefore = rightIsPressed;
+        leftPressedBefore = leftIsPressed;
 
         if (rightIsPressed && leftIsPressed)
         {
@@ -99,11 +104,6 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
                 upIsPressed = false;
             }
         }
-
-        upPressedBefore = upIsPressed;
-        downPressedBefore = downIsPressed;
-        rightPressedBedore = rightIsPressed;
-        leftPressedBefore = leftIsPressed;
 
 
         return DpadControl.MakeDpadVector(upIsPressed, downIsPressed, leftIsPressed, rightIsPressed, mode == Vector2Composite.Mode.DigitalNormalized);
