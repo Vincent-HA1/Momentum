@@ -11,9 +11,9 @@ public class PlayerController : MonoBehaviour
     [Tooltip("How fast the player can change direction in the air")]
     [SerializeField] private float aerialDirectionChangeSpeed = 3;
     [Tooltip("How high the player's jump goes")]
-    [SerializeField] private float jumpForce = 12;
+    [SerializeField] private float jumpForce = 15;
     [Tooltip("How strong gravity is for the player")]
-    [SerializeField] private float gravityForce = -30;
+    [SerializeField] private float gravityForce = -40;
     [Tooltip("The offset from the player's position to the ground")]
     [SerializeField] private float groundOffset = -0.5f;
     [Tooltip("The radius of the grounded check.")]

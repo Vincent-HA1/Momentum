@@ -19,7 +19,7 @@
                     "id": "2497b8df-4258-4724-b4f1-1cfc597adf5c",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "Tap"
                 },
                 {
                     "name": "StoreMomentum",
