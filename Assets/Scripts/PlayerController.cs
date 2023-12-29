@@ -29,14 +29,11 @@ public class PlayerController : MonoBehaviour
     [Tooltip("The rate at which the momentum force reduces. Higher values reduce it faster")]
     [SerializeField] private float momentumFallOff = 1.5f;
 
-    [Header("References")]
-    [SerializeField] private ParticleSystem particleEffect;
-    [SerializeField] private ParticleSystem particleEffect2;
-
     private CharacterController playerController;
     private PlayerInputs playerInput; //gets the inputs from the player 
+    private MomentumController momentumController;
 
-    private bool isGrounded = false;
+    public bool isGrounded { get; private set; } = false;
     private bool hasJumped = false;
     private bool isFalling = false;
     private bool storingJump = false;
@@ -52,10 +49,6 @@ public class PlayerController : MonoBehaviour
     private float jumpBuffer = 0;
     private float timeSinceBeingOnLedge = 0;
     private float _maxNegativeVerticalVelocity = -15f;
-    private bool usedMomentumCharge = false;
-    private Vector2 lastGroundMoveDir;
-    private float _groundDirBufferTime = 0.1f;
-    private float timeLastGroundDirStored;
     // Start is called before the first frame update
     void Start()
     {
@@ -68,6 +61,8 @@ public class PlayerController : MonoBehaviour
     {
         playerController = GetComponent<CharacterController>();
         playerInput = GetComponent<PlayerInputs>();
+        momentumController = GetComponent<MomentumController>();
+        momentumController.OnMomentumReleased += SetMomentum;
     }
 
     // Update is called once per frame
@@ -83,7 +78,6 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void Move()
     {
-        StoreMomentum();
         JumpAndSetVerticalVelocity();
         SetMovementDirection();
         float verticalMovement = verticalVelocity * Time.deltaTime + gravityForce * Time.deltaTime * Time.deltaTime;
@@ -95,93 +89,18 @@ public class PlayerController : MonoBehaviour
     }
     
     /// <summary>
-    /// Plays the various effects for storing momentum and enables momentum storing when the player has landed on the ground
-    /// When the player has released the momentum button, checks to see if they can release momentum
+    /// Sets the momentum force that will be used to move the player
+    /// Receives an initial vector and multiplies it by the multiplier.
+    /// If on the ground, also multiply it by the movement speed (to make the force larger)
     /// </summary>
-    private void StoreMomentum()
+    /// <param name="momentum">Momentum direction passed in from the MomentumController</param>
+    private void SetMomentum(Vector3 momentum)
     {
-        //Enable charging when back on the ground
+        storedMomentum = momentum * momentumMultiplier;
         if (isGrounded)
         {
-            usedMomentumCharge = false;
-            playerInput.EnableStoring();
+            storedMomentum *= movementSpeed/1.5f;
         }
-        if (!usedMomentumCharge)
-        {
-            //Play the relevant effects for each stage of storing momentum
-            if(playerInput.storedMomentum)
-            {
-                PlayStoredEffect();
-            }
-            else if(playerInput.startedStoringMomentum)
-            {
-                PlayStoringEffect();
-            }
-            else
-            {
-                StopAllEffects();
-            }
-            //Release momentum when the player has let go of the button
-            if (playerInput.releaseStoredMomentum)
-            {
-                ReleaseMomentum();
-            }
-        }
-
-    }
-
-    /// <summary>
-    /// Plays the relevant particle effect for storing momentum
-    /// </summary>
-    private void PlayStoringEffect()
-    {
-        if (!particleEffect.isPlaying)
-        {
-            particleEffect.time = 0;
-            particleEffect.Play();
-        }
-    }
-
-    /// <summary>
-    /// Plays the relevant particle effect for when momentum stored
-    /// </summary>
-    private void PlayStoredEffect()
-    {
-        if (!particleEffect2.isPlaying)
-        {
-            StopAllEffects();
-            particleEffect2.time = 0;
-            particleEffect2.Play();
-        }
-    }
-
-    private void StopAllEffects()
-    {
-        particleEffect.Clear();
-        particleEffect.Stop();
-        particleEffect2.Clear();
-        particleEffect2.Stop();
-    }
-
-    /// <summary>
-    /// Release the momentum stored. If in the air, reverse the velocity of the player and use that as the momentum
-    /// If on the ground, use the last ground direction to create the momentum force. 
-    /// Stored momentum is used to move the player
-    /// </summary>
-    private void ReleaseMomentum()
-    {
-        if (isGrounded)
-        {
-            storedMomentum = new Vector3(-lastGroundMoveDir.x, 0, -lastGroundMoveDir.y) * movementSpeed * momentumMultiplier/1.5f;
-        }
-        else
-        {
-            storedMomentum = (-playerController.velocity) * momentumMultiplier;
-        }
-        //Prevent further storing momentum until the player has landed
-        playerInput.releaseStoredMomentum = false;
-        usedMomentumCharge = true;
-        playerInput.DisableStoring();
     }
 
     /// <summary>
@@ -212,7 +131,6 @@ public class PlayerController : MonoBehaviour
     /// Sets the movement direction of the player.
     /// Handles setting the movement direction in the air
     /// Makes it so the change in movement direction in the air is gradual, meaning the player cannot instantly switch directions
-    /// Also stores the last direction the player has moved on the ground in a buffer to use for momentum
     /// </summary>
     private void SetMovementDirection()
     {
@@ -220,12 +138,6 @@ public class PlayerController : MonoBehaviour
         if (isGrounded)
         {
             movementDirection = playerInput.moveDir;
-            //store the last ground direction that is not 0 in a buffer. This is so that storing momentum on the ground is easier to execute (as on the ground stopping is instant)
-            if (playerInput.moveDir != Vector2.zero||playerInput.moveDir == Vector2.zero && Time.time - timeLastGroundDirStored > _groundDirBufferTime)
-            {
-                lastGroundMoveDir = playerInput.moveDir;
-                timeLastGroundDirStored = Time.time;
-            }
             changingAerialDirLerp = 0;
             changingAerialDir = false;
         }
@@ -311,7 +223,6 @@ public class PlayerController : MonoBehaviour
         {
             storingJump = false;
         }
-        playerInput.jumpPressed = false;
     }
 
     /// <summary>
