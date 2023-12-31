@@ -20,29 +20,36 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float groundCheckRadius = 0.1f;
     [Tooltip("The layers that count as ground")]
     [SerializeField] private LayerMask groundLayers;
-    [Tooltip("How long the jump input is stored (make larger for more lenient jumping)")]
+    [Tooltip("The layers that count as walls")]
+    [SerializeField] private LayerMask wallLayers;
+    [Tooltip("How long the jump input is stored (make larger for more lenient jumping timing)")]
     [SerializeField] private float jumpBufferSize = 0.15f;
-    [Tooltip("How long the player is allowed to jump after going off a ledge")]
+    [Tooltip("How long the player is allowed to jump after going off a ledge. Increase for more leniency")]
     [SerializeField] private float coyoteTime = 0.05f;
     [Tooltip("The strength of the momentum effect. Larger values increase the force")]
     [SerializeField] private float momentumMultiplier = 4;
-    [Tooltip("The rate at which the momentum force reduces. Higher values reduce it faster")]
-    [SerializeField] private float momentumFallOff = 1.5f;
+    [Tooltip("The rate at which forces reduce on the player. Higher values reduce it faster")]
+    [SerializeField] private float forceFallOffSpeed = 1.5f;
+    [Tooltip("The speed at which the player slides down the wall. Larger values make the player slide down faster")]
+    [SerializeField] private float wallSlideSpeed = 3;
+    [Tooltip("The strength of the player wall jump. Increase to make the wall jump larger")]
+    [SerializeField] private float wallJumpForce = 13;
 
     private CharacterController playerController;
     private PlayerInputs playerInput; //gets the inputs from the player 
     private MomentumController momentumController;
 
     public bool isGrounded { get; private set; } = false;
+    private bool isOnWall = false;
     private bool hasJumped = false;
     private bool isFalling = false;
     private bool storingJump = false;
     private Vector2 lastMovementDir;
-    private Vector2 startingMovementDir;
+    private Vector2 oldMovementDirection;
     private Vector2 movementDirection;
-    private Vector3 momentumToMove;
-    private Vector3 storedMomentum;
-    private float momentumLerp;
+    private Vector3 forceToMoveBy;
+    private Vector3 forceAppliedToPlayer;
+    private float forceLerp;
     private float changingAerialDirLerp = 0;
     private bool changingAerialDir = false;
     private float verticalVelocity = 0;
@@ -56,72 +63,76 @@ public class PlayerController : MonoBehaviour
     }
     /// <summary>
     /// Initialise the player and get their components
+    /// Binds AddMomentumToPlayer function to momentum released event to receive the momentum force when the momentum button is released
     /// </summary>
     private void InitialisePlayer()
     {
         playerController = GetComponent<CharacterController>();
         playerInput = GetComponent<PlayerInputs>();
         momentumController = GetComponent<MomentumController>();
-        momentumController.OnMomentumReleased += SetMomentum;
+        momentumController.OnMomentumReleased += AddMomentumToPlayer;
     }
 
     // Update is called once per frame
     void Update()
     {
         CheckForGround();
+        CheckForWall();
         Move();
     }
 
     /// <summary>
     /// Moves the player using the character controller based on the move direction from the player input
-    /// Also applies the vertical velocity from the JumpAndSetVerticalVelocity function to the player
+    /// Also applies all other forces stored to the player such as the vertical velocity and momentum forces
     /// </summary>
     private void Move()
     {
         JumpAndSetVerticalVelocity();
         SetMovementDirection();
+        WallJump();
         float verticalMovement = verticalVelocity * Time.deltaTime + gravityForce * Time.deltaTime * Time.deltaTime;
         Vector3 nonVerticalMovement = new Vector3(movementDirection.x, 0, movementDirection.y) * movementSpeed * Time.deltaTime;
         //create a new vector that combines vertical and non vertical movement. 
         Vector3 movement = new Vector3(nonVerticalMovement.x, verticalMovement, nonVerticalMovement.z);
         playerController.Move(movement);
-        MoveWithMomentum();
+        MoveWithOtherForces();
+        playerInput.jumpPressed = false;
     }
     
     /// <summary>
-    /// Sets the momentum force that will be used to move the player
+    /// Sets a new force that moves the player from the momentum stored
     /// Receives an initial vector and multiplies it by the multiplier.
     /// If on the ground, also multiply it by the movement speed (to make the force larger)
     /// </summary>
     /// <param name="momentum">Momentum direction passed in from the MomentumController</param>
-    private void SetMomentum(Vector3 momentum)
+    private void AddMomentumToPlayer(Vector3 momentum)
     {
-        storedMomentum = momentum * momentumMultiplier;
+        forceAppliedToPlayer = momentum * momentumMultiplier;
         if (isGrounded)
         {
-            storedMomentum *= movementSpeed/1.5f;
+            forceAppliedToPlayer *= movementSpeed / 1.5f;
         }
     }
 
     /// <summary>
-    /// Moves the player by the momentum vector and sets the momentum Vector to lerp slowly to 0
-    /// This is only when there is momentum stored
+    /// Moves the player by any other forces applied to them. For example, the momentum forces, or a wall jump
+    /// This force reduces over time through a lerp until it reaches zero. 
     /// </summary>
-    private void MoveWithMomentum()
+    private void MoveWithOtherForces()
     {
-        if (storedMomentum != Vector3.zero)
+        if (forceAppliedToPlayer != Vector3.zero)
         {
-            if (momentumLerp < 1)
+            if (forceLerp < 1)
             {
-                momentumToMove = Vector3.Lerp(storedMomentum, Vector3.zero, momentumLerp);
-                playerController.Move(momentumToMove * Time.deltaTime);
-                momentumLerp += Time.deltaTime * momentumFallOff;
+                forceToMoveBy = Vector3.Lerp(forceAppliedToPlayer, Vector3.zero, forceLerp);
+                playerController.Move(forceToMoveBy * Time.deltaTime);
+                forceLerp += Time.deltaTime * forceFallOffSpeed; 
             }
             else
             {
-                momentumLerp = 0;
-                storedMomentum = Vector3.zero;
-                momentumToMove = Vector3.zero;
+                forceLerp = 0; 
+                forceAppliedToPlayer = Vector3.zero; 
+                forceToMoveBy = Vector3.zero;
             }
         }
 
@@ -141,12 +152,12 @@ public class PlayerController : MonoBehaviour
             changingAerialDirLerp = 0;
             changingAerialDir = false;
         }
-        else if(playerInput.moveDir!= movementDirection)
+        else if (playerInput.moveDir != movementDirection)
         {
-            if (changingAerialDir && playerInput.moveDir==lastMovementDir)
+            if (changingAerialDir && playerInput.moveDir == lastMovementDir)
             {
                 //if we have finished changing direction, stop lerping
-                if(changingAerialDirLerp >= 1)
+                if (changingAerialDirLerp >= 1)
                 {
                     changingAerialDir = false;
                     changingAerialDirLerp = 0;
@@ -154,8 +165,8 @@ public class PlayerController : MonoBehaviour
                 else
                 {
                     //if the direction has changed, the moveDir should slowly transition to the new one 
-                    movementDirection = Vector3.Lerp(startingMovementDir, playerInput.moveDir, changingAerialDirLerp);
-                    changingAerialDirLerp += aerialDirectionChangeSpeed * Time.deltaTime; 
+                    movementDirection = Vector3.Lerp(oldMovementDirection, playerInput.moveDir, changingAerialDirLerp);
+                    changingAerialDirLerp += aerialDirectionChangeSpeed * Time.deltaTime;
                 }
 
             }
@@ -163,14 +174,13 @@ public class PlayerController : MonoBehaviour
             {
                 changingAerialDirLerp = 0;
                 //if the direction has changed, the moveDir should slowly transition to the new one 
-                startingMovementDir = movementDirection;
-                movementDirection = Vector3.Lerp(startingMovementDir, playerInput.moveDir, changingAerialDirLerp);
+                oldMovementDirection = movementDirection;
                 lastMovementDir = playerInput.moveDir;
-                changingAerialDirLerp += changingAerialDirLerp += aerialDirectionChangeSpeed * Time.deltaTime; 
                 changingAerialDir = true;
             }
 
         }
+
     }
 
     /// <summary>
@@ -216,12 +226,42 @@ public class PlayerController : MonoBehaviour
                 timeSinceBeingOnLedge = coyoteTime;
                 isFalling = true;
             }
-            verticalVelocity = Mathf.Max(_maxNegativeVerticalVelocity, verticalVelocity + gravityForce * Time.deltaTime);
+            //if on a wall, limits the negative vertical velocity to the wallslide speed, otherwise use the maxNegative vertical velocity constant
+            if (isOnWall)
+            {
+                verticalVelocity = Mathf.Max(-wallSlideSpeed, verticalVelocity + gravityForce * Time.deltaTime); 
+
+            }
+            else
+            {
+                verticalVelocity = Mathf.Max(_maxNegativeVerticalVelocity, verticalVelocity + gravityForce * Time.deltaTime);
+            }
         }
         //If the jump buffer has run out, no longer store the jump input
         if(jumpBuffer<=0)
         {
             storingJump = false;
+        }
+    }
+    /// <summary>
+    /// If the player is on a wall and they have pressed jump, make the player walljump
+    /// Applies a force to the player opposite to the wall they are touching
+    /// </summary>
+    private void WallJump()
+    {
+        //Check if the player is in the air and on a wall
+        if(!isGrounded && isOnWall)
+        {
+            if (playerInput.jumpPressed)
+            {
+                verticalVelocity = wallJumpForce;
+                forceAppliedToPlayer = GetDirectionFromWallToPlayer() * wallJumpForce;
+                forceLerp = 0; //reset forceLerp because we're applying a new force to the player
+                //Make the player have no movement direction when they wall jump to prevent previous movement directions messing with the wall jump
+                //Sets the changingAerialDir to false because the player is moving in a new direction (so ignore any old transitions to other directions)
+                movementDirection = new Vector2(0, 0);
+                changingAerialDir = false;
+            }
         }
     }
 
@@ -232,6 +272,27 @@ public class PlayerController : MonoBehaviour
     {
         Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
         isGrounded = Physics.CheckSphere(positionToCheck, groundCheckRadius, groundLayers, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Checks if the player is on a wall
+    /// </summary>
+    private void CheckForWall()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        isOnWall = Physics.CheckSphere(positionToCheck, playerController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Finds where the wall is in relation to the player (e.g. to the right of the player, to the left of the player).
+    /// This is used to determine the direction of the walljump
+    /// </summary>
+    /// <returns>A normalised vector which shows the direction from the wall to the player</returns>
+    private Vector3 GetDirectionFromWallToPlayer()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        Collider[] colliders = Physics.OverlapSphere(positionToCheck, playerController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+        return (positionToCheck - colliders[0].ClosestPoint(positionToCheck)).normalized;
     }
 
 }

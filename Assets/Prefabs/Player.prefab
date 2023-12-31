@@ -5479,11 +5479,16 @@ MonoBehaviour:
   groundCheckRadius: 0.1
   groundLayers:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 136
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
   jumpBufferSize: 0.15
   coyoteTime: 0.05
   momentumMultiplier: 4
-  momentumFallOff: 1.5
+  forceFallOffSpeed: 1.5
+  wallSlideSpeed: 3
+  wallJumpForce: 13
 --- !u!114 &7171989417446411265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5511,6 +5516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0a49875164d5e84d9e8605cf6b9a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  jumpPressed: 0
 --- !u!1 &7171989417616032049
 GameObject:
   m_ObjectHideFlags: 0

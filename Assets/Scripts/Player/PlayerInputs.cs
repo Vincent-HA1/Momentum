@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerInputs : MonoBehaviour
 {
     public bool storeMomentumPressed { get; private set; }
-    public bool jumpPressed { get; private set; }
+    public bool jumpPressed;
     public Vector2 moveDir { get; private set; }
     private PlayerInput inputHandler;
     // Start is called before the first frame update
