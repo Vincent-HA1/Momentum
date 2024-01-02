@@ -358,7 +358,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1065
+  m_VersionIndex: 1104
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -462,6 +462,7 @@ GameObject:
   - component: {fileID: 7171989416622919868}
   - component: {fileID: 7171989416622919870}
   - component: {fileID: 7171989416622919869}
+  - component: {fileID: 2129300050}
   m_Layer: 0
   m_Name: Ring
   m_TagString: Untagged
@@ -5247,8 +5248,8 @@ ParticleSystemRenderer:
   m_Flip: {x: 0, y: 0, z: 0}
   m_UseCustomVertexStreams: 0
   m_EnableGPUInstancing: 1
-  m_ApplyActiveColorSpace: 1
-  m_AllowRoll: 1
+  m_ApplyActiveColorSpace: 0
+  m_AllowRoll: 0
   m_FreeformStretching: 0
   m_RotateWithStretchDirection: 1
   m_VertexStreams: 00010304
@@ -5257,6 +5258,18 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
+--- !u!114 &2129300050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7171989416622919867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6abe1bf6cd7614bbb2c0d7a9fa6874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7171989417446411272
 GameObject:
   m_ObjectHideFlags: 0
@@ -5274,6 +5287,7 @@ GameObject:
   - component: {fileID: 7171989417446411274}
   - component: {fileID: 7171989417446411265}
   - component: {fileID: 7171989417446411273}
+  - component: {fileID: 1342382700}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -5477,12 +5491,16 @@ MonoBehaviour:
   gravityForce: -40
   groundOffset: -0.5
   groundCheckRadius: 0.1
+  poleCheckRadius: 0.8
   groundLayers:
     serializedVersion: 2
     m_Bits: 136
   wallLayers:
     serializedVersion: 2
     m_Bits: 128
+  poleLayers:
+    serializedVersion: 2
+    m_Bits: 512
   jumpBufferSize: 0.15
   coyoteTime: 0.05
   momentumMultiplier: 4
@@ -5517,6 +5535,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jumpPressed: 0
+--- !u!114 &1342382700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7171989417446411272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdc8467c7f5b0f74fa0405d98cae4158, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  poleLayers:
+    serializedVersion: 2
+    m_Bits: 512
 --- !u!1 &7171989417616032049
 GameObject:
   m_ObjectHideFlags: 0
@@ -5528,6 +5561,7 @@ GameObject:
   - component: {fileID: 7171989417616032050}
   - component: {fileID: 7171989417616032052}
   - component: {fileID: 7171989417616032051}
+  - component: {fileID: 1118360801}
   m_Layer: 6
   m_Name: Store Effect
   m_TagString: Untagged
@@ -10313,8 +10347,8 @@ ParticleSystemRenderer:
   m_Flip: {x: 0, y: 0, z: 0}
   m_UseCustomVertexStreams: 0
   m_EnableGPUInstancing: 1
-  m_ApplyActiveColorSpace: 1
-  m_AllowRoll: 1
+  m_ApplyActiveColorSpace: 0
+  m_AllowRoll: 0
   m_FreeformStretching: 0
   m_RotateWithStretchDirection: 1
   m_VertexStreams: 00010304
@@ -10323,3 +10357,15 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
+--- !u!114 &1118360801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7171989417616032049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6abe1bf6cd7614bbb2c0d7a9fa6874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

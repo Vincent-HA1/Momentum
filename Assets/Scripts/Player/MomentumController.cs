@@ -14,8 +14,8 @@ public class MomentumController : MonoBehaviour
     [SerializeField] private ParticleSystem particleEffect2;
     [SerializeField] private Transform momentumArrow;
 
-    private CharacterController playerController;
-    private PlayerController playerControl;
+    private CharacterController characterController;
+    private PlayerController playerController;
     private PlayerInputs playerInput; //gets the inputs from the player 
 
     private bool momentumStored = false;
@@ -37,20 +37,20 @@ public class MomentumController : MonoBehaviour
     void GetReferences()
     {
         playerInput = GetComponent<PlayerInputs>();
-        playerController = GetComponent<CharacterController>();
-        playerControl = GetComponent<PlayerController>();
+        characterController = GetComponent<CharacterController>();
+        playerController = GetComponent<PlayerController>();
     }
 
     // Update is called once per frame
     void Update()
     {
         //Increment the momentum timer while the button is held.
-        if (playerInput.storeMomentumPressed && !usedMomentumCharge)
+        if (playerInput.storeMomentumPressed && !usedMomentumCharge)// && !playerController.isOnPole) //cannot charge when on a pole?
         {
             AddToMomentumTimer();
         }
         //Enable charging when back on the ground
-        if (playerControl.isGrounded)
+        if (playerController.isGrounded)
         {
             usedMomentumCharge = false;
         }
@@ -156,13 +156,13 @@ public class MomentumController : MonoBehaviour
     /// </summary>
     private void SetMomentumForce()
     {
-        if (playerControl.isGrounded)
+        if (playerController.isGrounded)
         {
             storedMomentumForce = new Vector3(-lastGroundMoveDir.x, 0, -lastGroundMoveDir.y);
         }
         else
         {
-            storedMomentumForce = -playerController.velocity;
+            storedMomentumForce = -characterController.velocity;
         }
     }
 
@@ -193,11 +193,22 @@ public class MomentumController : MonoBehaviour
         if(momentumStored)
         {
             OnMomentumReleased?.Invoke(storedMomentumForce);
-            usedMomentumCharge = true;
+            //Doesnt do anything on a pole
+            if (!playerController.isOnPole)
+            {
+                usedMomentumCharge = true;
+            }
             StopAllEffects();
         }
         momentumTimer = 0;
         momentumStored = false;
 
+    }
+    /// <summary>
+    /// Run to reset the momentum charge (and allow the player to store momentum again)
+    /// </summary>
+    public void AllowMomentumStoringAgain()
+    {
+        usedMomentumCharge = false;
     }
 }

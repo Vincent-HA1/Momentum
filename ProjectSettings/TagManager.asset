@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Vertical Pole
   layers:
   - Default
   - TransparentFX
@@ -14,7 +15,7 @@ TagManager:
   - SecondCamera
   - Wall
   - PostProcessing
-  - 
+  - Pole
   - 
   - 
   - 
