@@ -12,6 +12,8 @@ public class PoleSwinging : MonoBehaviour
 
     [Tooltip("The layers that count as a pole")]
     [SerializeField] private LayerMask poleLayers;
+    [Tooltip("The force of the jump off the pole. Increase to make the jump larger")]
+    [SerializeField] private float poleJumpForce = 15;
 
     private float rotSpeed = 10;
     private float verticalSpeedOnPole = 5;
@@ -94,7 +96,7 @@ public class PoleSwinging : MonoBehaviour
         {
             //Jump off rope
             Vector3 playerDirection = new Vector3(playerInput.moveDir.x, 1, playerInput.moveDir.y);
-            OnJumpOffPole?.Invoke(Vector3.Scale(verticalPoleJumpDir, playerDirection)); //jump off using the player direction and the direction multiplier specified
+            OnJumpOffPole?.Invoke(Vector3.Scale(verticalPoleJumpDir, playerDirection) * poleJumpForce); //jump off using the player direction and the direction multiplier specified
             currentPole = null;
         }
     }
@@ -120,7 +122,7 @@ public class PoleSwinging : MonoBehaviour
         {
             //Jump off rope
             Vector3 playerDirection = new Vector3(playerInput.moveDir.x, 1, playerInput.moveDir.y);
-            OnJumpOffPole?.Invoke(Vector3.Scale(horizontalPoleJumpDir, playerDirection)); //Move in the direction of the player multiplied by the set direction for this jump
+            OnJumpOffPole?.Invoke(Vector3.Scale(horizontalPoleJumpDir, playerDirection) * poleJumpForce); //Move in the direction of the player multiplied by the set direction for this jump
             currentPole = null;
         }
     }

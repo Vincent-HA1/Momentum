@@ -26,6 +26,8 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private LayerMask wallLayers;
     [Tooltip("The layers that count as a pole")]
     [SerializeField] private LayerMask poleLayers;
+    [Tooltip("The layers that count as a bounce pad")]
+    [SerializeField] private LayerMask bounceLayers;
     [Tooltip("How long the jump input is stored (make larger for more lenient jumping timing)")]
     [SerializeField] private float jumpBufferSize = 0.15f;
     [Tooltip("How long the player is allowed to jump after going off a ledge. Increase for more leniency")]
@@ -90,6 +92,15 @@ public class PlayerController : MonoBehaviour
         CheckForGround();
         CheckForWall();
         CheckForPole();
+        CheckForBouncePad();
+        if (isOnBouncePad)
+        {
+            print("ON BOUNCE PAD");
+            //verticalVelocity = 30;
+            forceLerp = 0;
+            forceAppliedToPlayer = new Vector3(0, 60, 0);
+            momentumController.AllowMomentumStoringAgain();
+        }
     }
 
     //do it in late update (maybe other stuff in late update as well)
@@ -151,7 +162,7 @@ public class PlayerController : MonoBehaviour
     private void JumpOffPole(Vector3 dir)
     {
         forceLerp = 0;
-        forceAppliedToPlayer = dir * 15;
+        forceAppliedToPlayer = dir;
         isOnPole = false;
         jumpedOffPole = true;
         StartCoroutine(SetJumpOffPoleFalse());
@@ -360,6 +371,16 @@ public class PlayerController : MonoBehaviour
         {
             isOnPole = true; //don't set it when its false, as the player only leaves the pole when they press to jump off it
         }
+    }
+
+    private bool isOnBouncePad = false;
+    /// <summary>
+    /// Checks if the player is on a bounce pad
+    /// </summary>
+    private void CheckForBouncePad()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
+        isOnBouncePad = Physics.CheckSphere(positionToCheck, groundCheckRadius, bounceLayers, QueryTriggerInteraction.Ignore);
     }
 
 }
