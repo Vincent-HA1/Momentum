@@ -107,8 +107,8 @@ public class MovingPlatform : MonoBehaviour
     /// </summary>
     private void CheckForPlayer()
     {
-        var halfBoxSize = movingPlatformSize / 2 + new Vector3(0, 0.1f, 0); //get the halfExtents by dividing by two. Also add a small y amount to make the check be slightly above the box
-        Collider[] colliders = Physics.OverlapBox(meshCollider.bounds.center, halfBoxSize, Quaternion.identity, playerLayer, QueryTriggerInteraction.Ignore);
+        var halfBoxSize = movingPlatformSize / 2; //get the halfExtents by dividing by two. 
+        Collider[] colliders = Physics.OverlapBox(meshCollider.bounds.center + new Vector3(0, 0.1f, 0), halfBoxSize, Quaternion.identity, playerLayer, QueryTriggerInteraction.Ignore); //have the box start slightly above the center to check a bit above the platform
         if (colliders.Length > 0)
         {
             playerTransform = colliders[0].transform;
@@ -119,5 +119,4 @@ public class MovingPlatform : MonoBehaviour
             playerOnThePlatform = false;
         }
     }
-
 }

@@ -1,0 +1,85 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+public class TimerPlatform : MonoBehaviour
+{
+    [Header("Attributes")]
+    [Tooltip("The layers of the player")]
+    [SerializeField] private LayerMask playerLayer;
+    [Tooltip("Size of the timer platform. Used for layer detection. This should be the object size of the probuilder mesh filter. All values need to be positive")]
+    [SerializeField] private Vector3 platformSize;
+    [Tooltip("How long it takes for the platform to disappear once the player has jumped onto it")]
+    [SerializeField] private float timerDuration = 2;
+
+    [Header("References")]
+    [Tooltip("The image that will be filled to show the progress of the timer. It is a child object of the platform")]
+    [SerializeField] private Image redTimerCircle;
+
+    private MeshCollider meshCollider;
+
+    private bool playerGotOnThePlatform = false;
+    private float timer;
+    private float fillSpeed;
+    // Start is called before the first frame update
+    void Start()
+    {
+        InitialiseTimer();
+    }
+
+    /// <summary>
+    /// Gets the mesh collider and sets up the timer to start at the specified duration.
+    /// </summary>
+    void InitialiseTimer()
+    {
+        meshCollider = GetComponent<MeshCollider>();
+        timer = timerDuration;
+        fillSpeed = 1 / timerDuration; //fillspeed is worked out from how long it will take for the timer to end. 1 is the max fillAmount
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        CheckForPlayer();
+        ReduceTimer();
+    }
+
+    /// <summary>
+    /// Counts down the timer and changes the fill amount of the timer circle
+    /// When the timer ends, disables the platform
+    /// </summary>
+    private void ReduceTimer()
+    {
+        if (playerGotOnThePlatform)
+        {
+            redTimerCircle.fillAmount += fillSpeed * Time.deltaTime;
+            timer -= Time.deltaTime;
+            if (timer <= 0 && gameObject.activeInHierarchy)
+            {
+                DisablePlatform();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Deactivates the gameobject
+    /// </summary>
+    private void DisablePlatform()
+    {
+        gameObject.SetActive(false);
+    }
+
+    /// <summary>
+    /// Checks if the player is standing on the moving platform
+    /// If so, stores the player's transform
+    /// </summary>
+    private void CheckForPlayer()
+    {
+        var halfBoxSize = platformSize / 2; //get the halfExtents by dividing by two. 
+        Collider[] colliders = Physics.OverlapBox(meshCollider.bounds.center + new Vector3(0, 0.1f, 0), halfBoxSize, Quaternion.identity, playerLayer, QueryTriggerInteraction.Ignore); //have the box start slightly above the center to check a bit above the platform
+        if (colliders.Length > 0)
+        {
+            playerGotOnThePlatform = true; //Means player has gotten on the platform now
+        }
+    }
+}
