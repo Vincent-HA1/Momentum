@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PickupManager pickupManager;
     [SerializeField] private UIManager uiManager;
     [SerializeField] private FinishZone finishZone;
+    [SerializeField] private PlayerObjectInteractions playerObjectInteractions;
 
     /// <summary>
     /// Indicates whether all the pickups in the stage are collected
@@ -27,7 +28,8 @@ public class GameManager : MonoBehaviour
     private void Initialise()
     {
         pickupManager.PickupsCollected += AllPickupsCollected;
-        finishZone.EnterFinishZone += EndStage;
+        //finishZone.EnterFinishZone += EndStage;
+        playerObjectInteractions.HitBySpikes += GetHit;
     }
 
     /// <summary>
@@ -51,5 +53,10 @@ public class GameManager : MonoBehaviour
             uiManager.ShowEndLevelText();
         }
 
+    }
+
+    private void GetHit()
+    {
+        print("Get Hit");
     }
 }

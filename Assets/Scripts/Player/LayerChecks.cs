@@ -18,12 +18,16 @@ public class LayerChecks : MonoBehaviour
     [SerializeField] private LayerMask speedRampLayers;
     [Tooltip("The layers that count as a speed floor")]
     [SerializeField] private LayerMask speedFloorLayers;
+    [Tooltip("The layers that count as spikes")]
+    [SerializeField] private LayerMask spikeLayers;
 
-    public bool isGrounded { get; private set; } = false;
-    public bool isOnWall { get; private set; } = false;
-    public bool isOnBouncePad { get; private set; } = false;
+    public bool isGrounded { get; private set; }
+    public bool isOnWall { get; private set; }
+    public bool isOnBouncePad { get; private set; }
     public bool isOnSpeedRamp { get; private set; }
-    public bool isOnSpeedFloor { get; private set; } = false;
+    public bool isOnSpeedFloor { get; private set; }
+    public bool isOnSpikes { get; private set; }
+
 
     CharacterController characterController;
     // Start is called before the first frame update
@@ -49,6 +53,7 @@ public class LayerChecks : MonoBehaviour
         CheckForBouncePad();
         CheckForSpeedFloor();
         CheckForSpeedRamp();
+        CheckForSpikes();
     }
 
     /// <summary>
@@ -96,8 +101,8 @@ public class LayerChecks : MonoBehaviour
     /// </summary>
     private void CheckForSpeedRamp()
     {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + -0.8f, transform.position.z);
-        isOnSpeedRamp = Physics.CheckCapsule(positionToCheck, positionToCheck, 0.1f, speedRampLayers, QueryTriggerInteraction.Ignore); //0.3f, SpeedRamp, QueryTriggerInteraction.Ignore);
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset - 0.3f, transform.position.z);
+        isOnSpeedRamp = Physics.CheckSphere(positionToCheck, 0.1f, speedRampLayers, QueryTriggerInteraction.Ignore);
     }
 
     /// <summary>
@@ -105,8 +110,18 @@ public class LayerChecks : MonoBehaviour
     /// </summary>
     private void CheckForSpeedFloor()
     {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + -0.5f, transform.position.z);
-        isOnSpeedFloor = Physics.CheckCapsule(positionToCheck, positionToCheck, 0.1f, speedFloorLayers, QueryTriggerInteraction.Ignore);
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
+        isOnSpeedFloor = Physics.CheckSphere(positionToCheck, 0.1f, speedFloorLayers, QueryTriggerInteraction.Ignore);
+    }
+
+
+    /// <summary>
+    /// Checks if the player is on spikes
+    /// </summary>
+    private void CheckForSpikes()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
+        isOnSpikes = Physics.CheckSphere(positionToCheck, 0.1f, spikeLayers, QueryTriggerInteraction.Ignore);
     }
 
 
