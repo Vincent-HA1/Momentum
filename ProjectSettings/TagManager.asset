@@ -20,9 +20,9 @@ TagManager:
   - PostProcessing
   - Pole
   - BouncePad
-  - MovingPlatform
-  - 
-  - 
+  - SpeedRamp
+  - SpeedFloor
+  - Player
   - 
   - 
   - 

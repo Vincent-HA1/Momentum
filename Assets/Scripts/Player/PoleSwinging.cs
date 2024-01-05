@@ -6,12 +6,17 @@ using System;
 public class PoleSwinging : MonoBehaviour
 {
     /// <summary>
-    /// Invoked when the player jumps off the pole. Passes in the direction of the jump
+    /// Invoked when the player jumps off the pole. Passes in the direction of the jump (as it is different for a vertical/horizontal pole)
     /// </summary>
     public Action<Vector3> OnJumpOffPole;
+    private bool jumpedOffPole = false;
+    public bool isOnPole { get; private set; } =  false;
 
+    [Header("Attributes")]
     [Tooltip("The layers that count as a pole")]
     [SerializeField] private LayerMask poleLayers;
+    [Tooltip("The radius of the pole check.")]
+    [SerializeField] private float poleCheckRadius = 0.8f;
     [Tooltip("The force of the jump off the pole. Increase to make the jump larger")]
     [SerializeField] private float poleJumpForce = 15;
 
@@ -23,24 +28,23 @@ public class PoleSwinging : MonoBehaviour
     private float angleOnRope;
     private Vector3 startingPositionOnRope;
     private Transform currentPole;
+    //specific directions for jumping off both types of both
     private Vector3 verticalPoleJumpDir = new Vector3(1 / 3, 2.5f, 1 / 3);
     private Vector3 horizontalPoleJumpDir = new Vector3(0, 2.5f, 1 / 3);
 
     //References for components on the player 
-    private PlayerController playerController;
     private MomentumController momentumController;
     private CharacterController characterController;
     private PlayerInputs playerInput; //gets the inputs from the player 
     void Start()
     {
-        InitialisePlayer();
+        GetPlayerComponents();
     }
     /// <summary>
-    /// Initialise the player and get their components
+    /// Get components from the player game objects
     /// </summary>
-    private void InitialisePlayer()
+    private void GetPlayerComponents()
     {
-        playerController = GetComponent<PlayerController>();
         characterController = GetComponent<CharacterController>();
         momentumController = GetComponent<MomentumController>();
         playerInput = GetComponent<PlayerInputs>();
@@ -48,6 +52,7 @@ public class PoleSwinging : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        CheckForPole();
         SetPlayerRotationAndPositionOnPole();
     }
 
@@ -56,7 +61,7 @@ public class PoleSwinging : MonoBehaviour
     /// </summary>
     void SetPlayerRotationAndPositionOnPole()
     {
-        if (playerController.isOnPole)
+        if (isOnPole)
         {
             if (!setUpPoleDetails)
             {
@@ -97,7 +102,12 @@ public class PoleSwinging : MonoBehaviour
             //Jump off rope
             Vector3 playerDirection = new Vector3(playerInput.moveDir.x, 1, playerInput.moveDir.y);
             OnJumpOffPole?.Invoke(Vector3.Scale(verticalPoleJumpDir, playerDirection) * poleJumpForce); //jump off using the player direction and the direction multiplier specified
+            //Reset all the variables that indicate the player is on a pole
             currentPole = null;
+            isOnPole = false;
+            //Set this true to prevent isOnPole from becoming true for a short time (so it doesn't trigger when the player is jumping off the pole)
+            jumpedOffPole = true;
+            StartCoroutine(SetJumpOffPoleFalse());
         }
     }
 
@@ -124,8 +134,23 @@ public class PoleSwinging : MonoBehaviour
             Vector3 playerDirection = new Vector3(playerInput.moveDir.x, 1, playerInput.moveDir.y);
             OnJumpOffPole?.Invoke(Vector3.Scale(horizontalPoleJumpDir, playerDirection) * poleJumpForce); //Move in the direction of the player multiplied by the set direction for this jump
             currentPole = null;
+            isOnPole = false;
+            //Set this true to prevent isOnPole from becoming true for a short time (so it doesn't trigger when the player is jumping off the pole)
+            jumpedOffPole = true;
+            StartCoroutine(SetJumpOffPoleFalse());
         }
     }
+
+    /// <summary>
+    /// Coroutine to turn off jumpedOffPole after a short period (so isOnPole can be set to true again if the player gets on a pole)
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator SetJumpOffPoleFalse()
+    {
+        yield return new WaitForSeconds(0.3f);
+        jumpedOffPole = false;
+    }
+
 
     /// <summary>
     /// Initialise variables based on the pole the player has got on
@@ -149,13 +174,26 @@ public class PoleSwinging : MonoBehaviour
     }
 
     /// <summary>
+    /// Checks if the player is on a pole
+    /// </summary>
+    private void CheckForPole()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        //Don't set true while jumpedOffPole is true (allowing the player to not get stuck to the pole in the process of jumping off it)
+        if (Physics.CheckSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Ignore) && !jumpedOffPole)
+        {
+            isOnPole = true; //don't set it when its false, as the player only leaves the pole when they press to jump off it
+        }
+    }
+
+    /// <summary>
     /// Return the Transform of the Pole that the player is currently on (this is run when isOnPole is true)
     /// </summary>
     /// <returns>Transform of the pole object</returns>
     private Transform GetPole()
     {
         Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        Collider[] colliders = Physics.OverlapSphere(positionToCheck, playerController.poleCheckRadius, poleLayers, QueryTriggerInteraction.Ignore);
+        Collider[] colliders = Physics.OverlapSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Ignore);
         return colliders[0].transform;
     }
 

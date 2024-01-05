@@ -14,20 +14,6 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float jumpForce = 15;
     [Tooltip("How strong gravity is for the player")]
     [SerializeField] private float gravityForce = -40;
-    [Tooltip("The offset from the player's position to the ground")]
-    [SerializeField] private float groundOffset = -0.5f;
-    [Tooltip("The radius of the grounded check.")]
-    [SerializeField] private float groundCheckRadius = 0.1f;
-    [Tooltip("The radius of the pole check.")]
-    public float poleCheckRadius = 0.8f;
-    [Tooltip("The layers that count as ground")]
-    [SerializeField] private LayerMask groundLayers;
-    [Tooltip("The layers that count as walls")]
-    [SerializeField] private LayerMask wallLayers;
-    [Tooltip("The layers that count as a pole")]
-    [SerializeField] private LayerMask poleLayers;
-    [Tooltip("The layers that count as a bounce pad")]
-    [SerializeField] private LayerMask bounceLayers;
     [Tooltip("How long the jump input is stored (make larger for more lenient jumping timing)")]
     [SerializeField] private float jumpBufferSize = 0.15f;
     [Tooltip("How long the player is allowed to jump after going off a ledge. Increase for more leniency")]
@@ -41,15 +27,14 @@ public class PlayerController : MonoBehaviour
     [Tooltip("The strength of the player wall jump. Increase to make the wall jump larger")]
     [SerializeField] private float wallJumpForce = 13;
 
+    //All Player References
     private CharacterController characterController;
     private PlayerInputs playerInput; //gets the inputs from the player 
     private MomentumController momentumController;
     private PoleSwinging poleSwingController;
+    private PlayerObjectInteractions playerObjectInteractions;
+    private LayerChecks layerChecks;
 
-    public bool isGrounded { get; private set; } = false;
-    private bool isOnWall = false;
-    public bool isOnPole { get; private set; } = false;
-    private bool jumpedOffPole = false;
     private bool hasJumped = false;
     private bool isFalling = false;
     private bool storingJump = false;
@@ -72,8 +57,7 @@ public class PlayerController : MonoBehaviour
     }
     /// <summary>
     /// Initialise the player and get their components
-    /// Binds AddMomentumToPlayer function to momentum released event to receive the momentum force when the momentum button is released
-    /// Binds the JumpOffPole function to the jump off pole event to make the player jump off a pole when jump is pressed
+    /// Binds all necessary events to their callbacks
     /// </summary>
     private void InitialisePlayer()
     {
@@ -81,32 +65,26 @@ public class PlayerController : MonoBehaviour
         playerInput = GetComponent<PlayerInputs>();
         momentumController = GetComponent<MomentumController>();
         poleSwingController = GetComponent<PoleSwinging>();
+        playerObjectInteractions = GetComponent<PlayerObjectInteractions>();
+        layerChecks = GetComponent<LayerChecks>();
+        //Events
         momentumController.OnMomentumReleased += AddMomentumToPlayer;
         poleSwingController.OnJumpOffPole += JumpOffPole;
+        //object interaction events
+        playerObjectInteractions.SpeedBoost += ApplySpeedUpForce;
+        playerObjectInteractions.OnBouncePad += BounceUp;
+
     }
 
     // Update is called once per frame
     void Update()
     {
         Move();
-        CheckForGround();
-        CheckForWall();
-        CheckForPole();
-        CheckForBouncePad();
-        if (isOnBouncePad)
-        {
-            print("ON BOUNCE PAD");
-            //verticalVelocity = 30;
-            forceLerp = 0;
-            forceAppliedToPlayer = new Vector3(0, 60, 0);
-            momentumController.AllowMomentumStoringAgain();
-        }
     }
 
-    //do it in late update (maybe other stuff in late update as well)
+    //Turn off jump pressed at the end of every grame
     private void LateUpdate()
     {
-        
         playerInput.jumpPressed = false;
     }
 
@@ -116,16 +94,13 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void Move()
     {
-
         JumpAndSetVerticalVelocity();
         SetMovementDirection();
         WallJump();
         float verticalMovement = verticalVelocity * Time.deltaTime + gravityForce * Time.deltaTime * Time.deltaTime;
-        if (isOnPole)
+        if (poleSwingController.isOnPole)
         {
-            //maybe create a function to set movementDirection ot 0, because the below code is kind of unclear
-            movementDirection = new Vector2(0, 0);
-            changingAerialDir = false;
+            PreventSettingMoveDirection();
             verticalMovement = 0;
 
         }
@@ -136,47 +111,14 @@ public class PlayerController : MonoBehaviour
         MoveWithOtherForces();
     }
 
-
-    
     /// <summary>
-    /// Sets a new force that moves the player from the momentum stored
-    /// Receives an initial vector and multiplies it by the multiplier.
-    /// If on the ground, also multiply it by the movement speed (to make the force larger)
+    /// Resets movement direction turns changing aerial dir to false (so the direction doesnt change through lerping).
+    /// These ensure that the move direction does not change
     /// </summary>
-    /// <param name="momentum">Momentum direction passed in from the MomentumController</param>
-    private void AddMomentumToPlayer(Vector3 momentum)
+    private void PreventSettingMoveDirection()
     {
-        forceLerp = 0;
-        forceAppliedToPlayer = momentum * momentumMultiplier;
-        if (isGrounded)
-        {
-            forceAppliedToPlayer *= movementSpeed / 1.5f;
-        }
-    }
-
-    /// <summary>
-    /// Apply a jump force from the pole using the dir passed in
-    /// Also reset rotation
-    /// </summary>
-    /// <param name="dir">Direction of jump</param>
-    private void JumpOffPole(Vector3 dir)
-    {
-        forceLerp = 0;
-        forceAppliedToPlayer = dir;
-        isOnPole = false;
-        jumpedOffPole = true;
-        StartCoroutine(SetJumpOffPoleFalse());
-        transform.rotation = Quaternion.identity;
-    }
-
-    /// <summary>
-    /// Coroutine to set the jump off pole
-    /// </summary>
-    /// <returns></returns>
-    IEnumerator SetJumpOffPoleFalse()
-    {
-        yield return new WaitForSeconds(0.3f);
-        jumpedOffPole = false;
+        movementDirection = new Vector2(0, 0);
+        changingAerialDir = false;
     }
 
     /// <summary>
@@ -190,7 +132,8 @@ public class PlayerController : MonoBehaviour
             if (forceLerp < 1)
             {
                 forceToMoveBy = Vector3.Lerp(forceAppliedToPlayer, Vector3.zero, forceLerp);
-                characterController.Move(forceToMoveBy * Time.deltaTime);
+                //Vector3 extraVel = verticalVelocity > 0 ? new Vector3(0, verticalVelocity, 0) : Vector3.zero;
+                characterController.Move(forceToMoveBy * Time.deltaTime);// + extraVel * Time.deltaTime);
                 forceLerp += Time.deltaTime * forceFallOffSpeed; 
             }
             else
@@ -211,7 +154,7 @@ public class PlayerController : MonoBehaviour
     private void SetMovementDirection()
     {
         //if on the ground (or on a pole), set the movement direction instantly.
-        if (isGrounded || isOnPole)
+        if (layerChecks.isGrounded || poleSwingController.isOnPole)
         {
             movementDirection = playerInput.moveDir;
             changingAerialDirLerp = 0;
@@ -248,6 +191,7 @@ public class PlayerController : MonoBehaviour
 
     }
 
+
     /// <summary>
     /// Handles Jumping and applying vertical velocity to the player
     /// Also gives the player a jump buffer as well as ledge buffer so that they have more leniency with jumps
@@ -263,11 +207,11 @@ public class PlayerController : MonoBehaviour
             jumpBuffer = jumpBufferSize;
             storingJump = true;
         }
-        //If on the ground or the ledge buffer time has not passed
-        if (isGrounded|| timeSinceBeingOnLedge>0)
+        //If on the ground or the ledge buffer time has not passed. Also if the player is on a speed floor or ramp (as these are also technically ground (but not actually))
+        if (layerChecks.isGrounded|| timeSinceBeingOnLedge>0 || (layerChecks.isOnSpeedRamp||layerChecks.isOnSpeedFloor))
         {
             //reset bools and the vertical velocity when on ground
-            if(isGrounded)
+            if(layerChecks.isGrounded)
             {
                 verticalVelocity = 0;
                 isFalling = false;
@@ -292,7 +236,7 @@ public class PlayerController : MonoBehaviour
                 isFalling = true;
             }
             //if on a wall, limits the negative vertical velocity to the wallslide speed, otherwise use the maxNegative vertical velocity constant
-            if (isOnWall)
+            if (layerChecks.isOnWall)
             {
                 verticalVelocity = Mathf.Max(-wallSlideSpeed, verticalVelocity + gravityForce * Time.deltaTime); 
 
@@ -315,12 +259,12 @@ public class PlayerController : MonoBehaviour
     private void WallJump()
     {
         //Check if the player is in the air and on a wall
-        if(!isGrounded && isOnWall)
+        if(!layerChecks.isGrounded && layerChecks.isOnWall)
         {
             if (playerInput.jumpPressed)
             {
                 verticalVelocity = wallJumpForce;
-                forceAppliedToPlayer = GetDirectionFromWallToPlayer() * wallJumpForce;
+                forceAppliedToPlayer = layerChecks.GetDirectionFromWallToPlayer() * wallJumpForce;
                 forceLerp = 0; //reset forceLerp because we're applying a new force to the player
                 //Make the player have no movement direction when they wall jump to prevent previous movement directions messing with the wall jump
                 //Sets the changingAerialDir to false because the player is moving in a new direction (so ignore any old transitions to other directions)
@@ -330,57 +274,60 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    //All event callbacks
     /// <summary>
-    /// Check that the player is on the ground
+    /// Adds an upward force to the player when the player is falling onto the bounce pad (this is to prevent them walking into it)
+    /// Also allows momentum to be stored again
     /// </summary>
-    private void CheckForGround()
+    /// <param name="bounceForce">The bounce force upwards</param>
+    private void BounceUp(Vector3 bounceForce)
     {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
-        isGrounded = Physics.CheckSphere(positionToCheck, groundCheckRadius, groundLayers, QueryTriggerInteraction.Ignore);
-    }
-
-    /// <summary>
-    /// Checks if the player is on a wall
-    /// </summary>
-    private void CheckForWall()
-    {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        isOnWall = Physics.CheckSphere(positionToCheck, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
-    }
-
-    /// <summary>
-    /// Finds where the wall is in relation to the player (e.g. to the right of the player, to the left of the player).
-    /// This is used to determine the direction of the walljump
-    /// </summary>
-    /// <returns>A normalised vector which shows the direction from the wall to the player</returns>
-    private Vector3 GetDirectionFromWallToPlayer()
-    {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        Collider[] colliders = Physics.OverlapSphere(positionToCheck, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
-        return (positionToCheck - colliders[0].ClosestPoint(positionToCheck)).normalized;
-    }
-
-    /// <summary>
-    /// Checks if the player is on a pole
-    /// </summary>
-    private void CheckForPole()
-    {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        //Don't set true while jumpedOffPole is true (allowing the player to not get stuck to the pole in the process of jumping off it)
-        if(Physics.CheckSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Ignore) && !jumpedOffPole)
+        if (verticalVelocity < 0)
         {
-            isOnPole = true; //don't set it when its false, as the player only leaves the pole when they press to jump off it
+            forceLerp = 0;
+            forceAppliedToPlayer = bounceForce;
+            momentumController.AllowMomentumStoringAgain();
         }
     }
 
-    private bool isOnBouncePad = false;
     /// <summary>
-    /// Checks if the player is on a bounce pad
+    /// Add the force provided to the player, and allow momentum Storing
     /// </summary>
-    private void CheckForBouncePad()
+    /// <param name="force">The force that is applied to the player</param>
+    private void ApplySpeedUpForce(Vector3 force)
     {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
-        isOnBouncePad = Physics.CheckSphere(positionToCheck, groundCheckRadius, bounceLayers, QueryTriggerInteraction.Ignore);
+        forceLerp = 0;
+        forceAppliedToPlayer = force;
+        momentumController.AllowMomentumStoringAgain();
+    }
+
+
+    /// <summary>
+    /// Sets a new force that moves the player from the momentum stored
+    /// Receives an initial vector and multiplies it by the multiplier.
+    /// If on the ground, also multiply it by the movement speed (to make the force larger)
+    /// </summary>
+    /// <param name="momentum">Momentum direction passed in from the MomentumController</param>
+    private void AddMomentumToPlayer(Vector3 momentum)
+    {
+        forceLerp = 0;
+        forceAppliedToPlayer = momentum * momentumMultiplier;
+        if (layerChecks.isGrounded)
+        {
+            forceAppliedToPlayer *= movementSpeed / 1.5f;
+        }
+    }
+
+    /// <summary>
+    /// Apply a jump force from the pole using the dir passed in
+    /// Also reset rotation
+    /// </summary>
+    /// <param name="dir">Direction of jump</param>
+    private void JumpOffPole(Vector3 dir)
+    {
+        forceLerp = 0;
+        forceAppliedToPlayer = dir;
+        transform.rotation = Quaternion.identity;
     }
 
 }

@@ -14,8 +14,13 @@ public class MomentumController : MonoBehaviour
     [SerializeField] private ParticleSystem particleEffect2;
     [SerializeField] private Transform momentumArrow;
 
+    [Header("Attributes")]
+    [Tooltip("How long it takes for the momentum to be stored.")]
+    [SerializeField] private float momentumStoreTime = 2; 
+
     private CharacterController characterController;
-    private PlayerController playerController;
+    private LayerChecks layerChecks;
+    private PoleSwinging poleSwingController;
     private PlayerInputs playerInput; //gets the inputs from the player 
 
     private bool momentumStored = false;
@@ -28,29 +33,30 @@ public class MomentumController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        GetReferences();
+        GetComponents();
     }
 
     /// <summary>
-    /// Gets all the references needed from this gameobject
+    /// Gets all the components needed from this gameobject
     /// </summary>
-    void GetReferences()
+    void GetComponents()
     {
         playerInput = GetComponent<PlayerInputs>();
         characterController = GetComponent<CharacterController>();
-        playerController = GetComponent<PlayerController>();
+        layerChecks = GetComponent<LayerChecks>();
+        poleSwingController = GetComponent<PoleSwinging>();
     }
 
     // Update is called once per frame
     void Update()
     {
         //Increment the momentum timer while the button is held.
-        if (playerInput.storeMomentumPressed && !usedMomentumCharge)// && !playerController.isOnPole) //cannot charge when on a pole?
+        if (playerInput.storeMomentumPressed && !usedMomentumCharge)
         {
             AddToMomentumTimer();
         }
         //Enable charging when back on the ground
-        if (playerController.isGrounded)
+        if (layerChecks.isGrounded)
         {
             usedMomentumCharge = false;
         }
@@ -69,7 +75,7 @@ public class MomentumController : MonoBehaviour
     {
         //add time
         momentumTimer += Time.deltaTime;
-        if (momentumTimer >= 2)
+        if (momentumTimer >= momentumStoreTime)
         {
             momentumStored = true;
         }
@@ -156,7 +162,7 @@ public class MomentumController : MonoBehaviour
     /// </summary>
     private void SetMomentumForce()
     {
-        if (playerController.isGrounded)
+        if (layerChecks.isGrounded)
         {
             storedMomentumForce = new Vector3(-lastGroundMoveDir.x, 0, -lastGroundMoveDir.y);
         }
@@ -177,7 +183,7 @@ public class MomentumController : MonoBehaviour
         }
         if (storedMomentumForce != Vector3.zero)
         {
-            momentumArrow.transform.rotation = Quaternion.RotateTowards(momentumArrow.transform.rotation, Quaternion.LookRotation(-storedMomentumForce.normalized), 500 * Time.deltaTime);
+            momentumArrow.transform.rotation = Quaternion.RotateTowards(momentumArrow.transform.rotation, Quaternion.LookRotation(-storedMomentumForce.normalized), 600 * Time.deltaTime);
         }
         else
         {
@@ -194,7 +200,7 @@ public class MomentumController : MonoBehaviour
         {
             OnMomentumReleased?.Invoke(storedMomentumForce);
             //Doesnt do anything on a pole
-            if (!playerController.isOnPole)
+            if (!poleSwingController.isOnPole)
             {
                 usedMomentumCharge = true;
             }

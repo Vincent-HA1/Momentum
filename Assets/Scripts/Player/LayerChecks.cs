@@ -1,0 +1,113 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class LayerChecks : MonoBehaviour
+{
+    [Tooltip("The offset from the player's position to the ground")]
+    [SerializeField] private float groundOffset = -0.5f;
+    [Tooltip("The radius of any grounded layer check.")]
+    [SerializeField] private float groundCheckRadius = 0.1f;
+    [Tooltip("The layers that count as ground")]
+    [SerializeField] private LayerMask groundLayers;
+    [Tooltip("The layers that count as walls")]
+    [SerializeField] private LayerMask wallLayers;
+    [Tooltip("The layers that count as a bounce pad")]
+    [SerializeField] private LayerMask bounceLayers;
+    [Tooltip("The layers that count as a speed ramp")]
+    [SerializeField] private LayerMask speedRampLayers;
+    [Tooltip("The layers that count as a speed floor")]
+    [SerializeField] private LayerMask speedFloorLayers;
+
+    public bool isGrounded { get; private set; } = false;
+    public bool isOnWall { get; private set; } = false;
+    public bool isOnBouncePad { get; private set; } = false;
+    public bool isOnSpeedRamp { get; private set; }
+    public bool isOnSpeedFloor { get; private set; } = false;
+
+    CharacterController characterController;
+    // Start is called before the first frame update
+    void Start()
+    {
+        characterController = GetComponent<CharacterController>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        CheckForLayers();
+    }
+
+
+    /// <summary>
+    /// Runs every layer check
+    /// </summary>
+    private void CheckForLayers()
+    {
+        CheckForGround();
+        CheckForWall();
+        CheckForBouncePad();
+        CheckForSpeedFloor();
+        CheckForSpeedRamp();
+    }
+
+    /// <summary>
+    /// Check that the player is on the ground
+    /// </summary>
+    private void CheckForGround()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
+        isGrounded = Physics.CheckSphere(positionToCheck, groundCheckRadius, groundLayers, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Checks if the player is on a wall
+    /// </summary>
+    private void CheckForWall()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        isOnWall = Physics.CheckSphere(positionToCheck, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Finds where the wall is in relation to the player (e.g. to the right of the player, to the left of the player).
+    /// This is used to determine the direction of the walljump
+    /// </summary>
+    /// <returns>A normalised vector which shows the direction from the wall to the player</returns>
+    public Vector3 GetDirectionFromWallToPlayer()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
+        Collider[] colliders = Physics.OverlapSphere(positionToCheck, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+        return (positionToCheck - colliders[0].ClosestPoint(positionToCheck)).normalized;
+    }
+
+
+    /// <summary>
+    /// Checks if the player is on a bounce pad
+    /// </summary>
+    private void CheckForBouncePad()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
+        isOnBouncePad = Physics.CheckSphere(positionToCheck, groundCheckRadius + 0.2f, bounceLayers, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Checks if the player is on a speed up ramp
+    /// </summary>
+    private void CheckForSpeedRamp()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + -0.8f, transform.position.z);
+        isOnSpeedRamp = Physics.CheckCapsule(positionToCheck, positionToCheck, 0.1f, speedRampLayers, QueryTriggerInteraction.Ignore); //0.3f, SpeedRamp, QueryTriggerInteraction.Ignore);
+    }
+
+    /// <summary>
+    /// Checks if the player is on a speed up floor
+    /// </summary>
+    private void CheckForSpeedFloor()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + -0.5f, transform.position.z);
+        isOnSpeedFloor = Physics.CheckCapsule(positionToCheck, positionToCheck, 0.1f, speedFloorLayers, QueryTriggerInteraction.Ignore);
+    }
+
+
+}
