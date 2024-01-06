@@ -8,6 +8,7 @@ public class PickupManager : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private UIManager uiManager;
+    [SerializeField] private GameObject Pickups;
     /// <summary>
     /// Stores the total score of the player
     /// </summary>
@@ -18,7 +19,13 @@ public class PickupManager : MonoBehaviour
     /// </summary>
     private int pickupsToCollect;
 
-    public event Action PickupsCollected;
+    /// <summary>
+    /// When all pickups in the level have been collected
+    /// </summary>
+    public event Action AllPickupsCollected;
+
+    //When a star is picked up
+    public event Action PickedUpStar;
     private void Start()
     {
         StartCoroutine(InitialisePickups());
@@ -33,12 +40,20 @@ public class PickupManager : MonoBehaviour
     private IEnumerator InitialisePickups()
     {
         yield return null;
-        List<Pickup> allPickups = transform.GetComponentsInChildren<Pickup>().ToList();
+        List<Pickup> allPickups = Pickups.GetComponentsInChildren<Pickup>().ToList();
         pickupsToCollect = allPickups.Count;
         foreach (Pickup pickup in allPickups)
         {
-            pickup.OnPickUp += AddToScore;
+            pickup.OnPickUp += StarPickupEffects; 
         }
+    }
+
+
+    void StarPickupEffects(Pickup pickup)
+    {
+        AddToScore(pickup); //add the score of the pickup
+        //teleport player to the next section
+        PickedUpStar?.Invoke();
     }
 
     /// <summary>
@@ -54,7 +69,7 @@ public class PickupManager : MonoBehaviour
         uiManager.SetScore(totalScore);
         if (pickupsToCollect<=0)
         {
-            PickupsCollected?.Invoke();
+            AllPickupsCollected?.Invoke();
         }
     }
 }

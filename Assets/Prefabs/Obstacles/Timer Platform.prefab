@@ -635,5 +635,5 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8192
   platformSize: {x: 3, y: 0.9, z: 3.3}
-  timerDuration: 2
+  timerDuration: 1.5
   redTimerCircle: {fileID: 1056969245958054445}

@@ -21,6 +21,22 @@ public class PlayerInputs : MonoBehaviour
     private void InitialiseInput()
     {
         inputHandler = GetComponent<PlayerInput>();
+        EnableInput();
+    }
+
+    /// <summary>
+    /// Turn off inputs
+    /// </summary>
+    public void DeactivateInput()
+    {
+        inputHandler.DeactivateInput();
+    }
+
+    /// <summary>
+    /// Turn on inputs
+    /// </summary>
+    public void EnableInput()
+    {
         inputHandler.ActivateInput();
     }
 

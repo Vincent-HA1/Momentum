@@ -7,7 +7,9 @@ public class GameManager : MonoBehaviour
     [Header("References")]
     [SerializeField] private PickupManager pickupManager;
     [SerializeField] private UIManager uiManager;
+    [SerializeField] private TeleportManager teleportManager;
     [SerializeField] private FinishZone finishZone;
+    [SerializeField] private PlayerInputs playerInputs;
     [SerializeField] private PlayerObjectInteractions playerObjectInteractions;
 
     /// <summary>
@@ -27,8 +29,11 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void Initialise()
     {
-        pickupManager.PickupsCollected += AllPickupsCollected;
-        //finishZone.EnterFinishZone += EndStage;
+        pickupManager.AllPickupsCollected += SetAllPickupsCollected;
+        pickupManager.PickedUpStar += teleportManager.MovePlayerToNextSection;
+        pickupManager.PickedUpStar += playerInputs.DeactivateInput;
+        teleportManager.ReachedDestination += playerInputs.EnableInput;
+        finishZone.EnterFinishZone += EndStage;
         playerObjectInteractions.HitBySpikes += GetHit;
     }
 
@@ -36,7 +41,7 @@ public class GameManager : MonoBehaviour
     /// Run when all pickups have been collected
     /// Sets the boolean to true
     /// </summary>
-    private void AllPickupsCollected()
+    private void SetAllPickupsCollected()
     {
         allPickupsCollected = true;
     }

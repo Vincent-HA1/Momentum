@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 7171989415992620157}
   - component: {fileID: 7171989415992620156}
   - component: {fileID: 7171989415992620155}
-  - component: {fileID: 7171989415992620154}
   m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
@@ -358,7 +357,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1104
+  m_VersionIndex: 1140
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -436,20 +435,6 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7171989415992620153}
-  m_Mesh: {fileID: 0}
---- !u!64 &7171989415992620154
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7171989415992620153}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  serializedVersion: 4
-  m_Convex: 0
-  m_CookingOptions: 30
   m_Mesh: {fileID: 0}
 --- !u!1 &7171989416622919867
 GameObject:
@@ -5288,7 +5273,9 @@ GameObject:
   - component: {fileID: 7171989417446411265}
   - component: {fileID: 7171989417446411273}
   - component: {fileID: 1342382700}
-  m_Layer: 0
+  - component: {fileID: 1724984076}
+  - component: {fileID: 1724984077}
+  m_Layer: 13
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -5489,18 +5476,6 @@ MonoBehaviour:
   aerialDirectionChangeSpeed: 3
   jumpForce: 15
   gravityForce: -40
-  groundOffset: -0.5
-  groundCheckRadius: 0.1
-  poleCheckRadius: 0.8
-  groundLayers:
-    serializedVersion: 2
-    m_Bits: 136
-  wallLayers:
-    serializedVersion: 2
-    m_Bits: 128
-  poleLayers:
-    serializedVersion: 2
-    m_Bits: 512
   jumpBufferSize: 0.15
   coyoteTime: 0.05
   momentumMultiplier: 4
@@ -5522,6 +5497,7 @@ MonoBehaviour:
   particleEffect: {fileID: 7171989417616032052}
   particleEffect2: {fileID: 7171989416622919870}
   momentumArrow: {fileID: 7171989415992620159}
+  momentumStoreTime: 2
 --- !u!114 &7171989417446411273
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5550,6 +5526,54 @@ MonoBehaviour:
   poleLayers:
     serializedVersion: 2
     m_Bits: 512
+  poleCheckRadius: 0.8
+  poleJumpForce: 15
+--- !u!114 &1724984076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7171989417446411272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a0a2174fd625549bb5a793e8d8f857, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bounceForce: 60
+  speedUpForce: 30
+--- !u!114 &1724984077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7171989417446411272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195ead459d3edd34892223963500b453, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  groundOffset: -0.5
+  groundCheckRadius: 0.1
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 136
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  bounceLayers:
+    serializedVersion: 2
+    m_Bits: 1024
+  speedRampLayers:
+    serializedVersion: 2
+    m_Bits: 2048
+  speedFloorLayers:
+    serializedVersion: 2
+    m_Bits: 4096
+  spikeLayers:
+    serializedVersion: 2
+    m_Bits: 16384
 --- !u!1 &7171989417616032049
 GameObject:
   m_ObjectHideFlags: 0
