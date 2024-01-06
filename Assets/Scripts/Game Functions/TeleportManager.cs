@@ -6,9 +6,16 @@ using System;
 
 public class TeleportManager : MonoBehaviour
 {
+    /// <summary>
+    /// Called when the player has reached the next teleport destination (so they should be free to move now)
+    /// </summary>
     public Action ReachedDestination;
+    [Header("References")]
     [SerializeField] private Transform Player;
     [SerializeField] private Transform TeleportPoints;
+
+    [Header("Attributes")]
+    [SerializeField] private float teleportSpeed = 0.5f;
     private List<Vector3> teleportPositions;
     private int teleportIndex = 0;
 
@@ -19,9 +26,17 @@ public class TeleportManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        SetTeleportPositions();
+    }
+
+    /// <summary>
+    /// Populates the teleport positions list by getting the transform positions of the children of the teleport points parent object.
+    /// </summary>
+    private void SetTeleportPositions()
+    {
         var transformList = TeleportPoints.GetComponentsInChildren<Transform>().ToList();
-        transformList.Remove(TeleportPoints);
-        teleportPositions = transformList.Select(x=>x.position).ToList();
+        transformList.Remove(TeleportPoints); //remove the parent from this list 
+        teleportPositions = transformList.Select(x => x.position).ToList();
     }
 
     // Update is called once per frame
@@ -30,23 +45,29 @@ public class TeleportManager : MonoBehaviour
         MovePlayerToNextPosition();
     }
 
+    /// <summary>
+    /// Moves the player to the next teleport position using a lerp
+    /// </summary>
     void MovePlayerToNextPosition()
     {
         if (lerp < 1 && movingToDestination)
         {
             Player.position = Vector3.Lerp(startPosition, nextPosition, lerp);
-            lerp += Time.deltaTime;
+            lerp += teleportSpeed * Time.deltaTime;
         }
         else if(movingToDestination)
         {
             movingToDestination = false;
-            ReachedDestination.Invoke();
+            ReachedDestination?.Invoke();
         }
     }
 
-    public void MovePlayerToNextSection()
+    /// <summary>
+    /// Sets the next destination for the player to move to when the player has reached the end of a section
+    /// </summary>
+    public void SetNextSectionToMoveTo()
     {
-        //set new teleport to t
+        //set next teleport destination
         nextPosition = teleportPositions[teleportIndex];
         startPosition = Player.transform.position;
         movingToDestination = true;

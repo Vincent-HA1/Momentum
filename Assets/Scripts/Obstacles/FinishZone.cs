@@ -5,7 +5,17 @@ using UnityEngine;
 
 public class FinishZone : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private MeshRenderer starMesh;
+    [SerializeField] private Material clearedStageMaterial;
+    [SerializeField] private GameObject idleEffect;
+
     public event Action EnterFinishZone;
+
+    private void Start()
+    {
+        idleEffect.SetActive(false);
+    }
 
     /// <summary>
     /// Handles collision with player
@@ -18,5 +28,14 @@ public class FinishZone : MonoBehaviour
         {
             EnterFinishZone?.Invoke();
         }
+    }
+
+    /// <summary>
+    /// Turns on the effect for the finish zone star and sets the material to show the stage has been cleared
+    /// </summary>
+    public void ShowTheFinishZoneIsOpen()
+    {
+        idleEffect.SetActive(true);
+        starMesh.material = clearedStageMaterial;
     }
 }

@@ -19,18 +19,16 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        Initialise();
+        InitialiseEventCallbacks();
     }
 
     /// <summary>
     /// Sets up the Events for Game Manager to handle the game
-    /// Pickup manager event indicates when all pickups are collected, so we set the boolean to true
-    /// Finish zone event triggers when the player enters the zone, so we run end stage to end the level if the pickups have been collected
     /// </summary>
-    private void Initialise()
+    private void InitialiseEventCallbacks()
     {
         pickupManager.AllPickupsCollected += SetAllPickupsCollected;
-        pickupManager.PickedUpStar += teleportManager.MovePlayerToNextSection;
+        pickupManager.PickedUpStar += teleportManager.SetNextSectionToMoveTo;
         pickupManager.PickedUpStar += playerInputs.DeactivateInput;
         teleportManager.ReachedDestination += playerInputs.EnableInput;
         finishZone.EnterFinishZone += EndStage;
@@ -39,11 +37,12 @@ public class GameManager : MonoBehaviour
 
     /// <summary>
     /// Run when all pickups have been collected
-    /// Sets the boolean to true
+    /// Sets the boolean to true, and changes the look of the finish zone
     /// </summary>
     private void SetAllPickupsCollected()
     {
         allPickupsCollected = true;
+        finishZone.ShowTheFinishZoneIsOpen();
     }
 
     /// <summary>

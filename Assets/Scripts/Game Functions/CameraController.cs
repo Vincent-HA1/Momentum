@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private Transform Player;
+    [Header("Attributes")]
     [SerializeField] private float heightFromPlayer = 6;
     private Vector3 offset;
     // Start is called before the first frame update

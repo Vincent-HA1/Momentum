@@ -180,6 +180,7 @@ public class MomentumController : MonoBehaviour
         if(!momentumArrow.gameObject.activeInHierarchy)
         {
             momentumArrow.gameObject.SetActive(true);
+            momentumArrow.transform.rotation = Quaternion.LookRotation(-storedMomentumForce.normalized); //set rotation immediately upon being enabled
         }
         if (storedMomentumForce != Vector3.zero)
         {
