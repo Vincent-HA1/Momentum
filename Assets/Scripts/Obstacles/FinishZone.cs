@@ -10,6 +10,9 @@ public class FinishZone : MonoBehaviour
     [SerializeField] private Material clearedStageMaterial;
     [SerializeField] private GameObject idleEffect;
 
+    /// <summary>
+    /// Run when the player enters the finish zone collider. Checks if the stage should end
+    /// </summary>
     public event Action EnterFinishZone;
 
     private void Start()
