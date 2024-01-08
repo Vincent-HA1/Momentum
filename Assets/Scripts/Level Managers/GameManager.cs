@@ -46,6 +46,7 @@ public class GameManager : MonoBehaviour
     /// <returns></returns>
     IEnumerator WaitForScreenFade()
     {
+        yield return null;
         playerInputs.DeactivateInput();
         yield return new WaitForSeconds(0.5f);
         playerInputs.EnableInput();
