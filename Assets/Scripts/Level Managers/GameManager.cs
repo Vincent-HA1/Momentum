@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,10 +12,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private FallManager fallManager;
     [SerializeField] private FinishZone finishZone;
     [SerializeField] private Transform Player;
+    [SerializeField] private GameObject playerTeleportEffect;
     [SerializeField] private Animator screenFadeAnimator;
-
-    [Header("Attributes")]
-    [SerializeField] private Vector3 playerStartPosition;
 
     //Components retrieved from player transform
     private PlayerInputs playerInputs;
@@ -58,9 +57,8 @@ public class GameManager : MonoBehaviour
     private void InitialiseEventCallbacks()
     {
         pickupManager.AllPickupsCollected += SetAllPickupsCollected;
-        pickupManager.PickedUpStar += teleportManager.SetNextSectionToMoveTo;
-        pickupManager.PickedUpStar += playerInputs.DeactivateInput;
-        teleportManager.ReachedDestination += playerInputs.EnableInput;
+        pickupManager.PickedUpStar += StarPickupEffects;
+        teleportManager.ReachedDestination += LandedFromTeleport;
         fallManager.FallOffStage += MovePlayerBackToStart;
         finishZone.EnterFinishZone += EndStage;
         playerObjectInteractions.HitBySpikes += MovePlayerBackToStart;
@@ -77,6 +75,26 @@ public class GameManager : MonoBehaviour
     }
 
     /// <summary>
+    /// When the star is picked up, the teleport manager starts moving the player to the next teleport, and the player cannot move
+    /// Their teleport effect is also enabled
+    /// </summary>
+    private void StarPickupEffects()
+    {
+        teleportManager.SetNextSectionToMoveTo();
+        playerInputs.DeactivateInput();
+        playerTeleportEffect.SetActive(true);
+    }
+
+    /// <summary>
+    /// After reaching the teleport destination, input is enabled again and the effect is disabled
+    /// </summary>
+    private void LandedFromTeleport()
+    {
+        playerInputs.EnableInput();
+        playerTeleportEffect.SetActive(false);
+    }
+
+    /// <summary>
     /// Ends the level if all pickups have been collected
     /// Run when the player enters the finish zone
     /// </summary>
@@ -86,6 +104,9 @@ public class GameManager : MonoBehaviour
         {
             //the level has been completed, so show the UI
             uiManager.ShowEndLevelText();
+            //Show small cutscene? 
+            //Go to stage select scene
+            StartCoroutine(GoToStageSelect());
         }
 
     }
@@ -106,8 +127,21 @@ public class GameManager : MonoBehaviour
     {
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
-        Player.transform.position = playerStartPosition;
-        screenFadeAnimator.SetTrigger("FadeIn");
-        StartCoroutine(WaitForScreenFade());
+        SceneManager.LoadScene("Stage1");
+    }
+
+    /// <summary>
+    /// Fades the screen out and in and returns to stage select
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator GoToStageSelect()
+    {
+        playerTeleportEffect.SetActive(true);
+        playerInputs.DeactivateInput();
+        //Move player and star
+        yield return new WaitForSeconds(3);
+        screenFadeAnimator.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(0.5f);
+        SceneManager.LoadScene("StageSelect");
     }
 }

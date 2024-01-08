@@ -26,6 +26,7 @@ public class MomentumController : MonoBehaviour
     private bool momentumStored = false;
     private float momentumTimer = 0; //stores how long the momentum store button has been held
     private bool usedMomentumCharge = false;
+    private bool showingArrow = false;
     private Vector2 lastGroundMoveDir;
     private float _groundDirBufferTime = 0.1f; //how long the ground direction is stored when the player has stopped moving 
     private float timeLastGroundDirStored; //stores the last time the ground direction was stored to check whether we can overwrite it as enough time has passed
@@ -177,10 +178,15 @@ public class MomentumController : MonoBehaviour
     /// </summary>
     private void ShowArrow()
     {
+        //if the arrow is not active, activate it. To begin with, set its rotation immediately
         if(!momentumArrow.gameObject.activeInHierarchy)
         {
             momentumArrow.gameObject.SetActive(true);
-            momentumArrow.transform.rotation = Quaternion.LookRotation(-storedMomentumForce.normalized); //set rotation immediately upon being enabled
+            if (!showingArrow)
+            {
+                momentumArrow.transform.rotation = Quaternion.LookRotation(-storedMomentumForce.normalized); //set rotation immediately upon being enabled the first time
+                showingArrow = true; //we have now started showing the arrow
+            }
         }
         if (storedMomentumForce != Vector3.zero)
         {
@@ -188,7 +194,7 @@ public class MomentumController : MonoBehaviour
         }
         else
         {
-            momentumArrow.gameObject.SetActive(false);
+            momentumArrow.gameObject.SetActive(false); //no force so disable arrow
         }
     }
     /// <summary>
@@ -208,6 +214,7 @@ public class MomentumController : MonoBehaviour
             StopAllEffects();
         }
         momentumTimer = 0;
+        showingArrow = false;
         momentumStored = false;
 
     }
