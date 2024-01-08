@@ -5,9 +5,19 @@ using UnityEngine.InputSystem;
 
 public class UIInputs : MonoBehaviour
 {
+    public Vector2 moveDir;
     public bool confirmPressed { get; private set; }
     public bool returnPressed { get; private set; }
 
+    /// <summary>
+    /// Called from Input System
+    /// Gets movement vector from WASD
+    /// </summary>
+    /// <param name="context"></param>
+    public void OnMove(InputAction.CallbackContext context) 
+    {
+        moveDir = context.ReadValue<Vector2>();
+    }
     /// <summary>
     /// Called from Input System
     /// Assigns confirm pressed bool to whether the confirm button is pressed

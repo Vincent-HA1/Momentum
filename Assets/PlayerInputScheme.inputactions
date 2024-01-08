@@ -154,8 +154,8 @@
                 {
                     "name": "WASD",
                     "id": "0e1feff3-6dad-4474-a1b6-776204329224",
-                    "path": "2DVector",
-                    "interactions": "",
+                    "path": "2DVector(mode=1)",
+                    "interactions": "Tap",
                     "processors": "",
                     "groups": "",
                     "action": "Move",
