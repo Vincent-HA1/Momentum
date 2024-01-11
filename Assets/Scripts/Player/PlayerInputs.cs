@@ -7,6 +7,8 @@ public class PlayerInputs : MonoBehaviour
 {
     public bool storeMomentumPressed { get; private set; }
     public bool jumpPressed;
+    public bool pausePressed { get; private set; }
+
     public Vector2 moveDir { get; private set; }
     private PlayerInput inputHandler;
     // Start is called before the first frame update
@@ -24,6 +26,7 @@ public class PlayerInputs : MonoBehaviour
         EnableInput();
     }
 
+
     /// <summary>
     /// Turn off inputs
     /// </summary>
@@ -38,6 +41,16 @@ public class PlayerInputs : MonoBehaviour
     public void EnableInput()
     {
         inputHandler.ActivateInput();
+    }
+
+    public void SwitchToUIScheme()
+    {
+        inputHandler.SwitchCurrentActionMap("SimulateUI");
+    }
+
+    public void SwitchToPlayerScheme()
+    {
+        inputHandler.SwitchCurrentActionMap("Player");
     }
 
     /// <summary>
@@ -68,5 +81,15 @@ public class PlayerInputs : MonoBehaviour
     public void OnStoreMomentum(InputAction.CallbackContext context)
     {
         storeMomentumPressed = context.ReadValueAsButton();
+    }
+
+    /// <summary>
+    /// Called from Input System
+    /// Assigns the pausePressed bool to whether the pause button is pressed 
+    /// </summary>
+    /// <param name="context"></param>
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        pausePressed = context.ReadValueAsButton();
     }
 }

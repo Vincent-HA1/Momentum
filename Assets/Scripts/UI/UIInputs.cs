@@ -8,6 +8,9 @@ public class UIInputs : MonoBehaviour
     public Vector2 moveDir;
     public bool confirmPressed { get; private set; }
     public bool returnPressed { get; private set; }
+    public bool pausePressed { get; private set; }
+
+
 
     /// <summary>
     /// Called from Input System
@@ -17,6 +20,7 @@ public class UIInputs : MonoBehaviour
     public void OnMove(InputAction.CallbackContext context) 
     {
         moveDir = context.ReadValue<Vector2>();
+
     }
     /// <summary>
     /// Called from Input System
@@ -25,6 +29,10 @@ public class UIInputs : MonoBehaviour
     /// <param name="context"></param>
     public void OnConfirm(InputAction.CallbackContext context)
     {
+        if (!PauseManager.isPaused)
+        {
+            confirmPressed = context.ReadValueAsButton();
+        }
         confirmPressed = context.ReadValueAsButton();
     }
 
@@ -36,5 +44,15 @@ public class UIInputs : MonoBehaviour
     public void OnReturn(InputAction.CallbackContext context)
     {
         returnPressed = context.ReadValueAsButton();
+    }
+
+    /// <summary>
+    /// Called from Input System
+    /// Assigns pause pressed bool to whether the pause button is pressed
+    /// </summary>
+    /// <param name="context"></param>
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        pausePressed = context.ReadValueAsButton();
     }
 }

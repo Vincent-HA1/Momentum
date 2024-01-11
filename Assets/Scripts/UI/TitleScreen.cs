@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class TitleScreen : MonoBehaviour
 {
@@ -14,27 +11,30 @@ public class TitleScreen : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        inTitleScreen = true;
+        inTitleScreen = true; //In title screen to begin with
     }
 
     // Update is called once per frame
     void Update()
     {
+        //If L is pressed (prompted in the title screen), show save files
         if (uiInputs.confirmPressed && inTitleScreen)
         {
             //open menu
             OpenSaveMenu();
         }
+        //When back button pressed, go back to title screen
         if (uiInputs.returnPressed)
         {
-            CloseSaveMenu();
+            ReturnToTitleScreen();
         }
     }
+
 
     /// <summary>
     /// Deactivates save Menu gameobject and enables title menu again
     /// </summary>
-    private void CloseSaveMenu()
+    private void ReturnToTitleScreen()
     {
         SaveSlots.SetActive(false);
         TitleMenu.SetActive(true);
@@ -49,13 +49,5 @@ public class TitleScreen : MonoBehaviour
         SaveSlots.SetActive(true);
         TitleMenu.SetActive(false);
         inTitleScreen = false;
-    }
-
-    /// <summary>
-    /// Load the save slot selected (TODO)
-    /// </summary>
-    public void LoadSave()
-    {
-        SceneManager.LoadScene("Stage1");
     }
 }

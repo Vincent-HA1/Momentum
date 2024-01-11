@@ -179,7 +179,7 @@ public class MomentumController : MonoBehaviour
     private void ShowArrow()
     {
         //if the arrow is not active, activate it. To begin with, set its rotation immediately
-        if(!momentumArrow.gameObject.activeInHierarchy)
+        if(!momentumArrow.gameObject.activeInHierarchy && storedMomentumForce != Vector3.zero)
         {
             momentumArrow.gameObject.SetActive(true);
             if (!showingArrow)

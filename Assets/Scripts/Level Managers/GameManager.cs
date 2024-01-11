@@ -19,6 +19,8 @@ public class GameManager : MonoBehaviour
     private PlayerInputs playerInputs;
     private PlayerObjectInteractions playerObjectInteractions;
 
+    private PlayerSave loadedSaveFile;
+
     /// <summary>
     /// Indicates whether all the pickups in the stage are collected
     /// </summary>
@@ -26,9 +28,15 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        GetProgress();
         GetPlayerReferences();
         InitialiseEventCallbacks();
         StartCoroutine(WaitForScreenFade());
+    }
+
+    private void Update()
+    {
+        loadedSaveFile.playTime = loadedSaveFile.playTime.AddSeconds(Time.deltaTime);
     }
 
     /// <summary>
@@ -105,7 +113,6 @@ public class GameManager : MonoBehaviour
         {
             //the level has been completed, so show the UI
             uiManager.ShowEndLevelText();
-            //Show small cutscene? 
             //Go to stage select scene
             StartCoroutine(GoToStageSelect());
         }
@@ -128,7 +135,7 @@ public class GameManager : MonoBehaviour
     {
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
-        SceneManager.LoadScene("Stage1");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     /// <summary>
@@ -143,6 +150,31 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(3);
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
+        //Save Game 
+        SaveProgress();
         SceneManager.LoadScene("StageSelect");
     }
+
+    /// <summary>
+    /// Save the progress at the end of the level.
+    /// Adds this stage to the cleared stages list and saves the game
+    /// </summary>
+    private void SaveProgress()
+    {
+        string clearedStage = SceneManager.GetActiveScene().name;
+        if (!loadedSaveFile.clearedStages.Contains(clearedStage))
+        {
+            loadedSaveFile.clearedStages.Add(clearedStage);
+        }
+        SaveManager.SaveGame(loadedSaveFile);
+    }
+
+    /// <summary>
+    /// Gets the save file and stores it in loadedSaveFile
+    /// </summary>
+    private void GetProgress()
+    {
+        loadedSaveFile = SaveManager.LoadGame(SaveManager.loadedFileIndex);
+    }
+
 }

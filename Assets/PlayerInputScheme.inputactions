@@ -28,6 +28,14 @@
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": ""
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "6cebdf50-6e42-4fd9-9aae-34feed59e5a7",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
                 }
             ],
             "bindings": [
@@ -107,11 +115,22 @@
                     "action": "StoreMomentum",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "aecc3be1-d38f-431d-9828-95a3031787b2",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
         {
-            "name": "UI",
+            "name": "SimulateUI",
             "id": "b4a80702-d2da-44a0-b44c-5d044e4c3669",
             "actions": [
                 {
@@ -137,6 +156,14 @@
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": ""
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "7776b0f8-031e-4282-8a05-ed0453c7f2ee",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": ""
                 }
             ],
             "bindings": [
@@ -154,8 +181,8 @@
                 {
                     "name": "WASD",
                     "id": "0e1feff3-6dad-4474-a1b6-776204329224",
-                    "path": "2DVector(mode=1)",
-                    "interactions": "Tap",
+                    "path": "2DVector",
+                    "interactions": "Press",
                     "processors": "",
                     "groups": "",
                     "action": "Move",
@@ -214,6 +241,17 @@
                     "processors": "",
                     "groups": "Keyboard",
                     "action": "Return",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "544e0391-0fdf-478c-974d-b8931e9d755b",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
