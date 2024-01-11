@@ -2976,7 +2976,7 @@ MonoBehaviour:
   parentStage: {fileID: 0}
   clearedColor: {r: 1, g: 0, b: 0, a: 1}
   world: 2
-  scene: {fileID: 102900000, guid: 4009badc900786343afe95b7556f5e9f, type: 3}
+  scene: {fileID: 102900000, guid: 8a20e1535f2cffb4aa1f1d5520e404e7, type: 3}
 --- !u!1 &555861221
 GameObject:
   m_ObjectHideFlags: 0
@@ -10631,7 +10631,6 @@ MonoBehaviour:
   uiInputs: {fileID: 1988983769}
   playerInput: {fileID: 1988983767}
   Player: {fileID: 8884130178046043021}
-  Camera: {fileID: 647223584}
   sceneFadeAnimator: {fileID: 2032692650}
   eventSystem: {fileID: 2046989829}
   playerMoveSpeed: 5
