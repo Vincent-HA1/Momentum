@@ -36,7 +36,6 @@ public class Stage : MonoBehaviour
     void Start()
     {
         InitialiseStage();
-        EnableStage();
     }
 
     /// <summary>

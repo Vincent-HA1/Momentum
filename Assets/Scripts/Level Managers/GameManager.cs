@@ -70,7 +70,7 @@ public class GameManager : MonoBehaviour
         teleportManager.ReachedDestination += LandedFromTeleport;
         fallManager.FallOffStage += MovePlayerBackToStart;
         finishZone.EnterFinishZone += EndStage;
-        playerObjectInteractions.HitBySpikes += MovePlayerBackToStart;
+        playerObjectInteractions.HitByObstacle += MovePlayerBackToStart;
     }
 
     /// <summary>

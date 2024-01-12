@@ -20,9 +20,9 @@ public class PlayerObjectInteractions : MonoBehaviour
     /// </summary>
     public Action<Vector3> OnBouncePad;
     /// <summary>
-    /// Invoked when the player is hit by spikes
+    /// Invoked when the player is hit by any obstacle
     /// </summary>
-    public Action HitBySpikes;
+    public Action HitByObstacle;
 
     private LayerChecks layerChecks;
     private bool spedUpOnRamp = false;
@@ -46,7 +46,7 @@ public class PlayerObjectInteractions : MonoBehaviour
     {
         BounceInteraction();
         SpeedSurfaceInteraction();
-        OnSpikes();
+        CheckForObstacle();
     }
 
     /// <summary>
@@ -88,11 +88,15 @@ public class PlayerObjectInteractions : MonoBehaviour
         }
     }
 
-    private void OnSpikes()
+    /// <summary>
+    /// Checks if the player is being hit by an obstacle. If they are, invoke the event to signal the player death
+    /// </summary>
+    private void CheckForObstacle()
     {
-        if (layerChecks.isOnSpikes)
+        if (layerChecks.collideWithObstacle)
         {
-            HitBySpikes?.Invoke();
+            HitByObstacle?.Invoke();
         }
     }
+
 }

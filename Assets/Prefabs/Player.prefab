@@ -10084,6 +10084,7 @@ GameObject:
   - component: {fileID: 7171989417446411264}
   - component: {fileID: 7171989417446411279}
   - component: {fileID: 7171989417446411278}
+  - component: {fileID: -3056615735802755367}
   - component: {fileID: 7171989417446411276}
   - component: {fileID: 7171989417446411275}
   - component: {fileID: 7171989417446411274}
@@ -10170,6 +10171,20 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!136 &-3056615735802755367
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7171989417446411272}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!143 &7171989417446411276
 CharacterController:
   m_ObjectHideFlags: 0
@@ -10445,7 +10460,7 @@ MonoBehaviour:
   speedFloorLayers:
     serializedVersion: 2
     m_Bits: 4096
-  spikeLayers:
+  damagingObstacleLayers:
     serializedVersion: 2
     m_Bits: 16384
 --- !u!95 &2073196256
