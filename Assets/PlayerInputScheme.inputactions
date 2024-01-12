@@ -14,7 +14,7 @@
                     "interactions": ""
                 },
                 {
-                    "name": "Jump",
+                    "name": "Jump/Confirm",
                     "type": "Button",
                     "id": "2497b8df-4258-4724-b4f1-1cfc597adf5c",
                     "expectedControlType": "Button",
@@ -22,7 +22,7 @@
                     "interactions": "Press"
                 },
                 {
-                    "name": "StoreMomentum",
+                    "name": "StoreMomentum/Return",
                     "type": "Value",
                     "id": "4bdc64bd-5b28-45ff-b1a6-fd60c0e65710",
                     "expectedControlType": "Button",
@@ -35,7 +35,7 @@
                     "id": "6cebdf50-6e42-4fd9-9aae-34feed59e5a7",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "Press"
                 }
             ],
             "bindings": [
@@ -101,7 +101,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard",
-                    "action": "Jump",
+                    "action": "Jump/Confirm",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -112,7 +112,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "StoreMomentum",
+                    "action": "StoreMomentum/Return",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -139,7 +139,7 @@
                     "id": "9cafa2da-438b-466e-97cc-94a254345464",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "Press"
                 },
                 {
                     "name": "Move",
@@ -155,7 +155,7 @@
                     "id": "7e6c7517-77b2-4cfd-bfe9-779f5e8fc835",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "Press"
                 },
                 {
                     "name": "Pause",
@@ -163,7 +163,7 @@
                     "id": "7776b0f8-031e-4282-8a05-ed0453c7f2ee",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "Press"
                 }
             ],
             "bindings": [

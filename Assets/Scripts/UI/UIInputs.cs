@@ -5,12 +5,52 @@ using UnityEngine.InputSystem;
 
 public class UIInputs : MonoBehaviour
 {
-    public Vector2 moveDir;
-    public bool confirmPressed { get; private set; }
+    public Vector2 moveDir { get; private set; }
+    public bool confirmPressed { get; private set; } = false;
     public bool returnPressed { get; private set; }
-    public bool pausePressed { get; private set; }
 
 
+    private PlayerInput inputHandler;
+    void Start()
+    {
+        InitialiseInput();
+    }
+
+    /// <summary>
+    /// Retrieve and turn on the inputHandler
+    /// </summary>
+    private void InitialiseInput()
+    {
+        inputHandler = GetComponent<PlayerInput>();
+        StartCoroutine(WaitForScreenFade());
+    }
+
+    /// <summary>
+    /// Waits for the screen to unfade before letting player input
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator WaitForScreenFade()
+    {
+        DeactivateInput();
+        yield return new WaitForSeconds(0.5f);
+        EnableInput();
+    }
+
+    /// <summary>
+    /// Turn off inputs
+    /// </summary>
+    public void DeactivateInput()
+    {
+        inputHandler.DeactivateInput();
+    }
+
+    /// <summary>
+    /// Turn on inputs
+    /// </summary>
+    public void EnableInput()
+    {
+        inputHandler.ActivateInput();
+    }
 
     /// <summary>
     /// Called from Input System
@@ -20,7 +60,6 @@ public class UIInputs : MonoBehaviour
     public void OnMove(InputAction.CallbackContext context) 
     {
         moveDir = context.ReadValue<Vector2>();
-
     }
     /// <summary>
     /// Called from Input System
@@ -33,7 +72,6 @@ public class UIInputs : MonoBehaviour
         {
             confirmPressed = context.ReadValueAsButton();
         }
-        confirmPressed = context.ReadValueAsButton();
     }
 
     /// <summary>
@@ -46,13 +84,13 @@ public class UIInputs : MonoBehaviour
         returnPressed = context.ReadValueAsButton();
     }
 
-    /// <summary>
-    /// Called from Input System
-    /// Assigns pause pressed bool to whether the pause button is pressed
-    /// </summary>
-    /// <param name="context"></param>
-    public void OnPause(InputAction.CallbackContext context)
+
+    private void LateUpdate()
     {
-        pausePressed = context.ReadValueAsButton();
+        //Turn off the relevant input bools at the end of each frame so they don't stay true
+        returnPressed = false;
+        confirmPressed = false;
+        //Reset move dir (so the direction cannot be held)
+        moveDir = new Vector2(0, 0);
     }
 }

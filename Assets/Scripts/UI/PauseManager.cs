@@ -4,44 +4,73 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using UnityEngine.InputSystem.UI;
 
 public class PauseManager : MonoBehaviour
 {
-    [SerializeField] PlayerInputs playerInputs;
-    [SerializeField] UIInputs uiInputs;
-    [SerializeField] GameObject PauseMenu;
-    [SerializeField] Animator sceneFadeAnimator;
-    [SerializeField] Button ContinueButton;
-    [SerializeField] Button QuitButton;
-    [SerializeField] EventSystem eventSystem;
+    [Header("References")]
+    [SerializeField] private PauseInputs pauseInputs;
+    [SerializeField] private GameObject PauseMenu;
+    [SerializeField] private Animator sceneFadeAnimator;
+    [SerializeField] private Button ContinueButton;
+    [SerializeField] private Button QuitButton;
+    [SerializeField] private EventSystem eventSystem;
+
+    [Header("Attributes")]
     [SerializeField] private string sceneToQuitTo;
     public static bool isPaused = false;
 
     // Start is called before the first frame update
     void Start()
     {
+        SetUpPauseMenu();
+    }
+
+    /// <summary>
+    /// Turns the pause menu off initially and adds event listeners to the on click events of the continue and quit buttons.
+    /// </summary>
+    void SetUpPauseMenu()
+    {
         PauseMenu.SetActive(false);
         ContinueButton.onClick.AddListener(UnPause);
-        QuitButton.onClick.AddListener(ReturnToTitleScreen);
+        QuitButton.onClick.AddListener(ReturnToPreviousScene);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (uiInputs.pausePressed||uiInputs.returnPressed)
+        CheckForPauseInputs();
+    }
+
+    /// <summary>
+    /// Checks the pause inputs and pauses and unpauses accordingly.
+    /// The pause button can also unpause if the game is already paused
+    /// Otherwise, the unpause/return button also unpauses the game
+    /// </summary>
+    private void CheckForPauseInputs()
+    {
+        //Pause button pauses and unpauses the game
+        if (pauseInputs.pausePressed)
         {
             if (isPaused)
             {
                 UnPause();
             }
+            else
+            {
+                Pause();
+            }
         }
-        if((uiInputs.pausePressed||playerInputs.pausePressed) && !isPaused)
+        //Unpause button unpauses the game
+        else if (pauseInputs.unPausePressed && isPaused)
         {
-            Pause();
+            UnPause();
         }
     }
 
+    /// <summary>
+    /// Activates the pause menu and sets time scale to 0. 
+    /// Also selects the continue button to begin with using the event system
+    /// </summary>
     private void Pause()
     {
         Time.timeScale = 0;
@@ -51,6 +80,9 @@ public class PauseManager : MonoBehaviour
         isPaused = true;
     }
 
+    /// <summary>
+    /// Deactivates the pause menu, and returns time scale to normal
+    /// </summary>
     private void UnPause()
     {
         PauseMenu.SetActive(false);
@@ -58,15 +90,27 @@ public class PauseManager : MonoBehaviour
         Time.timeScale = 1;
     }
 
-    private void ReturnToTitleScreen()
+    /// <summary>
+    /// Run when the quit button is clicked. Returns to the previous scene. The scene returned to is typed in manually using sceneToQuitTo
+    /// </summary>
+    private void ReturnToPreviousScene()
     {
         StartCoroutine(Quit());
     }
 
+    /// <summary>
+    /// Fades the scene out and loads the scene to quit to. 
+    /// </summary>
+    /// <returns></returns>
     IEnumerator Quit()
     {
+        //Return time scale to 1 because the game should be unpaused
+        Time.timeScale = 1;
+        PauseMenu.SetActive(false);
+        pauseInputs.DeactivateInput(); //prevent player from inputting anything
         sceneFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
+        isPaused = false; //game is not paused anymore
         SceneManager.LoadScene(sceneToQuitTo);
     }
 }

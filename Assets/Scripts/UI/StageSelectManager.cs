@@ -9,19 +9,21 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using System;
 
-public class StageSelect : MonoBehaviour
+public class StageSelectManager : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] UIInputs uiInputs;
-    [SerializeField] PlayerInput playerInput;
+    [SerializeField] private UIInputs uiInputs;
+    [SerializeField] private PlayerInput playerInput;
     [SerializeField] private Transform Player;
     [SerializeField] private Animator sceneFadeAnimator;
-    [SerializeField] EventSystem eventSystem;
+    [SerializeField] private EventSystem eventSystem;
 
     [Header("Attributes")]
     [SerializeField] private float playerMoveSpeed = 5;
 
-    InputSystemUIInputModule eventSystemInputs;
+    //The input module on the event system for stage select.
+    //This needs to be disabled to allow for the manual UI control used in this script. It is reenabled when the pause menu is opened. 
+    private InputSystemUIInputModule eventSystemInputs; 
 
     private int stageIndex = 0;
 
@@ -33,9 +35,10 @@ public class StageSelect : MonoBehaviour
     private Vector3 playerStartPos;
     private Vector3 playerEndPos;
 
+    private bool inTransition = false;
+
     private PlayerSave loadedSaveFile;
 
-    private bool inTransition = false; 
 
     /// <summary>
     /// Invoked when the player moves to a stage in another world (meaning the camera needs to be moved)
@@ -139,37 +142,31 @@ public class StageSelect : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        MovePlayerToStage();
-        PressStage();
-        /* For use later with pausing
+        /*
+         * If the game is paused, don't allow the player to move anywhere 
+        */
         if (!PauseManager.isPaused)
         {
+            //Disable the eventSystemInputs when the pause menu is closed
+            //This allows UI control to go back to this script again
             if (eventSystemInputs.enabled)
             {
-                playerInput.SwitchCurrentActionMap("SimulateUI");
                 eventSystemInputs.enabled = false;
-                eventSystem.SetSelectedGameObject(currentStage.gameObject);
+                eventSystem.SetSelectedGameObject(currentStage.gameObject); //highlight the current stage again
             }
-            MovePlayerIcon();
+            MovePlayerToStage();
             PressStage();
         }
         else
         {
+            //Enable the eventSystemInputs to allow for actual UI control to take over when the pause menu is open. 
+            //This is disabled normally because this script manually simulates UI control (and so having it enabled will interfere)
             if (!eventSystemInputs.enabled)
             {
-                playerInput.SwitchCurrentActionMap("Player");
                 eventSystemInputs.enabled = true;
             }
-
         }
-        */
 
-    }
-
-    private void LateUpdate()
-    {
-        //Reset move dir (so the direction cannot be held)
-        uiInputs.moveDir = new Vector2(0, 0);
     }
 
     /// <summary>
@@ -188,7 +185,7 @@ public class StageSelect : MonoBehaviour
     /// </summary>
     void MovePlayerToStage()
     {
-        //If can input and there is a direction pressed
+        //If there is a direction pressed
         if (uiInputs.moveDir.x != 0 && !inTransition)
         {
             var oldStageIndex = stageIndex; //used to check if the player is actually moving to a new stage or if the player cannot move any further
@@ -240,6 +237,7 @@ public class StageSelect : MonoBehaviour
     IEnumerator Load()
     {
         sceneFadeAnimator.SetTrigger("FadeOut");
+        uiInputs.DeactivateInput(); //prevent player input 
         loadedSaveFile.lastStageEntered = currentStage.stageName; //update last stage entered and save it
         SaveManager.SaveGame(loadedSaveFile);
         yield return new WaitForSeconds(0.5f);
@@ -254,9 +252,9 @@ public class StageSelect : MonoBehaviour
     /// <returns></returns>
     IEnumerator MoveToNewWorld()
     {
-        inTransition = true;
-        eventSystem.enabled = false;
         sceneFadeAnimator.SetTrigger("FadeOut");
+        eventSystem.enabled = false; //don't allow player to select and move to new icons 
+        inTransition = true;
         yield return new WaitForSeconds(0.5f);
         currentWorld = currentStage.world;
         SwitchWorld?.Invoke(currentWorld);

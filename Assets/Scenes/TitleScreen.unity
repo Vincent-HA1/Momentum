@@ -428,7 +428,7 @@ MonoBehaviour:
   m_Actions: {fileID: -944628639613478452, guid: 60033825d5e54e948a9d13d29a92160f,
     type: 3}
   m_NotificationBehavior: 2
-  m_UIInputModule: {fileID: 0}
+  m_UIInputModule: {fileID: 642675549}
   m_DeviceLostEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -499,9 +499,17 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 7e6c7517-77b2-4cfd-bfe9-779f5e8fc835
     m_ActionName: UI/Return[/Keyboard/k]
-  m_NeverAutoSwitchControlSchemes: 1
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6cebdf50-6e42-4fd9-9aae-34feed59e5a7
+    m_ActionName: Player/Pause[/Keyboard/escape]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 7776b0f8-031e-4282-8a05-ed0453c7f2ee
+    m_ActionName: SimulateUI/Pause[/Keyboard/escape]
+  m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard
-  m_DefaultActionMap: UI
+  m_DefaultActionMap: b4a80702-d2da-44a0-b44c-5d044e4c3669
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!114 &220103947
@@ -2854,6 +2862,7 @@ MonoBehaviour:
   file3Stage: {fileID: 907291765}
   file1Button: {fileID: 1775196193}
   sceneFadeAnimator: {fileID: 1650395804}
+  uiInputs: {fileID: 220103947}
 --- !u!1 &1775196191
 GameObject:
   m_ObjectHideFlags: 0

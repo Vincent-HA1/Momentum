@@ -134,6 +134,7 @@ public class GameManager : MonoBehaviour
     IEnumerator MovePlayerBackCoroutine()
     {
         screenFadeAnimator.SetTrigger("FadeOut");
+        playerInputs.DeactivateInput();//make sure the player cannot do anything
         yield return new WaitForSeconds(0.5f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -145,7 +146,7 @@ public class GameManager : MonoBehaviour
     IEnumerator GoToStageSelect()
     {
         playerTeleportEffect.SetActive(true);
-        playerInputs.DeactivateInput();
+        playerInputs.DeactivateInput(); //make sure the player cannot do anything
         //Move player and star
         yield return new WaitForSeconds(3);
         screenFadeAnimator.SetTrigger("FadeOut");

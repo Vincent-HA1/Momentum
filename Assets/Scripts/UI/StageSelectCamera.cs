@@ -5,7 +5,7 @@ using UnityEngine;
 public class StageSelectCamera : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private StageSelect stageSelect;
+    [SerializeField] private StageSelectManager stageSelect;
     [Header("Attributes")]
     [Tooltip("This is the canvas width of the stage select divided by 100. Set this to whatever the canvas width of the stage select canvas is over 100")]
     [SerializeField] private float screenWidth = 19.2f;

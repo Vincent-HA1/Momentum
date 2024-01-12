@@ -82,12 +82,6 @@ public class PlayerController : MonoBehaviour
         Move();
     }
 
-    //Turn off jump pressed at the end of every grame
-    private void LateUpdate()
-    {
-        playerInput.jumpPressed = false;
-    }
-
     /// <summary>
     /// Moves the player using the character controller based on the move direction from the player input
     /// Also applies all other forces stored to the player such as the vertical velocity and momentum forces

@@ -22,6 +22,8 @@ public class SaveSlotManager : MonoBehaviour
 
     [Header("Other references")]
     [SerializeField] private Animator sceneFadeAnimator;
+    [SerializeField] private UIInputs uiInputs;
+
 
 
     private PlayerSave file1Save;
@@ -126,6 +128,7 @@ public class SaveSlotManager : MonoBehaviour
     /// <returns></returns>
     IEnumerator FadeToStageSelect()
     {
+        uiInputs.DeactivateInput();
         sceneFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
         SceneManager.LoadScene("StageSelect");

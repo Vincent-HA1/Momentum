@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class TitleScreen : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class TitleScreen : MonoBehaviour
     {
         inTitleScreen = true; //In title screen to begin with
     }
+
 
     // Update is called once per frame
     void Update()

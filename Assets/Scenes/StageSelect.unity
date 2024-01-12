@@ -2668,7 +2668,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &504052264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2681,8 +2681,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d57ba7cb25b8f0c4db32df727b86bac8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerInputs: {fileID: 0}
-  uiInputs: {fileID: 1988983769}
+  pauseInputs: {fileID: 1988983770}
   PauseMenu: {fileID: 1737939614}
   sceneFadeAnimator: {fileID: 2032692650}
   ContinueButton: {fileID: 1219128058}
@@ -10414,6 +10413,7 @@ GameObject:
   - component: {fileID: 1988983767}
   - component: {fileID: 1988983768}
   - component: {fileID: 1988983769}
+  - component: {fileID: 1988983770}
   m_Layer: 0
   m_Name: StageSelectCanvas
   m_TagString: Untagged
@@ -10589,12 +10589,24 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1988983770}
+        m_TargetAssemblyTypeName: PauseInputs, Assembly-CSharp
+        m_MethodName: OnUnPause
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 7e6c7517-77b2-4cfd-bfe9-779f5e8fc835
     m_ActionName: UI/Return[/Keyboard/k]
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1988983769}
-        m_TargetAssemblyTypeName: UIInputs, Assembly-CSharp
+      - m_Target: {fileID: 1988983770}
+        m_TargetAssemblyTypeName: PauseInputs, Assembly-CSharp
         m_MethodName: OnPause
         m_Mode: 0
         m_Arguments:
@@ -10647,6 +10659,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveDir: {x: 0, y: 0}
+--- !u!114 &1988983770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1988983762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8131efd68da5bde41a7f630e71ab70e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2013126112
 GameObject:
   m_ObjectHideFlags: 0
@@ -11206,7 +11230,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2032692649
 RectTransform:
   m_ObjectHideFlags: 0

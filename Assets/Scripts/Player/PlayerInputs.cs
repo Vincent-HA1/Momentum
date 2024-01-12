@@ -6,8 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerInputs : MonoBehaviour
 {
     public bool storeMomentumPressed { get; private set; }
-    public bool jumpPressed;
-    public bool pausePressed { get; private set; }
+    public bool jumpPressed { get; private set; }
 
     public Vector2 moveDir { get; private set; }
     private PlayerInput inputHandler;
@@ -17,13 +16,31 @@ public class PlayerInputs : MonoBehaviour
         InitialiseInput();
     }
 
+
     /// <summary>
     /// Retrieve and turn on the inputHandler
     /// </summary>
     private void InitialiseInput()
     {
         inputHandler = GetComponent<PlayerInput>();
+        StartCoroutine(WaitForScreenFade());
+    }
+
+    /// <summary>
+    /// Waits for the screen to unfade before letting player input
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator WaitForScreenFade()
+    {
+        DeactivateInput();
+        yield return new WaitForSeconds(0.5f);
         EnableInput();
+    }
+
+    //Turn off jump pressed at the end of every frame (so it doesnt stay true)
+    private void LateUpdate()
+    {
+        jumpPressed = false;
     }
 
 
@@ -41,16 +58,6 @@ public class PlayerInputs : MonoBehaviour
     public void EnableInput()
     {
         inputHandler.ActivateInput();
-    }
-
-    public void SwitchToUIScheme()
-    {
-        inputHandler.SwitchCurrentActionMap("SimulateUI");
-    }
-
-    public void SwitchToPlayerScheme()
-    {
-        inputHandler.SwitchCurrentActionMap("Player");
     }
 
     /// <summary>
@@ -83,13 +90,4 @@ public class PlayerInputs : MonoBehaviour
         storeMomentumPressed = context.ReadValueAsButton();
     }
 
-    /// <summary>
-    /// Called from Input System
-    /// Assigns the pausePressed bool to whether the pause button is pressed 
-    /// </summary>
-    /// <param name="context"></param>
-    public void OnPause(InputAction.CallbackContext context)
-    {
-        pausePressed = context.ReadValueAsButton();
-    }
 }
