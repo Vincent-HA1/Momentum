@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private UIManager uiManager;
     [SerializeField] private TeleportManager teleportManager;
     [SerializeField] private FallManager fallManager;
+    [SerializeField] private TimerManager timerManager;
     [SerializeField] private FinishZone finishZone;
     [SerializeField] private Transform Player;
     [SerializeField] private Animator screenFadeAnimator;
@@ -69,9 +70,10 @@ public class GameManager : MonoBehaviour
         pickupManager.AllPickupsCollected += SetAllPickupsCollected;
         pickupManager.PickedUpStar += StarPickupEffects;
         teleportManager.ReachedDestination += LandedFromTeleport;
-        fallManager.FallOffStage += MovePlayerBackToStart;
+        fallManager.FallOffStage += PlayerDeath;
         finishZone.EnterFinishZone += EndStage;
-        playerObjectInteractions.HitByObstacle += MovePlayerBackToStart;
+        timerManager.TimerEnded += FailedStage;
+        playerObjectInteractions.HitByObstacle += PlayerDeath;
     }
 
     /// <summary>
@@ -92,7 +94,7 @@ public class GameManager : MonoBehaviour
     {
         teleportManager.SetNextSectionToMoveTo();
         playerInputs.DeactivateInput();
-        playerEffectsManager.ActivateTeleportEffect();//playerTeleportEffect.SetActive(true);
+        playerEffectsManager.ActivateTeleportEffect();
     }
 
     /// <summary>
@@ -101,7 +103,18 @@ public class GameManager : MonoBehaviour
     private void LandedFromTeleport()
     {
         playerInputs.EnableInput();
-        playerEffectsManager.DeactivateTeleportEffect();//playerTeleportEffect.SetActive(false);
+        playerEffectsManager.DeactivateTeleportEffect();
+    }
+
+    /// <summary>
+    /// The timer has ended so the stage has been failed, so return back to stage select
+    /// </summary>
+    private void FailedStage()
+    {
+        //save playtime, but don't add stage to cleared stages
+        SaveProgress();
+        playerEffectsManager.RunDeathEffect();
+        StartCoroutine(GoToStageSelect());
     }
 
     /// <summary>
@@ -114,6 +127,8 @@ public class GameManager : MonoBehaviour
         {
             //the level has been completed, so show the UI
             uiManager.ShowEndLevelText();
+            AddStageToClearedStages();
+            SaveProgress();
             //Go to stage select scene
             StartCoroutine(GoToStageSelect());
         }
@@ -123,16 +138,18 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Starts the coroutine to move the player back to the start of the stage after a screen fade
     /// </summary>
-    private void MovePlayerBackToStart()
+    private void PlayerDeath()
     {
-        StartCoroutine(MovePlayerBackCoroutine());
+        //save playtime, but don't add stage to cleared stages
+        SaveProgress();
+        StartCoroutine(MovePlayerBackToStartCoroutine());
     }
 
     /// <summary>
     /// Fades the screen out and in and moves the player back to the start position
     /// </summary>
     /// <returns></returns>
-    IEnumerator MovePlayerBackCoroutine()
+    IEnumerator MovePlayerBackToStartCoroutine()
     {
         playerInputs.DeactivateInput();//make sure the player cannot do anything
         playerEffectsManager.RunDeathEffect();
@@ -148,31 +165,32 @@ public class GameManager : MonoBehaviour
     /// <returns></returns>
     IEnumerator GoToStageSelect()
     {
-        playerEffectsManager.ActivateTeleportEffect();//playerTeleportEffect.SetActive(true);
         playerInputs.DeactivateInput(); //make sure the player cannot do anything
-        //Move player and star
         yield return new WaitForSeconds(3);
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
-        //Save Game 
-        SaveProgress();
         SceneManager.LoadScene("StageSelect");
     }
 
     /// <summary>
-    /// Save the progress at the end of the level.
-    /// Adds this stage to the cleared stages list and saves the game
+    /// Saves the save file 
     /// </summary>
     private void SaveProgress()
+    {
+        SaveManager.SaveGame(loadedSaveFile);
+    }
+
+    /// <summary>
+    /// Adds this stage to the cleared stages list of the save file
+    /// </summary>
+    private void AddStageToClearedStages()
     {
         string clearedStage = SceneManager.GetActiveScene().name;
         if (!loadedSaveFile.clearedStages.Contains(clearedStage))
         {
             loadedSaveFile.clearedStages.Add(clearedStage);
         }
-        SaveManager.SaveGame(loadedSaveFile);
     }
-
     /// <summary>
     /// Gets the save file and stores it in loadedSaveFile
     /// </summary>

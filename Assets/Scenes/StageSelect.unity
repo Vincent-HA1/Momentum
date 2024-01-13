@@ -10050,7 +10050,7 @@ MonoBehaviour:
   parentStage: {fileID: 413493358}
   clearedColor: {r: 0, g: 0.6658902, b: 1, a: 1}
   world: 1
-  scene: {fileID: 102900000, guid: 99c9720ab356a0642a771bea13969a05, type: 3}
+  scene: {fileID: 102900000, guid: 690594e5c69175346b15665f2e8f66dd, type: 3}
 --- !u!1 &1907730674
 GameObject:
   m_ObjectHideFlags: 0
@@ -10658,7 +10658,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fc613e66a9cedc44980533fab23143a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveDir: {x: 0, y: 0}
 --- !u!114 &1988983770
 MonoBehaviour:
   m_ObjectHideFlags: 0
