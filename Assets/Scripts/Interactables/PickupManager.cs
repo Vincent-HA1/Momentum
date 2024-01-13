@@ -49,11 +49,19 @@ public class PickupManager : MonoBehaviour
     }
 
 
+    /// <summary>
+    /// The effects of picking up a star. Adds the score of the pickup to the total score.
+    /// If the pickup is not the final pickup, it also invokes an event to teleport the player to the next section
+    /// </summary>
+    /// <param name="pickup"></param>
     void StarPickupEffects(Pickup pickup)
     {
         AddToScore(pickup); //add the score of the pickup
-        //teleport player to the next section
-        PickedUpStar?.Invoke();
+        if (pickupsToCollect != 0)
+        {
+            //teleport player to the next section
+            PickedUpStar?.Invoke();
+        }
     }
 
     /// <summary>

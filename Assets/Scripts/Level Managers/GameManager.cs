@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
 
     private PlayerSave loadedSaveFile;
 
+    private Vector3 playerStartPos;
     /// <summary>
     /// Indicates whether all the pickups in the stage are collected
     /// </summary>
@@ -29,6 +30,8 @@ public class GameManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        //set player start position
+        playerStartPos = Player.transform.position;
         GetProgress();
         GetPlayerReferences();
         InitialiseEventCallbacks();
@@ -36,6 +39,14 @@ public class GameManager : MonoBehaviour
     }
 
     private void Update()
+    {
+        AddPlayTime();
+    }
+
+    /// <summary>
+    /// Add playtime to the current save file
+    /// </summary>
+    private void AddPlayTime()
     {
         loadedSaveFile.playTime = loadedSaveFile.playTime.AddSeconds(Time.deltaTime);
     }
@@ -79,11 +90,30 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// Run when all pickups have been collected
     /// Sets the boolean to true, and changes the look of the finish zone
+    /// Moves the player back to the start position
     /// </summary>
     private void SetAllPickupsCollected()
     {
         allPickupsCollected = true;
         finishZone.ShowTheFinishZoneIsOpen();
+        //fade screen and teleport back to start
+        StartCoroutine(MovePlayerToStartPosition());
+    }
+
+    /// <summary>
+    /// Coroutine that fades the screen and then returns the player to the starting position
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator MovePlayerToStartPosition()
+    {
+        playerInputs.DeactivateInput();
+        screenFadeAnimator.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(0.5f);
+        Player.transform.position = playerStartPos;
+        screenFadeAnimator.SetTrigger("FadeIn");
+        yield return new WaitForSeconds(0.5f);
+        playerInputs.EnableInput();
+
     }
 
     /// <summary>
@@ -97,12 +127,16 @@ public class GameManager : MonoBehaviour
         playerEffectsManager.ActivateTeleportEffect();
     }
 
+
     /// <summary>
     /// After reaching the teleport destination, input is enabled again and the effect is disabled
     /// </summary>
     private void LandedFromTeleport()
     {
-        playerInputs.EnableInput();
+        if (!allPickupsCollected)
+        {
+            playerInputs.EnableInput();
+        }
         playerEffectsManager.DeactivateTeleportEffect();
     }
 
@@ -142,14 +176,14 @@ public class GameManager : MonoBehaviour
     {
         //save playtime, but don't add stage to cleared stages
         SaveProgress();
-        StartCoroutine(MovePlayerBackToStartCoroutine());
+        StartCoroutine(RestartLevel());
     }
 
     /// <summary>
-    /// Fades the screen out and in and moves the player back to the start position
+    /// Fades the screen out and in and reloads the scene
     /// </summary>
     /// <returns></returns>
-    IEnumerator MovePlayerBackToStartCoroutine()
+    IEnumerator RestartLevel()
     {
         playerInputs.DeactivateInput();//make sure the player cannot do anything
         playerEffectsManager.RunDeathEffect();
