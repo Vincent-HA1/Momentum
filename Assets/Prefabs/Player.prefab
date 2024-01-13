@@ -10039,7 +10039,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1167
+  m_VersionIndex: 1170
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -15384,8 +15384,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ff7aa2ec39629b4387777ecaf1608de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TeleportEffect: {fileID: 1027997503}
-  DeathEffect: {fileID: 1934463959}
+  PlayerTeleportEffect: {fileID: 1027997503}
+  PlayerDeathEffect: {fileID: 1934463959}
 --- !u!1 &7171989417616032049
 GameObject:
   m_ObjectHideFlags: 0
