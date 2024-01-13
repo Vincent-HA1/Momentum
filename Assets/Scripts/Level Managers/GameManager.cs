@@ -12,12 +12,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private FallManager fallManager;
     [SerializeField] private FinishZone finishZone;
     [SerializeField] private Transform Player;
-    [SerializeField] private GameObject playerTeleportEffect;
     [SerializeField] private Animator screenFadeAnimator;
 
     //Components retrieved from player transform
     private PlayerInputs playerInputs;
     private PlayerObjectInteractions playerObjectInteractions;
+    private PlayerEffectsManager playerEffectsManager;
 
     private PlayerSave loadedSaveFile;
 
@@ -46,6 +46,7 @@ public class GameManager : MonoBehaviour
     {
         playerInputs = Player.GetComponent<PlayerInputs>();
         playerObjectInteractions = Player.GetComponent<PlayerObjectInteractions>();
+        playerEffectsManager = Player.GetComponent<PlayerEffectsManager>();
     }
 
     /// <summary>
@@ -91,7 +92,7 @@ public class GameManager : MonoBehaviour
     {
         teleportManager.SetNextSectionToMoveTo();
         playerInputs.DeactivateInput();
-        playerTeleportEffect.SetActive(true);
+        playerEffectsManager.ActivateTeleportEffect();//playerTeleportEffect.SetActive(true);
     }
 
     /// <summary>
@@ -100,7 +101,7 @@ public class GameManager : MonoBehaviour
     private void LandedFromTeleport()
     {
         playerInputs.EnableInput();
-        playerTeleportEffect.SetActive(false);
+        playerEffectsManager.DeactivateTeleportEffect();//playerTeleportEffect.SetActive(false);
     }
 
     /// <summary>
@@ -133,8 +134,10 @@ public class GameManager : MonoBehaviour
     /// <returns></returns>
     IEnumerator MovePlayerBackCoroutine()
     {
-        screenFadeAnimator.SetTrigger("FadeOut");
         playerInputs.DeactivateInput();//make sure the player cannot do anything
+        playerEffectsManager.RunDeathEffect();
+        yield return new WaitForSeconds(0.5f);
+        screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
@@ -145,7 +148,7 @@ public class GameManager : MonoBehaviour
     /// <returns></returns>
     IEnumerator GoToStageSelect()
     {
-        playerTeleportEffect.SetActive(true);
+        playerEffectsManager.ActivateTeleportEffect();//playerTeleportEffect.SetActive(true);
         playerInputs.DeactivateInput(); //make sure the player cannot do anything
         //Move player and star
         yield return new WaitForSeconds(3);

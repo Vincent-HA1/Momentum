@@ -11937,7 +11937,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh-90214
+  m_Name: pb_Mesh-1374
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -12303,6 +12303,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxMoveSpeed: 3
+  acceleration: 1.5
+  angleOfSwing: 45
 --- !u!43 &248720784
 Mesh:
   m_ObjectHideFlags: 0
@@ -123218,6 +123221,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxMoveSpeed: 3
+  acceleration: 1.5
+  angleOfSwing: 45
 --- !u!64 &1295724299
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -127871,6 +127877,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxMoveSpeed: 3
+  acceleration: 1.5
+  angleOfSwing: 45
 --- !u!43 &1367577039
 Mesh:
   m_ObjectHideFlags: 0
@@ -133093,11 +133102,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 7171989415992620154, guid: 09076d347ab51ad49bdc02c157bb8b8d,
-        type: 3}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {fileID: 210843459}
     - target: {fileID: 7171989415992620155, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_Mesh
@@ -133111,7 +133115,7 @@ PrefabInstance:
     - target: {fileID: 7171989415992620158, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_VersionIndex
-      value: 1149
+      value: 1152
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
@@ -135365,6 +135369,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxMoveSpeed: 3
+  acceleration: 1.5
+  angleOfSwing: 45
 --- !u!64 &1623714644
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -147077,6 +147084,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxMoveSpeed: 3
+  acceleration: 1.5
+  angleOfSwing: 45
 --- !u!1 &1796845732
 GameObject:
   m_ObjectHideFlags: 0
@@ -184005,7 +184015,6 @@ MonoBehaviour:
   fallManager: {fileID: 0}
   finishZone: {fileID: 0}
   Player: {fileID: 2018666753}
-  playerTeleportEffect: {fileID: 0}
   screenFadeAnimator: {fileID: 0}
 --- !u!4 &1990422830
 Transform:
@@ -184431,6 +184440,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxMoveSpeed: 3
+  acceleration: 1.5
+  angleOfSwing: 45
 --- !u!43 &2037241755
 Mesh:
   m_ObjectHideFlags: 0
