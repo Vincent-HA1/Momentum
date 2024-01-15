@@ -19,18 +19,20 @@ public class PoleSwinging : MonoBehaviour
     [SerializeField] private float poleCheckRadius = 0.8f;
     [Tooltip("The force of the jump off the pole. Increase to make the jump larger")]
     [SerializeField] private float poleJumpForce = 15;
+    [Tooltip("Half of the width of the horizontal poles. Used to calculate the starting point of the player on the pole")]
+    [SerializeField] private float horizontalPoleHalfWidth = 1.5f;
 
     private float rotSpeed = 10;
     private float verticalSpeedOnPole = 5;
     private float rotAcceleration = 20;
     private float _maxRotSpeed = 10;
     private bool setUpPoleDetails = false;
-    private float angleOnRope;
-    private Vector3 startingPositionOnRope;
+    private float angleOnPole;
+    private Vector3 startingPositionOnPole;
     private Transform currentPole;
-    //specific directions for jumping off both types of both
-    private Vector3 verticalPoleJumpDir = new Vector3(1 / 3, 2.5f, 1 / 3);
-    private Vector3 horizontalPoleJumpDir = new Vector3(0, 2.5f, 1 / 3);
+    private Vector3 poleJumpDir = new Vector3(0.3f, 2.5f, 0.3f);
+
+    private Vector3 poleDirectionOfRotation;
 
     //References for components on the player 
     private MomentumController momentumController;
@@ -53,9 +55,17 @@ public class PoleSwinging : MonoBehaviour
     void Update()
     {
         CheckForPole();
+        GetPlayerInput();
         SetPlayerRotationAndPositionOnPole();
+        JumpOffPole();
     }
 
+    private float playerDir;
+    private void GetPlayerInput()
+    {
+        Vector3 playerDirection = new Vector3(-playerInput.moveDir.y, 0, playerInput.moveDir.x);
+        playerDir = Vector3.Dot(playerDirection, poleDirectionOfRotation);
+    }
     /// <summary>
     /// Responsible for moving and rotating the player when on a pole
     /// </summary>
@@ -91,24 +101,12 @@ public class PoleSwinging : MonoBehaviour
     private void MoveAndRotateOnVerticalPole()
     {
         rotSpeed = -playerInput.moveDir.x * _maxRotSpeed;
-        angleOnRope = angleOnRope + rotSpeed * Time.deltaTime;
-        transform.rotation = Quaternion.Euler(new Vector3(0, angleOnRope * Mathf.Rad2Deg, 0));
-        transform.position = startingPositionOnRope + (transform.rotation * new Vector3(characterController.radius, 0, 0));
+        angleOnPole = angleOnPole + rotSpeed * Time.deltaTime;
+        transform.rotation = Quaternion.Euler(new Vector3(0, angleOnPole * Mathf.Rad2Deg, 0));
+        transform.position = startingPositionOnPole + (transform.rotation * new Vector3(characterController.radius, 0, 0));
         //Move the starting position of the player on the rope by a vertical amount, clamped to the top and bottom of the rope with an offset
         //This has the effect of moving the player, as well as the starting point of the rotation around the pole
-        startingPositionOnRope = new Vector3(startingPositionOnRope.x, Mathf.Clamp(startingPositionOnRope.y + playerInput.moveDir.y * verticalSpeedOnPole * Time.deltaTime, currentPole.position.y -1.5f, currentPole.position.y + 1.5f), startingPositionOnRope.z);
-        if (playerInput.jumpPressed)
-        {
-            //Jump off rope
-            Vector3 playerDirection = new Vector3(playerInput.moveDir.x, 1, playerInput.moveDir.y);
-            OnJumpOffPole?.Invoke(Vector3.Scale(verticalPoleJumpDir, playerDirection) * poleJumpForce); //jump off using the player direction and the direction multiplier specified
-            //Reset all the variables that indicate the player is on a pole
-            currentPole = null;
-            isOnPole = false;
-            //Set this true to prevent isOnPole from becoming true for a short time (so it doesn't trigger when the player is jumping off the pole)
-            jumpedOffPole = true;
-            StartCoroutine(SetJumpOffPoleFalse());
-        }
+        startingPositionOnPole = new Vector3(startingPositionOnPole.x, Mathf.Clamp(startingPositionOnPole.y + playerInput.moveDir.y * verticalSpeedOnPole * Time.deltaTime, currentPole.position.y -1.5f, currentPole.position.y + 1.5f), startingPositionOnPole.z);
     }
 
     /// <summary>
@@ -117,22 +115,28 @@ public class PoleSwinging : MonoBehaviour
     /// </summary>
     private void MoveAndRotateOnHorizontalPole()
     {
-        rotSpeed = Mathf.Clamp(rotSpeed + -playerInput.moveDir.y * rotAcceleration * Time.deltaTime, -_maxRotSpeed, _maxRotSpeed); //speed changes over time 
-        angleOnRope = angleOnRope + rotSpeed * Time.deltaTime;
+        rotSpeed = Mathf.Clamp(rotSpeed + playerDir * rotAcceleration * Time.deltaTime, -_maxRotSpeed, _maxRotSpeed);//-playerInput.moveDir.y * rotAcceleration * Time.deltaTime, -_maxRotSpeed, _maxRotSpeed); //speed changes over time 
+        angleOnPole = angleOnPole + rotSpeed * Time.deltaTime;
         //When the player has stopped moving, mimic a spinning effect by having the rotation slow to 0 
-        if (playerInput.moveDir == Vector2.zero)
+        if (playerDir==0)
         {
             float rate = Mathf.Abs(1 - Mathf.Abs(rotSpeed) / 10) + 0.5f * Time.deltaTime; //the rate is calculated proportionally to the difference between the speed and 0
             rotSpeed = Mathf.Lerp(10 * Mathf.Sign(rotSpeed), 0, rate);
         }
-        transform.rotation = Quaternion.Euler(new Vector3(Mathf.Rad2Deg * angleOnRope, 0, 0)); //convert into euler angles
-        transform.position = startingPositionOnRope + (transform.rotation * new Vector3(0, characterController.radius, 0)); //also move the player around the rope
+        transform.rotation = Quaternion.Euler(Mathf.Rad2Deg * angleOnPole * poleDirectionOfRotation);
+        transform.position = startingPositionOnPole + (transform.rotation * new Vector3(0, characterController.radius, 0)); //also move the player around the rope
+    }
 
-        if (playerInput.jumpPressed)
+    /// <summary>
+    /// Jumps off the pole at a set direction
+    /// </summary>
+    private void JumpOffPole()
+    {
+        if (playerInput.jumpPressed && isOnPole)
         {
-            //Jump off rope
+            //Jump off pole
             Vector3 playerDirection = new Vector3(playerInput.moveDir.x, 1, playerInput.moveDir.y);
-            OnJumpOffPole?.Invoke(Vector3.Scale(horizontalPoleJumpDir, playerDirection) * poleJumpForce); //Move in the direction of the player multiplied by the set direction for this jump
+            OnJumpOffPole?.Invoke(Vector3.Scale(poleJumpDir, playerDirection) * poleJumpForce); //Move in the direction of the player multiplied by the set direction for this jump
             currentPole = null;
             isOnPole = false;
             //Set this true to prevent isOnPole from becoming true for a short time (so it doesn't trigger when the player is jumping off the pole)
@@ -155,6 +159,7 @@ public class PoleSwinging : MonoBehaviour
     /// <summary>
     /// Initialise variables based on the pole the player has got on
     /// Set the starting position based on offsets from the pole
+    /// Also sets the direction of rotation, which determines the direction that the player spins around the pole
     /// </summary>
     private void SetUpPoleDetails()
     {
@@ -163,12 +168,23 @@ public class PoleSwinging : MonoBehaviour
         //Different starting positions based on if the pole is vertical or horizontal.
         if (currentPole.tag == "Vertical Pole")
         {
-            startingPositionOnRope = new Vector3(currentPole.position.x - 0.4f, currentPole.position.y, currentPole.position.z - 0.3f);
+            startingPositionOnPole = new Vector3(currentPole.position.x - 0.4f, currentPole.position.y, currentPole.position.z - 0.3f);
+            poleDirectionOfRotation = Vector3.right;
         }
         else
         {
             rotSpeed = _maxRotSpeed * -playerInput.moveDir.y; //set rotation speed immediately so the player starts rotating in the direction of their movement
-            startingPositionOnRope = new Vector3(Mathf.Clamp(transform.position.x, currentPole.position.x - 1.5f + characterController.radius, currentPole.position.x + 1.5f - characterController.radius), currentPole.position.y - characterController.radius / 2, currentPole.position.z - characterController.radius);
+            //Set the different starting positions on the pole depending on the orientation of the pole (i.e. whether it faces forward or sideways)
+            if (currentPole.rotation.eulerAngles.y == 90)
+            {
+                startingPositionOnPole = new Vector3(currentPole.position.x - characterController.radius, currentPole.position.y - characterController.radius / 2, Mathf.Clamp(transform.position.z, currentPole.position.z - horizontalPoleHalfWidth + characterController.radius, currentPole.position.z + horizontalPoleHalfWidth - characterController.radius));
+            }
+            else if (currentPole.rotation.eulerAngles.y == 0)
+            {
+                startingPositionOnPole = new Vector3(Mathf.Clamp(transform.position.x, currentPole.position.x - horizontalPoleHalfWidth + characterController.radius, currentPole.position.x + horizontalPoleHalfWidth - characterController.radius), currentPole.position.y - characterController.radius / 2, currentPole.position.z - characterController.radius);
+            }
+            //set the direction of rotation. If facing forward, then the player needs to rotate one way, if they are facing sideways, they need to rotate another wau
+            poleDirectionOfRotation = currentPole.rotation.eulerAngles.y == 90 ? Vector3.forward : Vector3.right;
         }
         momentumController.AllowMomentumStoringAgain(); //going on a pole resets the charges so the player can store momentum again
     }
@@ -180,7 +196,7 @@ public class PoleSwinging : MonoBehaviour
     {
         Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         //Don't set true while jumpedOffPole is true (allowing the player to not get stuck to the pole in the process of jumping off it)
-        if (Physics.CheckSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Ignore) && !jumpedOffPole)
+        if (Physics.CheckSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Collide) && !jumpedOffPole)
         {
             isOnPole = true; //don't set it when its false, as the player only leaves the pole when they press to jump off it
         }
@@ -193,7 +209,7 @@ public class PoleSwinging : MonoBehaviour
     private Transform GetPole()
     {
         Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        Collider[] colliders = Physics.OverlapSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Ignore);
+        Collider[] colliders = Physics.OverlapSphere(positionToCheck, poleCheckRadius, poleLayers, QueryTriggerInteraction.Collide);
         return colliders[0].transform;
     }
 
