@@ -44,9 +44,10 @@ GameObject:
   - component: {fileID: 4804214570869232402}
   - component: {fileID: 4804214570869232401}
   - component: {fileID: 4804214570869232400}
+  - component: {fileID: 2114944273}
   m_Layer: 0
   m_Name: Main Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -58,9 +59,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4804214570869232407}
-  m_LocalRotation: {x: 0.38268343, y: -0, z: -0, w: 0.92387956}
-  m_LocalPosition: {x: 0, y: 7.64, z: -5.68}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0.38268343, y: 0, z: 0, w: 0.92387956}
+  m_LocalPosition: {x: -0.424762, y: 6.6557455, z: -5.9}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_Children: []
   m_Father: {fileID: 4804214570221515344}
   m_RootOrder: 1
@@ -129,7 +130,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 0}
-  heightFromPlayer: 6
+  playerInputs: {fileID: 0}
+  layersToCheck:
+    serializedVersion: 2
+    m_Bits: 137
+  offset: {x: 0, y: 8, z: -5}
+  aboveObstructionRotation: {x: 60, y: 0, z: 0}
+--- !u!65 &2114944273
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4804214570869232407}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 5, y: 5, z: 5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4804214571050479681
 GameObject:
   m_ObjectHideFlags: 0
@@ -218,4 +237,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 0}
-  heightFromPlayer: 6
+  playerInputs: {fileID: 0}
+  layersToCheck:
+    serializedVersion: 2
+    m_Bits: 137
+  offset: {x: 0, y: 8, z: -5}
+  aboveObstructionRotation: {x: 60, y: 0, z: 0}
