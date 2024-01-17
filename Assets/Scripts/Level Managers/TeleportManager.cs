@@ -40,7 +40,7 @@ public class TeleportManager : MonoBehaviour
     }
 
     // Update is called once per frame
-    void LateUpdate()
+    void Update()
     {
         MovePlayerToNextPosition();
     }

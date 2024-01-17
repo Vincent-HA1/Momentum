@@ -131,10 +131,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Player: {fileID: 0}
   playerInputs: {fileID: 0}
+  layerChecks: {fileID: 0}
   layersToCheck:
     serializedVersion: 2
-    m_Bits: 137
-  offset: {x: 0, y: 8, z: -5}
+    m_Bits: 136
+  offset: {x: 0, y: 8, z: -6}
   aboveObstructionRotation: {x: 60, y: 0, z: 0}
 --- !u!65 &2114944273
 BoxCollider:
@@ -238,6 +239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Player: {fileID: 0}
   playerInputs: {fileID: 0}
+  layerChecks: {fileID: 0}
   layersToCheck:
     serializedVersion: 2
     m_Bits: 137

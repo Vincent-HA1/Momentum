@@ -7,6 +7,7 @@ public class CameraController : MonoBehaviour
     [Header("References")]
     [SerializeField] private Transform Player;
     [SerializeField] private PlayerInputs playerInputs;
+    [SerializeField] private LayerChecks layerChecks;
     [Tooltip("The layers that stop the player (and so should stop the camera). Basically all physical layers")]
     [SerializeField] private LayerMask layersToCheck;
     [Header("Attributes")]
@@ -49,8 +50,8 @@ public class CameraController : MonoBehaviour
     {
         RaycastHit hit;
         //start raycast above player (so checks stuff behind them that the camera will get blocked by)
-        Physics.Raycast(Player.transform.position + new Vector3(0, 2, 0), -Vector3.forward, out hit, 5, layersToCheck, QueryTriggerInteraction.Ignore);
-        if (hit.collider != null)
+        Physics.Raycast(Player.transform.position + new Vector3(0, 2, 0), Vector3.back, out hit, 5, layersToCheck, QueryTriggerInteraction.Ignore);
+        if (hit.collider != null && layerChecks.groundBelow)
         {
             targetZPosition = hit.point.z;
             return true;

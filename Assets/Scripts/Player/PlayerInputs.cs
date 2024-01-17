@@ -5,6 +5,9 @@ using UnityEngine.InputSystem;
 
 public class PlayerInputs : MonoBehaviour
 {
+    [Header("Attributes")]
+    [SerializeField] private bool canUseMomentumInThisStage = true;
+
     public bool storeMomentumPressed { get; private set; }
     public bool jumpPressed { get; private set; }
 
@@ -87,7 +90,10 @@ public class PlayerInputs : MonoBehaviour
     /// <param name="context"></param>
     public void OnStoreMomentum(InputAction.CallbackContext context)
     {
-        storeMomentumPressed = context.ReadValueAsButton();
+        if (canUseMomentumInThisStage)
+        {
+            storeMomentumPressed = context.ReadValueAsButton();
+        }
     }
 
 }

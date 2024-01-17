@@ -23,6 +23,7 @@ public class LayerChecks : MonoBehaviour
     [SerializeField] private LayerMask damagingObstacleLayers;
 
     public bool isGrounded { get; private set; }
+    public bool groundBelow { get; private set; }
     public bool isOnWall { get; private set; }
     public bool isOnBouncePad { get; private set; }
     public bool isOnSpeedRamp { get; private set; }
@@ -50,6 +51,7 @@ public class LayerChecks : MonoBehaviour
     private void CheckForLayers()
     {
         CheckForGround();
+        CheckForGroundBelow();
         CheckForWall();
         CheckForBouncePad();
         CheckForSpeedFloor();
@@ -65,6 +67,16 @@ public class LayerChecks : MonoBehaviour
         Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
         isGrounded = Physics.CheckSphere(positionToCheck, groundCheckRadius, groundLayers, QueryTriggerInteraction.Ignore);
     }
+
+    /// <summary>
+    /// Checks if there is any ground below the player, or that they're free falling
+    /// </summary>
+    private void CheckForGroundBelow()
+    {
+        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y + groundOffset, transform.position.z);
+        groundBelow = Physics.Raycast(positionToCheck, Vector3.down, Mathf.Infinity, groundLayers, QueryTriggerInteraction.Ignore);
+    }
+
 
     /// <summary>
     /// Checks if the player is on a wall
@@ -123,7 +135,7 @@ public class LayerChecks : MonoBehaviour
     {
         Vector3 startPos = new Vector3(transform.position.x, transform.position.y + characterController.height / 2, transform.position.z);
         Vector3 endPos = new Vector3(transform.position.x, transform.position.y - characterController.height / 2, transform.position.z);
-        collideWithObstacle = Physics.CheckCapsule(startPos, endPos, characterController.radius, damagingObstacleLayers, QueryTriggerInteraction.Ignore);
+        collideWithObstacle = Physics.CheckCapsule(startPos, endPos, characterController.radius - 0.1f, damagingObstacleLayers, QueryTriggerInteraction.Ignore);
     }
 
 
