@@ -115,7 +115,7 @@ public class PoleSwinging : MonoBehaviour
     /// </summary>
     private void MoveAndRotateOnHorizontalPole()
     {
-        rotSpeed = Mathf.Clamp(rotSpeed + playerDir * rotAcceleration * Time.deltaTime, -_maxRotSpeed, _maxRotSpeed);//-playerInput.moveDir.y * rotAcceleration * Time.deltaTime, -_maxRotSpeed, _maxRotSpeed); //speed changes over time 
+        rotSpeed = Mathf.Clamp(rotSpeed + playerDir * rotAcceleration * Time.deltaTime, -_maxRotSpeed, _maxRotSpeed);//speed changes over time 
         angleOnPole = angleOnPole + rotSpeed * Time.deltaTime;
         //When the player has stopped moving, mimic a spinning effect by having the rotation slow to 0 
         if (playerDir==0)
@@ -183,7 +183,7 @@ public class PoleSwinging : MonoBehaviour
             {
                 startingPositionOnPole = new Vector3(Mathf.Clamp(transform.position.x, currentPole.position.x - horizontalPoleHalfWidth + characterController.radius, currentPole.position.x + horizontalPoleHalfWidth - characterController.radius), currentPole.position.y - characterController.radius / 2, currentPole.position.z - characterController.radius);
             }
-            //set the direction of rotation. If facing forward, then the player needs to rotate one way, if they are facing sideways, they need to rotate another wau
+            //set the direction of rotation. If facing forward, then the player needs to rotate one way, if they are facing sideways, they need to rotate another way
             poleDirectionOfRotation = currentPole.rotation.eulerAngles.y == 90 ? Vector3.forward : Vector3.right;
         }
         momentumController.AllowMomentumStoringAgain(); //going on a pole resets the charges so the player can store momentum again

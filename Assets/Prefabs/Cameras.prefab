@@ -135,7 +135,7 @@ MonoBehaviour:
   layersToCheck:
     serializedVersion: 2
     m_Bits: 136
-  offset: {x: 0, y: 8, z: -6}
+  offset: {x: 0, y: 8, z: -7}
   aboveObstructionRotation: {x: 60, y: 0, z: 0}
 --- !u!65 &2114944273
 BoxCollider:
@@ -243,5 +243,5 @@ MonoBehaviour:
   layersToCheck:
     serializedVersion: 2
     m_Bits: 137
-  offset: {x: 0, y: 8, z: -5}
+  offset: {x: 0, y: 8, z: -7}
   aboveObstructionRotation: {x: 60, y: 0, z: 0}
