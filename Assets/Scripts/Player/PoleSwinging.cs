@@ -30,6 +30,7 @@ public class PoleSwinging : MonoBehaviour
     private float angleOnPole;
     private Vector3 startingPositionOnPole;
     private Transform currentPole;
+    private float playerDir;
     private Vector3 poleJumpDir = new Vector3(0.3f, 2.5f, 0.3f);
 
     private Vector3 poleDirectionOfRotation;
@@ -60,7 +61,9 @@ public class PoleSwinging : MonoBehaviour
         JumpOffPole();
     }
 
-    private float playerDir;
+    /// <summary>
+    /// Gets the player's input direction. This is only used for horizontal poles
+    /// </summary>
     private void GetPlayerInput()
     {
         Vector3 playerDirection = new Vector3(-playerInput.moveDir.y, 0, playerInput.moveDir.x);
@@ -100,7 +103,7 @@ public class PoleSwinging : MonoBehaviour
     /// </summary>
     private void MoveAndRotateOnVerticalPole()
     {
-        rotSpeed = -playerInput.moveDir.x * _maxRotSpeed;
+        rotSpeed = playerInput.moveDir.x * _maxRotSpeed;
         angleOnPole = angleOnPole + rotSpeed * Time.deltaTime;
         transform.rotation = Quaternion.Euler(new Vector3(0, angleOnPole * Mathf.Rad2Deg, 0));
         transform.position = startingPositionOnPole + (transform.rotation * new Vector3(characterController.radius, 0, 0));

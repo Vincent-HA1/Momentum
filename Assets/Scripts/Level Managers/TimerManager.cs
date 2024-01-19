@@ -31,9 +31,14 @@ public class TimerManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if (!initialised && useTimerInStage)
+        if (useTimerInStage)
         {
-            InitialiseTimer();
+            //enable the time display
+            timerDisplay.enabled = true;
+            if (!initialised)
+            {
+                InitialiseTimer();
+            }
         }
     }
 
@@ -47,7 +52,6 @@ public class TimerManager : MonoBehaviour
         timeElapsed = timeElapsed.AddSeconds(timerLength);
         sceneName = SceneManager.GetActiveScene().name;
         initialised = true;
-        timerDisplay.enabled = true;
     }
 
     // Update is called once per frame
@@ -65,7 +69,7 @@ public class TimerManager : MonoBehaviour
     /// </summary>
     private void SetTimer()
     {
-        if (timeElapsed.Second <= 0)
+        if (timeElapsed <= new DateTime())
         {
             TimerEnded?.Invoke();
             timerDisplay.text = "Time Up!";

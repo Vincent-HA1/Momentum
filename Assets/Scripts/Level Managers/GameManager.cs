@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
 
     //Components retrieved from player transform
     private PlayerInputs playerInputs;
+    private PlayerController playerController;
     private PlayerObjectInteractions playerObjectInteractions;
     private PlayerEffectsManager playerEffectsManager;
 
@@ -57,6 +58,7 @@ public class GameManager : MonoBehaviour
     private void GetPlayerReferences()
     {
         playerInputs = Player.GetComponent<PlayerInputs>();
+        playerController = Player.GetComponent<PlayerController>();
         playerObjectInteractions = Player.GetComponent<PlayerObjectInteractions>();
         playerEffectsManager = Player.GetComponent<PlayerEffectsManager>();
     }
@@ -102,16 +104,19 @@ public class GameManager : MonoBehaviour
 
     /// <summary>
     /// Coroutine that fades the screen and then returns the player to the starting position
+    /// During this time, disable player input and player controller (so they do not move or do anything)
     /// </summary>
     /// <returns></returns>
     IEnumerator MovePlayerToStartPosition()
     {
         playerInputs.DeactivateInput();
         screenFadeAnimator.SetTrigger("FadeOut");
+        playerController.enabled = false;
         yield return new WaitForSeconds(0.5f);
         Player.transform.position = playerStartPos;
         screenFadeAnimator.SetTrigger("FadeIn");
         yield return new WaitForSeconds(0.5f);
+        playerController.enabled = true; 
         playerInputs.EnableInput();
 
     }
