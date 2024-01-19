@@ -50,7 +50,8 @@ public class CameraController : MonoBehaviour
     {
         RaycastHit hit;
         //start raycast above player (so checks stuff behind them that the camera will get blocked by)
-        Physics.Raycast(Player.transform.position + new Vector3(0, 2, 0), Vector3.back, out hit, 5, layersToCheck, QueryTriggerInteraction.Ignore);
+        //Have raycast extend for the amount the camera is behind the player (offset.z)
+        Physics.Raycast(Player.transform.position + new Vector3(0, 2, 0), Vector3.back, out hit, Mathf.Abs(offset.z), layersToCheck, QueryTriggerInteraction.Ignore);
         if (hit.collider != null && layerChecks.groundBelow)
         {
             targetZPosition = hit.point.z;
