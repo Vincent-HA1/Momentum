@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class LayerChecks : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] PlayerInputs playerInputs;
+
     [Header("Attributes")]
     [Tooltip("The offset from the player's position to the ground")]
     [SerializeField] private float groundOffset = -0.5f;

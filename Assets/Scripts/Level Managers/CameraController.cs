@@ -8,8 +8,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private Transform Player;
     [SerializeField] private PlayerInputs playerInputs;
     [SerializeField] private LayerChecks layerChecks;
-    [Tooltip("The layers that stop the player (and so should stop the camera). Basically all physical layers")]
-    [SerializeField] private LayerMask layersToCheck;
+    [Tooltip("The layer that stop the player (and so should stop the camera)")]
+    [SerializeField] private LayerMask wallLayer;
     [Header("Attributes")]
     [Tooltip("The offset of the camera from the player")]
     [SerializeField] private Vector3 offset;
@@ -51,7 +51,7 @@ public class CameraController : MonoBehaviour
         RaycastHit hit;
         //start raycast above player (so checks stuff behind them that the camera will get blocked by)
         //Have raycast extend for the amount the camera is behind the player (offset.z)
-        Physics.Raycast(Player.transform.position + new Vector3(0, 2, 0), Vector3.back, out hit, Mathf.Abs(offset.z), layersToCheck, QueryTriggerInteraction.Ignore);
+        Physics.Raycast(Player.transform.position + new Vector3(0, 2, 0), Vector3.back, out hit, Mathf.Abs(offset.z), wallLayer, QueryTriggerInteraction.Ignore);
         if (hit.collider != null && layerChecks.groundBelow)
         {
             targetZPosition = hit.point.z;

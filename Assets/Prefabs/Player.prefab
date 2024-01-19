@@ -10039,7 +10039,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 1170
+  m_VersionIndex: 1200
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -15237,7 +15237,7 @@ MonoBehaviour:
   momentumMultiplier: 4
   forceFallOffSpeed: 1.5
   wallSlideSpeed: 3
-  wallJumpForce: 13
+  wallJumpForce: 18
 --- !u!114 &7171989417446411265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15266,6 +15266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0a49875164d5e84d9e8605cf6b9a1ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  canUseMomentumInThisStage: 1
 --- !u!114 &1342382700
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15283,6 +15284,7 @@ MonoBehaviour:
     m_Bits: 512
   poleCheckRadius: 0.8
   poleJumpForce: 15
+  horizontalPoleHalfWidth: 1.5
 --- !u!114 &1724984076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15309,6 +15311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 195ead459d3edd34892223963500b453, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerInputs: {fileID: 0}
   groundOffset: -0.5
   groundCheckRadius: 0.1
   groundLayers:

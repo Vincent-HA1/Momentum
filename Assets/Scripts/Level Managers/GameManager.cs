@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PickupManager pickupManager;
     [SerializeField] private UIManager uiManager;
     [SerializeField] private TeleportManager teleportManager;
+    [SerializeField] private ObstacleManager obstacleManager;
     [SerializeField] private FallManager fallManager;
     [SerializeField] private TimerManager timerManager;
     [SerializeField] private FinishZone finishZone;
@@ -174,28 +175,35 @@ public class GameManager : MonoBehaviour
 
     }
 
+    bool inCoroutine = false;
     /// <summary>
     /// Starts the coroutine to move the player back to the start of the stage after a screen fade
     /// </summary>
     private void PlayerDeath()
     {
-        //save playtime, but don't add stage to cleared stages
-        SaveProgress();
-        StartCoroutine(RestartLevel());
+        if (!inCoroutine)
+        {
+            StartCoroutine(GoBackToStartOfSection());
+            obstacleManager.ResetAllObstacles();
+        }
     }
 
-    /// <summary>
-    /// Fades the screen out and in and reloads the scene
-    /// </summary>
-    /// <returns></returns>
-    IEnumerator RestartLevel()
+
+    IEnumerator GoBackToStartOfSection()
     {
+        inCoroutine = true;
         playerInputs.DeactivateInput();//make sure the player cannot do anything
         playerEffectsManager.RunDeathEffect();
+        playerController.enabled = false;
         yield return new WaitForSeconds(0.5f);
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        teleportManager.MoveBackToSectionStart();
+        screenFadeAnimator.SetTrigger("FadeIn");
+        yield return new WaitForSeconds(0.3f);
+        playerController.enabled = true;
+        playerInputs.EnableInput();
+        inCoroutine = false;
     }
 
     /// <summary>

@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-public class TimerPlatform : MonoBehaviour
+public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
 {
     [Header("Attributes")]
     [Tooltip("The layers of the player")]
@@ -82,4 +82,19 @@ public class TimerPlatform : MonoBehaviour
             playerGotOnThePlatform = true; //Means player has gotten on the platform now
         }
     }
+
+
+    /// <summary>
+    /// The reset function for the timer platform. Renables the platform and resets the timer, as well as sets the bool that signifies the player's presence to false
+    /// Also resets the timer circle graphic
+    /// </summary>
+
+    public void Reset()
+    {
+        playerGotOnThePlatform = false;
+        timer = timerDuration;
+        gameObject.SetActive(true);
+        redTimerCircle.fillAmount = 0;
+    }
+
 }

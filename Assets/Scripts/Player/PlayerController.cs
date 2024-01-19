@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
     private bool hasJumped = false;
     private bool isFalling = false;
     private bool storingJump = false;
+    private bool onWall = false;
+    private bool wallJumping = false;
     private Vector2 lastMovementDir;
     private Vector2 oldMovementDirection;
     private Vector2 movementDirection;
@@ -50,6 +52,17 @@ public class PlayerController : MonoBehaviour
     private float jumpBuffer = 0;
     private float timeSinceBeingOnLedge = 0;
     private float _maxNegativeVerticalVelocity = -15f;
+
+    /// <summary>
+    /// Reset all movement variables when disabled and reenabled (as to not preserve any of the movement)
+    /// </summary>
+    private void OnEnable()
+    {
+        verticalVelocity = 0;
+        jumpBuffer = 0;
+        timeSinceBeingOnLedge = 0;
+        ApplyForceToPlayer(Vector3.zero);
+    }
     // Start is called before the first frame update
     void Start()
     {
@@ -94,7 +107,7 @@ public class PlayerController : MonoBehaviour
         float verticalMovement = verticalVelocity * Time.deltaTime + gravityForce * Time.deltaTime * Time.deltaTime;
         if (poleSwingController.isOnPole)
         {
-            PreventSettingMoveDirection();
+            PreventMovement();
             verticalMovement = 0;
 
         }
@@ -108,11 +121,13 @@ public class PlayerController : MonoBehaviour
     /// <summary>
     /// Resets movement direction turns changing aerial dir to false (so the direction doesnt change through lerping).
     /// These ensure that the move direction does not change
+    /// Also removes all force applied to the player
     /// </summary>
-    private void PreventSettingMoveDirection()
+    private void PreventMovement()
     {
         movementDirection = new Vector2(0, 0);
         changingAerialDir = false;
+        forceAppliedToPlayer = Vector3.zero;
     }
 
     /// <summary>
@@ -126,8 +141,7 @@ public class PlayerController : MonoBehaviour
             if (forceLerp < 1)
             {
                 forceToMoveBy = Vector3.Lerp(forceAppliedToPlayer, Vector3.zero, forceLerp);
-                //Vector3 extraVel = verticalVelocity > 0 ? new Vector3(0, verticalVelocity, 0) : Vector3.zero;
-                characterController.Move(forceToMoveBy * Time.deltaTime);// + extraVel * Time.deltaTime);
+                characterController.Move(forceToMoveBy * Time.deltaTime);
                 forceLerp += Time.deltaTime * forceFallOffSpeed; 
             }
             else
@@ -232,7 +246,13 @@ public class PlayerController : MonoBehaviour
             //if on a wall, limits the negative vertical velocity to the wallslide speed, otherwise use the maxNegative vertical velocity constant
             if (layerChecks.isOnWall)
             {
-                verticalVelocity = Mathf.Max(-wallSlideSpeed, verticalVelocity + gravityForce * Time.deltaTime); 
+                verticalVelocity = Mathf.Max(-wallSlideSpeed, verticalVelocity + gravityForce * Time.deltaTime);
+                //If just got on the wall (and not wall jumping (so the player hasn't just left the wall)), then cancel any forces as the player starts the wall sliding
+                if (!onWall && !wallJumping)
+                {
+                    ApplyForceToPlayer(Vector3.zero);//cancel all forces
+                    onWall = true;
+                }
 
             }
             else
@@ -246,6 +266,8 @@ public class PlayerController : MonoBehaviour
             storingJump = false;
         }
     }
+
+
     /// <summary>
     /// If the player is on a wall and they have pressed jump, make the player walljump
     /// Applies a force to the player opposite to the wall they are touching
@@ -257,16 +279,29 @@ public class PlayerController : MonoBehaviour
         {
             if (playerInput.jumpPressed)
             {
-                verticalVelocity = wallJumpForce;
-                forceAppliedToPlayer = layerChecks.GetDirectionFromWallToPlayer() * wallJumpForce;
-                forceLerp = 0; //reset forceLerp because we're applying a new force to the player
+                onWall = false;
+                Vector3 force = layerChecks.GetDirectionFromWallToPlayer() * wallJumpForce + new Vector3(0, wallJumpForce * 1.5f, 0);
+                ApplyForceToPlayer(force);
                 //Make the player have no movement direction when they wall jump to prevent previous movement directions messing with the wall jump
                 //Sets the changingAerialDir to false because the player is moving in a new direction (so ignore any old transitions to other directions)
                 movementDirection = new Vector2(0, 0);
                 changingAerialDir = false;
+                StartCoroutine(WaitForEndOfWallJump());
             }
         }
     }
+    /// <summary>
+    /// Coroutine to turn on and off walljumping bool after a bit
+    /// Wall jumping bool is to ensure that the wall jumping force is not cancelled when the wall jump takes place
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator WaitForEndOfWallJump()
+    {
+        wallJumping = true;
+        yield return new WaitForSeconds(0.2f);
+        wallJumping = false;
+    }
+
 
     //All event callbacks
     /// <summary>
@@ -278,8 +313,11 @@ public class PlayerController : MonoBehaviour
     {
         if (verticalVelocity < 0)
         {
+            /*
             forceLerp = 0;
             forceAppliedToPlayer = bounceForce;
+            */
+            ApplyForceToPlayer(bounceForce);
             momentumController.AllowMomentumStoringAgain();
         }
     }
@@ -290,8 +328,11 @@ public class PlayerController : MonoBehaviour
     /// <param name="force">The force that is applied to the player</param>
     private void ApplySpeedUpForce(Vector3 force)
     {
+        /*
         forceLerp = 0;
         forceAppliedToPlayer = force;
+        */
+        ApplyForceToPlayer(force);
         momentumController.AllowMomentumStoringAgain();
     }
 
@@ -304,12 +345,20 @@ public class PlayerController : MonoBehaviour
     /// <param name="momentum">Momentum direction passed in from the MomentumController</param>
     private void AddMomentumToPlayer(Vector3 momentum)
     {
-        forceLerp = 0;
+        //forceLerp = 0;
+        Vector3 force = momentum * momentumMultiplier;
+        if (layerChecks.isGrounded)
+        {
+            forceAppliedToPlayer *= movementSpeed / 1.5f;
+        }
+        /*
         forceAppliedToPlayer = momentum * momentumMultiplier;
         if (layerChecks.isGrounded)
         {
             forceAppliedToPlayer *= movementSpeed / 1.5f;
         }
+        */
+        ApplyForceToPlayer(force);
     }
 
     /// <summary>
@@ -319,9 +368,20 @@ public class PlayerController : MonoBehaviour
     /// <param name="dir">Direction of jump</param>
     private void JumpOffPole(Vector3 dir)
     {
+        /*
         forceLerp = 0;
         forceAppliedToPlayer = dir;
+        */
+        ApplyForceToPlayer(dir);
         transform.rotation = Quaternion.identity;
     }
 
+    /// <summary>
+    /// Apply the force provided to the player
+    /// </summary>
+    private void ApplyForceToPlayer(Vector3 force)
+    {
+        forceLerp = 0;
+        forceAppliedToPlayer = force;
+    }
 }

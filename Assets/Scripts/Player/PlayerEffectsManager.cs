@@ -9,7 +9,7 @@ public class PlayerEffectsManager : MonoBehaviour
     [SerializeField] private GameObject PlayerDeathEffect;
 
     private MeshRenderer meshRenderer;
-    private PlayerController playerController;
+    //private PlayerController playerController;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,7 +22,7 @@ public class PlayerEffectsManager : MonoBehaviour
     private void GetReferences()
     {
         meshRenderer = GetComponent<MeshRenderer>();
-        playerController = GetComponent<PlayerController>();
+        //playerController = GetComponent<PlayerController>();
     }
 
     /// <summary>
@@ -42,12 +42,23 @@ public class PlayerEffectsManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Turns on the death effect, and disables the mesh renderer and the player controller so the player disappears and cannot move (while the death effect is playing)
+    /// Turns on the death effect, and disables the mesh renderer so the player disappears (while the death effect is playing)
     /// </summary>
     public void RunDeathEffect()
     {
         meshRenderer.enabled = false;
-        playerController.enabled = false;
         PlayerDeathEffect.SetActive(true);
+        StartCoroutine(DeactivateDeathEffect());
+    }
+
+    /// <summary>
+    /// Deactivates the death effect and renables the player after a period of time 
+    /// </summary>
+    /// <returns></returns>
+    IEnumerator DeactivateDeathEffect()
+    {
+        yield return new WaitForSeconds(1);
+        meshRenderer.enabled = true;
+        PlayerDeathEffect.SetActive(false);
     }
 }

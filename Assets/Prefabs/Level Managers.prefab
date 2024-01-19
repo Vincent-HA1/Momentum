@@ -1,5 +1,49 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &594567425
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 594567426}
+  - component: {fileID: 594567427}
+  m_Layer: 0
+  m_Name: ObstacleManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &594567426
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594567425}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 4579218069509605780}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &594567427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594567425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2558ae920d01a94419f012d14bd96106, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AllObstacles: {fileID: 0}
 --- !u!1 &1538413813
 GameObject:
   m_ObjectHideFlags: 0
@@ -45,7 +89,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timerDisplay: {fileID: 0}
   timerLength: 10
-  useTimerInStage: 1
+  useTimerInStage: 0
 --- !u!1 &4579218069324953671
 GameObject:
   m_ObjectHideFlags: 0
@@ -119,7 +163,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4579218069463051774}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 57.131203, y: 82.82371, z: -108.87627}
+  m_LocalPosition: {x: 252, y: 70, z: -239}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 4579218069509605780}
@@ -136,8 +180,8 @@ BoxCollider:
   m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
-  m_Size: {x: 300, y: 1, z: 700}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 362.16977, y: 1, z: 527.6107}
+  m_Center: {x: -116.91707, y: 0, z: 202.8974}
 --- !u!114 &4579218069463051769
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -198,6 +242,7 @@ Transform:
   - {fileID: 4579218069324953664}
   - {fileID: 4579218069463051775}
   - {fileID: 1538413814}
+  - {fileID: 594567426}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -292,6 +337,7 @@ MonoBehaviour:
   pickupManager: {fileID: 4579218070632953507}
   uiManager: {fileID: 0}
   teleportManager: {fileID: 4579218069324953665}
+  obstacleManager: {fileID: 594567427}
   fallManager: {fileID: 4579218069463051769}
   timerManager: {fileID: 1538413815}
   finishZone: {fileID: 0}

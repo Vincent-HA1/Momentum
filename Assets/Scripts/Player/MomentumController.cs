@@ -190,7 +190,7 @@ public class MomentumController : MonoBehaviour
         }
         if (storedMomentumForce != Vector3.zero)
         {
-            momentumArrow.transform.rotation = Quaternion.RotateTowards(momentumArrow.transform.rotation, Quaternion.LookRotation(-storedMomentumForce.normalized), 600 * Time.deltaTime);
+            momentumArrow.transform.rotation = Quaternion.RotateTowards(momentumArrow.transform.rotation, Quaternion.LookRotation(-storedMomentumForce.normalized), 1000 * Time.deltaTime);
         }
         else
         {
