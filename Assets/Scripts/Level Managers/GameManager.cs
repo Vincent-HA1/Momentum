@@ -130,6 +130,7 @@ public class GameManager : MonoBehaviour
     {
         teleportManager.SetNextSectionToMoveTo();
         playerInputs.DeactivateInput();
+        playerController.enabled = false;
         playerEffectsManager.ActivateTeleportEffect();
     }
 
@@ -139,10 +140,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     private void LandedFromTeleport()
     {
-        if (!allPickupsCollected)
-        {
-            playerInputs.EnableInput();
-        }
+        playerInputs.EnableInput();
+        playerController.enabled = true;
         playerEffectsManager.DeactivateTeleportEffect();
     }
 
