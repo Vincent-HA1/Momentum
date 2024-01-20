@@ -40,6 +40,7 @@ public class PlayerController : MonoBehaviour
     private bool storingJump = false;
     private bool onWall = false;
     private bool wallJumping = false;
+    private bool inAirFromWallJump = false;
     private Vector2 lastMovementDir;
     private Vector2 oldMovementDirection;
     private Vector2 movementDirection;
@@ -109,9 +110,13 @@ public class PlayerController : MonoBehaviour
         {
             PreventMovement();
             verticalMovement = 0;
-
         }
         Vector3 nonVerticalMovement = new Vector3(movementDirection.x, 0, movementDirection.y) * movementSpeed * Time.deltaTime;
+        //Reduce horizontal movement while in the wall jump
+        if (inAirFromWallJump)
+        {
+            nonVerticalMovement /= 3;
+        }
         //create a new vector that combines vertical and non vertical movement. 
         Vector3 movement = new Vector3(nonVerticalMovement.x, verticalMovement, nonVerticalMovement.z);
         characterController.Move(movement);
@@ -138,6 +143,11 @@ public class PlayerController : MonoBehaviour
     {
         if (forceAppliedToPlayer != Vector3.zero)
         {
+            //new code
+            if (layerChecks.isGrounded)
+            {
+                forceAppliedToPlayer.y = 0;
+            }
             if (forceLerp < 1)
             {
                 forceToMoveBy = Vector3.Lerp(forceAppliedToPlayer, Vector3.zero, forceLerp);
@@ -199,7 +209,6 @@ public class PlayerController : MonoBehaviour
 
     }
 
-
     /// <summary>
     /// Handles Jumping and applying vertical velocity to the player
     /// Also gives the player a jump buffer as well as ledge buffer so that they have more leniency with jumps
@@ -244,11 +253,11 @@ public class PlayerController : MonoBehaviour
                 isFalling = true;
             }
             //if on a wall, limits the negative vertical velocity to the wallslide speed, otherwise use the maxNegative vertical velocity constant
-            if (layerChecks.isOnWall)
+            if (layerChecks.isOnWall && !wallJumping)
             {
                 verticalVelocity = Mathf.Max(-wallSlideSpeed, verticalVelocity + gravityForce * Time.deltaTime);
                 //If just got on the wall (and not wall jumping (so the player hasn't just left the wall)), then cancel any forces as the player starts the wall sliding
-                if (!onWall && !wallJumping)
+                if (!onWall && playerInput.moveDir!=Vector2.zero)
                 {
                     ApplyForceToPlayer(Vector3.zero);//cancel all forces
                     onWall = true;
@@ -268,6 +277,7 @@ public class PlayerController : MonoBehaviour
     }
 
 
+
     /// <summary>
     /// If the player is on a wall and they have pressed jump, make the player walljump
     /// Applies a force to the player opposite to the wall they are touching
@@ -285,21 +295,26 @@ public class PlayerController : MonoBehaviour
                 //Make the player have no movement direction when they wall jump to prevent previous movement directions messing with the wall jump
                 //Sets the changingAerialDir to false because the player is moving in a new direction (so ignore any old transitions to other directions)
                 movementDirection = new Vector2(0, 0);
+                verticalVelocity = 0;
                 changingAerialDir = false;
                 StartCoroutine(WaitForEndOfWallJump());
             }
         }
     }
     /// <summary>
-    /// Coroutine to turn on and off walljumping bool after a bit
+    /// Coroutine to turn on and off walljumping bool and the inAirFromWallJump bool after a bit
     /// Wall jumping bool is to ensure that the wall jumping force is not cancelled when the wall jump takes place
+    /// InAirFrom Wall jump is to reduce the horizontal movement of the player during a wall jump
     /// </summary>
     /// <returns></returns>
     IEnumerator WaitForEndOfWallJump()
     {
         wallJumping = true;
+        inAirFromWallJump = true;
         yield return new WaitForSeconds(0.2f);
         wallJumping = false;
+        yield return new WaitForSeconds(0.3f);
+        inAirFromWallJump = false;
     }
 
 
@@ -313,10 +328,6 @@ public class PlayerController : MonoBehaviour
     {
         if (verticalVelocity < 0)
         {
-            /*
-            forceLerp = 0;
-            forceAppliedToPlayer = bounceForce;
-            */
             ApplyForceToPlayer(bounceForce);
             momentumController.AllowMomentumStoringAgain();
         }
@@ -328,10 +339,6 @@ public class PlayerController : MonoBehaviour
     /// <param name="force">The force that is applied to the player</param>
     private void ApplySpeedUpForce(Vector3 force)
     {
-        /*
-        forceLerp = 0;
-        forceAppliedToPlayer = force;
-        */
         ApplyForceToPlayer(force);
         momentumController.AllowMomentumStoringAgain();
     }
@@ -351,13 +358,6 @@ public class PlayerController : MonoBehaviour
         {
             forceAppliedToPlayer *= movementSpeed / 1.5f;
         }
-        /*
-        forceAppliedToPlayer = momentum * momentumMultiplier;
-        if (layerChecks.isGrounded)
-        {
-            forceAppliedToPlayer *= movementSpeed / 1.5f;
-        }
-        */
         ApplyForceToPlayer(force);
     }
 
@@ -368,10 +368,6 @@ public class PlayerController : MonoBehaviour
     /// <param name="dir">Direction of jump</param>
     private void JumpOffPole(Vector3 dir)
     {
-        /*
-        forceLerp = 0;
-        forceAppliedToPlayer = dir;
-        */
         ApplyForceToPlayer(dir);
         transform.rotation = Quaternion.identity;
     }

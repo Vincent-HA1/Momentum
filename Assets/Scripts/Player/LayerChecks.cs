@@ -35,6 +35,9 @@ public class LayerChecks : MonoBehaviour
 
 
     CharacterController characterController;
+
+    private float wallSlideBuffer = 0;
+    private float wallSlideBufferDuration = 0.3f;
     // Start is called before the first frame update
     void Start()
     {
@@ -81,13 +84,41 @@ public class LayerChecks : MonoBehaviour
     }
 
 
+
     /// <summary>
     /// Checks if the player is on a wall
+    /// Checks in a single direction and only if the player is holding 1 direction 
+    /// There is a buffer to allow the wall slide to continue a bit after the player has let go of any buttons
     /// </summary>
     private void CheckForWall()
     {
-        Vector3 positionToCheck = new Vector3(transform.position.x, transform.position.y, transform.position.z);
-        isOnWall = Physics.CheckSphere(positionToCheck, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+        //If only one direction is held
+        if(playerInputs.moveDir.magnitude == 1)
+        {
+            //Shoot raycast in the correct direction
+            if (playerInputs.moveDir.x != 0)
+            {
+                isOnWall = Physics.Raycast(transform.position, Vector3.right * playerInputs.moveDir.x, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+            }
+            else
+            {
+                isOnWall = Physics.Raycast(transform.position, Vector3.forward * playerInputs.moveDir.y, characterController.radius, wallLayers, QueryTriggerInteraction.Ignore);
+            }
+            wallSlideBuffer = wallSlideBufferDuration;
+        }
+        else
+        {
+            //If the buffer has not passed, then don't set onWall to false yet
+            if (wallSlideBuffer > 0 && playerInputs.moveDir == Vector2.zero)
+            {
+                wallSlideBuffer -= Time.deltaTime;
+            }
+            else
+            {
+                isOnWall = false;
+            }
+        }
+
     }
 
     /// <summary>
