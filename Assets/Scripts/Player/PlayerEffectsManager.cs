@@ -48,16 +48,14 @@ public class PlayerEffectsManager : MonoBehaviour
     {
         meshRenderer.enabled = false;
         PlayerDeathEffect.SetActive(true);
-        StartCoroutine(DeactivateDeathEffect());
     }
 
     /// <summary>
-    /// Deactivates the death effect and renables the player after a period of time 
+    /// Deactivates the death effect and renables the player 
     /// </summary>
     /// <returns></returns>
-    IEnumerator DeactivateDeathEffect()
+    public void DeactivateDeathEffect()
     {
-        yield return new WaitForSeconds(1);
         meshRenderer.enabled = true;
         PlayerDeathEffect.SetActive(false);
     }

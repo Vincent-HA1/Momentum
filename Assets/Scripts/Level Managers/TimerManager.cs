@@ -15,6 +15,8 @@ public class TimerManager : MonoBehaviour
     private static string sceneName; 
     private static bool initialised = false;
 
+    private bool timerAlmostElapsed = false;
+
     [Header("References")]
     [SerializeField] private TMPro.TextMeshProUGUI timerDisplay;
 
@@ -69,14 +71,24 @@ public class TimerManager : MonoBehaviour
     /// </summary>
     private void SetTimer()
     {
-        if (timeElapsed <= new DateTime())
+        //if the timer at 0 or the timer is essentially at 0
+        if (timeElapsed<= DateTime.MinValue || timerAlmostElapsed)
         {
             TimerEnded?.Invoke();
             timerDisplay.text = "Time Up!";
         }
         else
         {
-            timeElapsed = timeElapsed.AddSeconds(-Time.deltaTime);
+            //Try to add a negative amount of seconds (catch the error in case it goes below 0)
+            try
+            {
+                timeElapsed = timeElapsed.AddSeconds(-Time.deltaTime);
+            }
+            catch (ArgumentOutOfRangeException e)
+            {
+                //Means the timer is essentially finished, so set the bool to true so that the timer can end
+                timerAlmostElapsed = true;
+            }
             timerDisplay.text = timeElapsed.ToString("mm:ss");
         }
     }

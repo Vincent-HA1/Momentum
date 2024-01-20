@@ -62,6 +62,7 @@ public class PlayerController : MonoBehaviour
         verticalVelocity = 0;
         jumpBuffer = 0;
         timeSinceBeingOnLedge = 0;
+        movementDirection = Vector2.zero;
         ApplyForceToPlayer(Vector3.zero);
     }
     // Start is called before the first frame update

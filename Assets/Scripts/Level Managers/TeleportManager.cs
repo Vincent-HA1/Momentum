@@ -82,9 +82,9 @@ public class TeleportManager : MonoBehaviour
     /// Moves the player back to the start of the current section. (Teleport Index shows the next section, so minus 1 from that to get the current section)
     /// If at the start or at the end of the level, then move the player to the start position instead
     /// </summary>
-    public void MoveBackToSectionStart()
+    public void MoveBackToSectionStart(bool allPickupsCollected = false)
     {
-        if (teleportIndex > 0 && teleportIndex<teleportPositions.Count - 1)
+        if (teleportIndex > 0 && !allPickupsCollected)
         {
             Player.transform.position = teleportPositions[teleportIndex - 1];
         }

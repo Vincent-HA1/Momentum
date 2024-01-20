@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     /// Indicates whether all the pickups in the stage are collected
     /// </summary>
     private bool allPickupsCollected = false;
+
+    private bool inCoroutine = false;
     // Start is called before the first frame update
     void Start()
     {
@@ -174,7 +176,6 @@ public class GameManager : MonoBehaviour
 
     }
 
-    bool inCoroutine = false;
     /// <summary>
     /// Starts the coroutine to move the player back to the start of the stage after a screen fade
     /// </summary>
@@ -188,6 +189,11 @@ public class GameManager : MonoBehaviour
     }
 
 
+    /// <summary>
+    /// Coroutine to make the player return to the start of the current sections.
+    /// Waits for fade in and fade out and deactivates inputs and the player controller during this time
+    /// </summary>
+    /// <returns></returns>
     IEnumerator GoBackToStartOfSection()
     {
         inCoroutine = true;
@@ -197,7 +203,8 @@ public class GameManager : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
-        teleportManager.MoveBackToSectionStart();
+        playerEffectsManager.DeactivateDeathEffect();
+        teleportManager.MoveBackToSectionStart(allPickupsCollected); //pass in all pickups collected to teleport manager
         screenFadeAnimator.SetTrigger("FadeIn");
         yield return new WaitForSeconds(0.3f);
         playerController.enabled = true;
