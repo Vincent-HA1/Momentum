@@ -19,8 +19,10 @@ public class PoleSwinging : MonoBehaviour
     [SerializeField] private float poleCheckRadius = 0.8f;
     [Tooltip("The force of the jump off the pole. Increase to make the jump larger")]
     [SerializeField] private float poleJumpForce = 15;
-    [Tooltip("Half of the width of the horizontal poles. Used to calculate the starting point of the player on the pole")]
-    [SerializeField] private float horizontalPoleHalfWidth = 1.5f;
+
+    //These two variables are used to restrict the movement of the player on the respective poles
+    private float horizontalPoleHalfWidth;
+    private float verticalPoleHalfHeight; 
 
     private float rotSpeed = 10;
     private float verticalSpeedOnPole = 5;
@@ -95,6 +97,41 @@ public class PoleSwinging : MonoBehaviour
             setUpPoleDetails = false;
         }
     }
+    /// <summary>
+    /// Initialise variables based on the pole the player has got on
+    /// Set the starting position based on offsets from the pole
+    /// Also sets the direction of rotation, which determines the direction that the player spins around the pole
+    /// </summary>
+    private void SetUpPoleDetails()
+    {
+        setUpPoleDetails = true;
+        currentPole = GetPole(); //get the pole the player has got on
+        MeshRenderer poleMesh = currentPole.GetComponent<MeshRenderer>(); //get the mesh
+        //Different starting positions based on if the pole is vertical or horizontal.
+        if (currentPole.tag == "Vertical Pole")
+        {
+            verticalPoleHalfHeight = poleMesh.bounds.size.y / 2; //set the halfHeight
+            startingPositionOnPole = new Vector3(currentPole.position.x - 0.4f, Mathf.Clamp(transform.position.y, currentPole.position.y - verticalPoleHalfHeight + characterController.radius, currentPole.position.y + verticalPoleHalfHeight - characterController.radius), currentPole.position.z - 0.3f);
+            poleDirectionOfRotation = Vector3.right;
+        }
+        else
+        {
+            horizontalPoleHalfWidth = poleMesh.bounds.size.x / 2; //set the halfWidtg
+            rotSpeed = _maxRotSpeed * -playerInput.moveDir.y; //set rotation speed immediately so the player starts rotating in the direction of their movement
+            //Set the different starting positions on the pole depending on the orientation of the pole (i.e. whether it faces forward or sideways)
+            if (currentPole.rotation.eulerAngles.y == 90)
+            {
+                startingPositionOnPole = new Vector3(currentPole.position.x - characterController.radius, currentPole.position.y - characterController.radius / 2, Mathf.Clamp(transform.position.z, currentPole.position.z - horizontalPoleHalfWidth + characterController.radius, currentPole.position.z + horizontalPoleHalfWidth - characterController.radius));
+            }
+            else if (currentPole.rotation.eulerAngles.y == 0)
+            {
+                startingPositionOnPole = new Vector3(Mathf.Clamp(transform.position.x, currentPole.position.x - horizontalPoleHalfWidth + characterController.radius, currentPole.position.x + horizontalPoleHalfWidth - characterController.radius), currentPole.position.y - characterController.radius / 2, currentPole.position.z - characterController.radius);
+            }
+            //set the direction of rotation. If facing forward, then the player needs to rotate one way, if they are facing sideways, they need to rotate another way
+            poleDirectionOfRotation = currentPole.rotation.eulerAngles.y == 90 ? Vector3.forward : Vector3.right;
+        }
+        momentumController.AllowMomentumStoringAgain(); //going on a pole resets the charges so the player can store momentum again
+    }
 
     /// <summary>
     /// Handle rotation and movement on a vertical pole
@@ -109,7 +146,7 @@ public class PoleSwinging : MonoBehaviour
         transform.position = startingPositionOnPole + (transform.rotation * new Vector3(characterController.radius, 0, 0));
         //Move the starting position of the player on the rope by a vertical amount, clamped to the top and bottom of the rope with an offset
         //This has the effect of moving the player, as well as the starting point of the rotation around the pole
-        startingPositionOnPole = new Vector3(startingPositionOnPole.x, Mathf.Clamp(startingPositionOnPole.y + playerInput.moveDir.y * verticalSpeedOnPole * Time.deltaTime, currentPole.position.y -1.5f, currentPole.position.y + 1.5f), startingPositionOnPole.z);
+        startingPositionOnPole = new Vector3(startingPositionOnPole.x, Mathf.Clamp(startingPositionOnPole.y + playerInput.moveDir.y * verticalSpeedOnPole * Time.deltaTime, currentPole.position.y - verticalPoleHalfHeight + characterController.radius, currentPole.position.y + verticalPoleHalfHeight - characterController.radius), startingPositionOnPole.z);
     }
 
     /// <summary>
@@ -159,38 +196,6 @@ public class PoleSwinging : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// Initialise variables based on the pole the player has got on
-    /// Set the starting position based on offsets from the pole
-    /// Also sets the direction of rotation, which determines the direction that the player spins around the pole
-    /// </summary>
-    private void SetUpPoleDetails()
-    {
-        setUpPoleDetails = true;
-        currentPole = GetPole(); //get the pole the player has got on
-        //Different starting positions based on if the pole is vertical or horizontal.
-        if (currentPole.tag == "Vertical Pole")
-        {
-            startingPositionOnPole = new Vector3(currentPole.position.x - 0.4f, currentPole.position.y, currentPole.position.z - 0.3f);
-            poleDirectionOfRotation = Vector3.right;
-        }
-        else
-        {
-            rotSpeed = _maxRotSpeed * -playerInput.moveDir.y; //set rotation speed immediately so the player starts rotating in the direction of their movement
-            //Set the different starting positions on the pole depending on the orientation of the pole (i.e. whether it faces forward or sideways)
-            if (currentPole.rotation.eulerAngles.y == 90)
-            {
-                startingPositionOnPole = new Vector3(currentPole.position.x - characterController.radius, currentPole.position.y - characterController.radius / 2, Mathf.Clamp(transform.position.z, currentPole.position.z - horizontalPoleHalfWidth + characterController.radius, currentPole.position.z + horizontalPoleHalfWidth - characterController.radius));
-            }
-            else if (currentPole.rotation.eulerAngles.y == 0)
-            {
-                startingPositionOnPole = new Vector3(Mathf.Clamp(transform.position.x, currentPole.position.x - horizontalPoleHalfWidth + characterController.radius, currentPole.position.x + horizontalPoleHalfWidth - characterController.radius), currentPole.position.y - characterController.radius / 2, currentPole.position.z - characterController.radius);
-            }
-            //set the direction of rotation. If facing forward, then the player needs to rotate one way, if they are facing sideways, they need to rotate another way
-            poleDirectionOfRotation = currentPole.rotation.eulerAngles.y == 90 ? Vector3.forward : Vector3.right;
-        }
-        momentumController.AllowMomentumStoringAgain(); //going on a pole resets the charges so the player can store momentum again
-    }
 
     /// <summary>
     /// Checks if the player is on a pole
