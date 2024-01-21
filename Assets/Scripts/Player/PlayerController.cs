@@ -41,6 +41,7 @@ public class PlayerController : MonoBehaviour
     private bool onWall = false;
     private bool wallJumping = false;
     private bool inAirFromWallJump = false;
+    private bool applyingMomentum = false; //whether the player is applying momentum right now 
     private Vector2 lastMovementDir;
     private Vector2 oldMovementDirection;
     private Vector2 movementDirection;
@@ -160,6 +161,11 @@ public class PlayerController : MonoBehaviour
                 forceLerp = 0; 
                 forceAppliedToPlayer = Vector3.zero; 
                 forceToMoveBy = Vector3.zero;
+                //if momentum was being applied, the force is now 0, so this is now false
+                if (applyingMomentum)
+                {
+                    applyingMomentum = false;
+                }
             }
         }
 
@@ -254,7 +260,8 @@ public class PlayerController : MonoBehaviour
                 isFalling = true;
             }
             //if on a wall, limits the negative vertical velocity to the wallslide speed, otherwise use the maxNegative vertical velocity constant
-            if (layerChecks.isOnWall && !wallJumping)
+            //Only wall slide if the player isn't wall jumping and if the player is not applying any momentum (if they are, wait for it to run out)
+            if (layerChecks.isOnWall && !wallJumping && (!applyingMomentum||forceToMoveBy==Vector3.zero))
             {
                 verticalVelocity = Mathf.Max(-wallSlideSpeed, verticalVelocity + gravityForce * Time.deltaTime);
                 //If just got on the wall (and not wall jumping (so the player hasn't just left the wall)), then cancel any forces as the player starts the wall sliding
@@ -360,6 +367,7 @@ public class PlayerController : MonoBehaviour
             forceAppliedToPlayer *= movementSpeed / 1.5f;
         }
         ApplyForceToPlayer(force);
+        applyingMomentum = true; //the player is now applying momentum to themselves
     }
 
     /// <summary>
