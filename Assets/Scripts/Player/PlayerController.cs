@@ -388,5 +388,10 @@ public class PlayerController : MonoBehaviour
     {
         forceLerp = 0;
         forceAppliedToPlayer = force;
+        //if applying a new force, this should be false
+        if (applyingMomentum)
+        {
+            applyingMomentum = false;
+        }
     }
 }
