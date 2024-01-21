@@ -16,11 +16,9 @@ public class MovingPlatform : MonoBehaviour
     [SerializeField] private float delayTimeBetweenMovement = 2;
     [Tooltip("The layers of the player")]
     [SerializeField] private LayerMask playerLayer;
-    [Tooltip("Size of the moving platform. Used for layer detection. This should be the object size of the probuilder mesh filter. All values need to be positive")]
-    [SerializeField] private Vector3 movingPlatformSize;
 
     private MeshCollider meshCollider;
-
+    private Vector3 movingPlatformSize;
     private bool playerOnThePlatform = false;
     private Transform playerTransform;
     private Vector3 currentStartPoint;
@@ -30,8 +28,17 @@ public class MovingPlatform : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        meshCollider = GetComponent<MeshCollider>();
+        SetPlatformSize();
         InitialisePositions();
+    }
+
+    /// <summary>
+    /// Sets the platform size to the size of the mesh collider
+    /// </summary>
+    private void SetPlatformSize()
+    {
+        meshCollider = GetComponent<MeshCollider>();
+        movingPlatformSize = meshCollider.bounds.size;
     }
 
     /// <summary>
