@@ -17,6 +17,8 @@ public class TimerManager : MonoBehaviour
 
     private bool timerAlmostElapsed = false;
 
+    private bool stageCompleted = false;
+
     [Header("References")]
     [SerializeField] private TMPro.TextMeshProUGUI timerDisplay;
 
@@ -71,26 +73,43 @@ public class TimerManager : MonoBehaviour
     /// </summary>
     private void SetTimer()
     {
-        //if the timer at 0 or the timer is essentially at 0
-        if (timeElapsed<= DateTime.MinValue || timerAlmostElapsed)
+        if (stageCompleted)
         {
-            TimerEnded?.Invoke();
-            timerDisplay.text = "Time Up!";
+            //disable the timer text
+            timerDisplay.enabled = false;
         }
         else
         {
-            //Try to add a negative amount of seconds (catch the error in case it goes below 0)
-            try
+            //if the timer at 0 or the timer is essentially at 0
+            if (timeElapsed <= DateTime.MinValue || timerAlmostElapsed)
             {
-                timeElapsed = timeElapsed.AddSeconds(-Time.deltaTime);
+                TimerEnded?.Invoke();
+                timerDisplay.text = "Time Up!";
             }
-            catch (ArgumentOutOfRangeException e)
+            else
             {
-                //Means the timer is essentially finished, so set the bool to true so that the timer can end
-                timerAlmostElapsed = true;
+                //Try to add a negative amount of seconds (catch the error in case it goes below 0)
+                try
+                {
+                    timeElapsed = timeElapsed.AddSeconds(-Time.deltaTime);
+                }
+                catch (ArgumentOutOfRangeException e)
+                {
+                    //Means the timer is essentially finished, so set the bool to true so that the timer can end
+                    timerAlmostElapsed = true;
+                }
+                timerDisplay.text = timeElapsed.ToString("mm:ss");
             }
-            timerDisplay.text = timeElapsed.ToString("mm:ss");
         }
+
+    }
+
+    /// <summary>
+    /// Set the stage completed bool to true, signifying the stage is over and the timer should not be changed
+    /// </summary>
+    public void SetStageCompleted()
+    {
+        stageCompleted = true;
     }
 
     /// <summary>

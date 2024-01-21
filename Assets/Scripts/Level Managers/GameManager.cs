@@ -168,6 +168,7 @@ public class GameManager : MonoBehaviour
         {
             //the level has been completed, so show the UI
             uiManager.ShowEndLevelText();
+            timerManager.SetStageCompleted(); //stop the timer because the stage is over
             AddStageToClearedStages();
             SaveProgress();
             //Go to stage select scene
