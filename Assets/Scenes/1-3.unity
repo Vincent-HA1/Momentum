@@ -25125,17 +25125,17 @@ PrefabInstance:
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 293.86
+      value: -0.44
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.57
+      value: 0.92
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 62.92
+      value: 0.06
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
@@ -33763,7 +33763,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh-71302
+  m_Name: pb_Mesh-39106
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
