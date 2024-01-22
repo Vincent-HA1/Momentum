@@ -7,8 +7,6 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
     [Header("Attributes")]
     [Tooltip("The layers of the player")]
     [SerializeField] private LayerMask playerLayer;
-    [Tooltip("Size of the timer platform. Used for layer detection. This should be the object size of the probuilder mesh filter. All values need to be positive")]
-    [SerializeField] private Vector3 platformSize;
     [Tooltip("How long it takes for the platform to disappear once the player has jumped onto it")]
     [SerializeField] private float timerDuration = 2;
 
@@ -17,6 +15,7 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
     [SerializeField] private Image redTimerCircle;
 
     private MeshCollider meshCollider;
+    private Vector3 platformSize;
 
     private bool playerGotOnThePlatform = false;
     private float timer;
@@ -28,11 +27,12 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
     }
 
     /// <summary>
-    /// Gets the mesh collider and sets up the timer to start at the specified duration.
+    /// Gets the mesh collider, set the size and sets up the timer to start at the specified duration.
     /// </summary>
     void InitialiseTimer()
     {
         meshCollider = GetComponent<MeshCollider>();
+        platformSize = meshCollider.bounds.size;
         timer = timerDuration;
         fillSpeed = 1 / timerDuration; //fillspeed is worked out from how long it will take for the timer to end. 1 is the max fillAmount
     }

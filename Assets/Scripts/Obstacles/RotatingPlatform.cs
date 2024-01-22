@@ -5,8 +5,6 @@ using UnityEngine;
 public class RotatingPlatform : MonoBehaviour
 {
     [Header("Attributes")]
-    [Tooltip("Size of the platform. Used for layer detection. This should be the object size of the probuilder mesh filter. All values need to be positive")]
-    [SerializeField] private Vector3 platformSize;
     [Tooltip("The layers of the player")]
     [SerializeField] private LayerMask playerLayer;
     [Tooltip("The axis which the platform will rotate around")]
@@ -19,10 +17,12 @@ public class RotatingPlatform : MonoBehaviour
     private Transform playerTransform;
     private bool playerOnThePlatform;
     private MeshRenderer meshRenderer;
+    private Vector3 platformSize;
     // Start is called before the first frame update
     void Start()
     {
         meshRenderer = GetComponent<MeshRenderer>();
+        platformSize = meshRenderer.bounds.size;
     }
 
     // Update is called once per frame
