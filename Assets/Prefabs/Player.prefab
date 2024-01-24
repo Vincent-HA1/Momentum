@@ -4829,6 +4829,7 @@ GameObject:
   - component: {fileID: 1934463960}
   - component: {fileID: 1934463962}
   - component: {fileID: 1934463961}
+  - component: {fileID: 6957399861880100791}
   m_Layer: 6
   m_Name: Death Effect
   m_TagString: Untagged
@@ -9673,7 +9674,7 @@ ParticleSystemRenderer:
   m_UseCustomVertexStreams: 0
   m_EnableGPUInstancing: 1
   m_ApplyActiveColorSpace: 1
-  m_AllowRoll: 1
+  m_AllowRoll: 0
   m_FreeformStretching: 0
   m_RotateWithStretchDirection: 1
   m_VertexStreams: 00010304
@@ -9682,6 +9683,18 @@ ParticleSystemRenderer:
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
   m_MaskInteraction: 0
+--- !u!114 &6957399861880100791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1934463959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c6abe1bf6cd7614bbb2c0d7a9fa6874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7171989415992620153
 GameObject:
   m_ObjectHideFlags: 0
@@ -15284,7 +15297,6 @@ MonoBehaviour:
     m_Bits: 512
   poleCheckRadius: 0.8
   poleJumpForce: 15
-  horizontalPoleHalfWidth: 1.5
 --- !u!114 &1724984076
 MonoBehaviour:
   m_ObjectHideFlags: 0
