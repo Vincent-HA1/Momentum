@@ -11,6 +11,8 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
     [SerializeField] private float timerDuration = 2;
 
     [Header("References")]
+    [Tooltip("The Canvas that shows the two timer circles")]
+    [SerializeField] private GameObject canvas;
     [Tooltip("The image that will be filled to show the progress of the timer. It is a child object of the platform")]
     [SerializeField] private Image redTimerCircle;
 
@@ -32,6 +34,7 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
     void InitialiseTimer()
     {
         meshCollider = GetComponent<MeshCollider>();
+        canvas.SetActive(false); //set images not to show to begin with
         platformSize = meshCollider.bounds.size;
         timer = timerDuration;
         fillSpeed = 1 / timerDuration; //fillspeed is worked out from how long it will take for the timer to end. 1 is the max fillAmount
@@ -52,6 +55,11 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
     {
         if (playerGotOnThePlatform)
         {
+            //Enable circle graphic
+            if(!canvas.activeInHierarchy)
+            {
+                canvas.SetActive(true);
+            }
             redTimerCircle.fillAmount += fillSpeed * Time.deltaTime;
             timer -= Time.deltaTime;
             if (timer <= 0 && gameObject.activeInHierarchy)
@@ -94,6 +102,7 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
         playerGotOnThePlatform = false;
         timer = timerDuration;
         gameObject.SetActive(true);
+        canvas.SetActive(false); //disable graphic again
         redTimerCircle.fillAmount = 0;
     }
 

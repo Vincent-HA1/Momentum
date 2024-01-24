@@ -60,6 +60,7 @@ public class RotatingPlatform : MonoBehaviour
             if (playerTransform)
             {
                 playerTransform.parent = null;
+                playerTransform = null;
             }
         }
     }

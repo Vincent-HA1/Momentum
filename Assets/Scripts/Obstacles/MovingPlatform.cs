@@ -74,6 +74,7 @@ public class MovingPlatform : MonoBehaviour
             if (playerTransform)
             {
                 playerTransform.parent = null;
+                playerTransform = null;
             }
         }
     }
