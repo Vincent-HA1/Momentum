@@ -2156,7 +2156,7 @@ MeshCollider:
   m_IsTrigger: 0
   m_Enabled: 1
   serializedVersion: 4
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
 --- !u!114 &7202742246145246816
@@ -2171,7 +2171,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5de06fed18cc23e4aaa7a2a7956da3ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  platformSize: {x: 5, y: 1, z: 5}
   playerLayer:
     serializedVersion: 2
     m_Bits: 8192
