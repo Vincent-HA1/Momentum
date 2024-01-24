@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 65476239860606892}
   - component: {fileID: 65476239860606891}
   - component: {fileID: 65476239860606881}
+  - component: {fileID: 4387598757429459128}
   m_Layer: 3
   m_Name: Platform
   m_TagString: Moving Platform
@@ -392,7 +393,21 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8192
-  movingPlatformSize: {x: 3.5, y: 1.5, z: 3.5}
+--- !u!114 &4387598757429459128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65476239860606890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f34bbbf991fe7844baef56dca9ebe71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 8192
 --- !u!1 &65476240600572438
 GameObject:
   m_ObjectHideFlags: 0

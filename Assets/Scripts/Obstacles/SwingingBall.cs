@@ -9,6 +9,8 @@ public class SwingingBall : MonoBehaviour
     [SerializeField] private float acceleration = 1.5f;
     [Tooltip("The angle the ball will get to on either side before it tries to swing in the other direction. The ball will go over this angle though because the lerp is unclamped")]
     [SerializeField] private float angleOfSwing = 45;
+    [Tooltip("The axis in which the ball will swing. Only use values of 1 or 0")]
+    [SerializeField] private Vector3 axisOfRotation;
     private float speed = 0;
 
     //Used to set which rotation the ball is lerping to and from
@@ -26,12 +28,12 @@ public class SwingingBall : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets up the two rotations the ball will lerp towards based on the input angle of swing, and initially sets the start and end rotation goals
+    /// Sets up the two rotations the ball will lerp towards based on the input angle of swing, and the axis of rotation, and initially sets the start and end rotation goals
     /// </summary>
     private void InitialiseRotations()
     {
-        rotation1 = new Vector3(0, 0, angleOfSwing);
-        rotation2 = new Vector3(0, 0, 360 - angleOfSwing);
+        rotation1 = axisOfRotation * angleOfSwing;
+        rotation2 = axisOfRotation * (360 - angleOfSwing);
         startingRotation = rotation1;
         currentRotationGoal = rotation2;
     }

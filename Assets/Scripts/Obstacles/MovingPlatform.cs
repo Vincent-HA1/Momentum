@@ -14,13 +14,7 @@ public class MovingPlatform : MonoBehaviour
     [SerializeField] private float moveSpeed = 2;
     [Tooltip("How long the platform waits at one end before moving back.")]
     [SerializeField] private float delayTimeBetweenMovement = 2;
-    [Tooltip("The layers of the player")]
-    [SerializeField] private LayerMask playerLayer;
 
-    private MeshCollider meshCollider;
-    private Vector3 movingPlatformSize;
-    private bool playerOnThePlatform = false;
-    private Transform playerTransform;
     private Vector3 currentStartPoint;
     private Vector3 currentGoal;
     private float positionLerp = 0;
@@ -28,18 +22,9 @@ public class MovingPlatform : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        SetPlatformSize();
         InitialisePositions();
     }
 
-    /// <summary>
-    /// Sets the platform size to the size of the mesh collider
-    /// </summary>
-    private void SetPlatformSize()
-    {
-        meshCollider = GetComponent<MeshCollider>();
-        movingPlatformSize = meshCollider.bounds.size;
-    }
 
     /// <summary>
     /// Set up the current start points and goals to be the specified start and end points.
@@ -54,30 +39,9 @@ public class MovingPlatform : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        CheckForPlayer();
-        KeepPlayerOnPlatform();
         MoveToGoal();
     }
 
-    /// <summary>
-    /// Keeps the player on the platform if they are on it by setting the transform parent of the player to this transform.
-    /// When the player gets off, it sets their parent to null again.
-    /// </summary>
-    private void KeepPlayerOnPlatform()
-    {
-        if (playerOnThePlatform)
-        {
-            playerTransform.parent = transform;
-        }
-        else
-        {
-            if (playerTransform)
-            {
-                playerTransform.parent = null;
-                playerTransform = null;
-            }
-        }
-    }
 
     /// <summary>
     /// Moves the platform to its current destination.
@@ -106,25 +70,6 @@ public class MovingPlatform : MonoBehaviour
         {
             //decrement timer
             delayTimer -= Time.deltaTime;
-        }
-    }
-
-    /// <summary>
-    /// Checks if the player is standing on the moving platform
-    /// If so, stores the player's transform
-    /// </summary>
-    private void CheckForPlayer()
-    {
-        var halfBoxSize = movingPlatformSize / 2; //get the halfExtents by dividing by two. 
-        Collider[] colliders = Physics.OverlapBox(meshCollider.bounds.center + new Vector3(0, 0.1f, 0), halfBoxSize, Quaternion.identity, playerLayer, QueryTriggerInteraction.Ignore); //have the box start slightly above the center to check a bit above the platform
-        if (colliders.Length > 0)
-        {
-            playerTransform = colliders[0].transform;
-            playerOnThePlatform = true;
-        }
-        else
-        {
-            playerOnThePlatform = false;
         }
     }
 }

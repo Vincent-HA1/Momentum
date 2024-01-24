@@ -3921,6 +3921,7 @@ MonoBehaviour:
   maxMoveSpeed: 3
   acceleration: 1.5
   angleOfSwing: 45
+  axisOfRotation: {x: 0, y: 0, z: 1}
 --- !u!1 &8062279086177997948
 GameObject:
   m_ObjectHideFlags: 0
@@ -40211,7 +40212,6 @@ GameObject:
   - component: {fileID: 8062279086272269832}
   - component: {fileID: 8062279086272269833}
   - component: {fileID: 8062279086272269838}
-  - component: {fileID: 8062279086272269829}
   m_Layer: 0
   m_Name: Chain
   m_TagString: Untagged
@@ -42357,18 +42357,3 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
---- !u!114 &8062279086272269829
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8062279086272269836}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aed99efdef67933449e3060c3852d819, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxMoveSpeed: 3
-  acceleration: 1.5
-  angleOfSwing: 45

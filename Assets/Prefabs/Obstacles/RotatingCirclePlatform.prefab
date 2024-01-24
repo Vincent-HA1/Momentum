@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 7202742246145246828}
   - component: {fileID: 7202742246145246829}
   - component: {fileID: 7202742246145246816}
+  - component: {fileID: 2856743351553333954}
   m_Layer: 3
   m_Name: RotatingCirclePlatform
   m_TagString: Untagged
@@ -2177,3 +2178,18 @@ MonoBehaviour:
   axis: {x: 0, y: 1, z: 0}
   rotationSpeed: 200
   makePlayerAChildOfThePlatform: 1
+--- !u!114 &2856743351553333954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7202742246145246831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f34bbbf991fe7844baef56dca9ebe71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 8192
