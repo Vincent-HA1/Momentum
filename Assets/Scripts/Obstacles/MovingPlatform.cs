@@ -15,10 +15,12 @@ public class MovingPlatform : MonoBehaviour
     [Tooltip("How long the platform waits at one end before moving back.")]
     [SerializeField] private float delayTimeBetweenMovement = 2;
 
+
     private Vector3 currentStartPoint;
     private Vector3 currentGoal;
     private float positionLerp = 0;
     private float delayTimer = 0;
+
     // Start is called before the first frame update
     void Start()
     {

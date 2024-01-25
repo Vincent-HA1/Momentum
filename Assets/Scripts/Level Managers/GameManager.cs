@@ -185,7 +185,6 @@ public class GameManager : MonoBehaviour
         if (!inCoroutine)
         {
             StartCoroutine(GoBackToStartOfSection());
-            obstacleManager.ResetAllObstacles();
         }
     }
 
@@ -201,11 +200,13 @@ public class GameManager : MonoBehaviour
         playerInputs.DeactivateInput();//make sure the player cannot do anything
         playerEffectsManager.RunDeathEffect();
         playerController.enabled = false;
+        Player.parent = null;
         yield return new WaitForSeconds(0.5f);
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);
         playerEffectsManager.DeactivateDeathEffect();
         teleportManager.MoveBackToSectionStart(allPickupsCollected); //pass in all pickups collected to teleport manager
+        obstacleManager.ResetAllObstacles(); // resets all obstacles
         screenFadeAnimator.SetTrigger("FadeIn");
         yield return new WaitForSeconds(0.3f);
         playerController.enabled = true;
@@ -220,6 +221,7 @@ public class GameManager : MonoBehaviour
     IEnumerator GoToStageSelect()
     {
         playerInputs.DeactivateInput(); //make sure the player cannot do anything
+        Player.parent = null;
         yield return new WaitForSeconds(3);
         screenFadeAnimator.SetTrigger("FadeOut");
         yield return new WaitForSeconds(0.5f);

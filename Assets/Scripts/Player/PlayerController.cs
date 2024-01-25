@@ -29,6 +29,7 @@ public class PlayerController : MonoBehaviour
 
     //All Player References
     private CharacterController characterController;
+    private CapsuleCollider capsuleCollider;
     private PlayerInputs playerInput; //gets the inputs from the player 
     private MomentumController momentumController;
     private PoleSwinging poleSwingController;
@@ -57,14 +58,28 @@ public class PlayerController : MonoBehaviour
 
     /// <summary>
     /// Reset all movement variables when disabled and reenabled (as to not preserve any of the movement)
+    /// Also renable capsule collider
     /// </summary>
     private void OnEnable()
     {
+        //enable collider if not null
+        if (capsuleCollider)
+        {
+            capsuleCollider.enabled = true;
+        }
         verticalVelocity = 0;
         jumpBuffer = 0;
         timeSinceBeingOnLedge = 0;
         movementDirection = Vector2.zero;
         ApplyForceToPlayer(Vector3.zero);
+    }
+
+    /// <summary>
+    /// Disable the player's collider so they cannot collide with things
+    /// </summary>
+    private void OnDisable()
+    {
+        capsuleCollider.enabled = false;
     }
     // Start is called before the first frame update
     void Start()
@@ -77,19 +92,35 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void InitialisePlayer()
     {
+        GetReferences();
+        SetUpEvents();
+    }
+
+    /// <summary>
+    /// Gets all references needed from this object
+    /// </summary>
+    private void GetReferences()
+    {
+        //Get All References
         characterController = GetComponent<CharacterController>();
+        capsuleCollider = GetComponent<CapsuleCollider>();
         playerInput = GetComponent<PlayerInputs>();
         momentumController = GetComponent<MomentumController>();
         poleSwingController = GetComponent<PoleSwinging>();
         playerObjectInteractions = GetComponent<PlayerObjectInteractions>();
         layerChecks = GetComponent<LayerChecks>();
-        //Events
+    }
+
+    /// <summary>
+    /// Sets up all events
+    /// </summary>
+    private void SetUpEvents()
+    {
         momentumController.OnMomentumReleased += AddMomentumToPlayer;
         poleSwingController.OnJumpOffPole += JumpOffPole;
         //object interaction events
         playerObjectInteractions.SpeedBoost += ApplySpeedUpForce;
         playerObjectInteractions.OnBouncePad += BounceUp;
-
     }
 
     // Update is called once per frame

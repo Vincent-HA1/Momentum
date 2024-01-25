@@ -9,7 +9,7 @@ public class KeepPlayerOnPlatform : MonoBehaviour
     [SerializeField] private LayerMask playerLayer;
 
     private Transform playerTransform;
-    private bool playerOnThePlatform;
+    public bool playerOnThePlatform { get; private set; }
     private MeshRenderer meshRenderer;
     private Vector3 platformSize;
     // Start is called before the first frame update
