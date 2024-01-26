@@ -43,22 +43,6 @@ public class Stage : MonoBehaviour
         stageButton = GetComponent<Button>();
         stageName = scene.name;
     }
-
-    /*
-    /// <summary>
-    /// Return the parent stage of this stage.
-    /// The parent stage is the stage that needs to be cleared before this stage is unlocked (meaning this stage is a substage (optional)). 
-    /// </summary>
-    /// <returns>The name of the parent stage. Empty if there is no parent</returns>
-    public string GetParentStage()
-    {
-        if (parentStage != null)
-        {
-            return parentStage.stageName;
-        }
-        return "";
-    }
-    */
     
     /// <summary>
     /// Allow stage to be entered by the player (as well as be navigated to on the stage select menu)

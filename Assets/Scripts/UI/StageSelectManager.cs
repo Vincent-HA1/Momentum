@@ -95,12 +95,6 @@ public class StageSelectManager : MonoBehaviour
                 stage.ClearStage();
                 clearedStageBefore = true;
             }
-            /*
-            else if (loadedSaveFile.clearedStages.Contains(stage.GetParentStage()))
-            {
-                stage.EnableStage(); //enable the stage if the parent stage has been cleared (as this stage is optional)
-            }
-            */
             else
             {
                 //If the stage before was a cleared stage, we enable this stage as well as it is a new stage for the player to enter
