@@ -6,9 +6,6 @@ using UnityEngine.UI;
 
 public class Stage : MonoBehaviour
 {
-    [Header("References")]
-    [Tooltip("Only assigned if this stage is a substage")]
-    [SerializeField] private Stage parentStage;
     [Header("Attributes")]
     [Tooltip("The color the stage icon should go when it has been cleared")]
     [SerializeField] private Color clearedColor;
@@ -47,6 +44,7 @@ public class Stage : MonoBehaviour
         stageName = scene.name;
     }
 
+    /*
     /// <summary>
     /// Return the parent stage of this stage.
     /// The parent stage is the stage that needs to be cleared before this stage is unlocked (meaning this stage is a substage (optional)). 
@@ -60,6 +58,7 @@ public class Stage : MonoBehaviour
         }
         return "";
     }
+    */
     
     /// <summary>
     /// Allow stage to be entered by the player (as well as be navigated to on the stage select menu)

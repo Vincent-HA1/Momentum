@@ -60,7 +60,7 @@ public class StageSelectManager : MonoBehaviour
     {
         eventSystemInputs = eventSystem.GetComponent<InputSystemUIInputModule>();
         LoadSaveFile();
-        SetStages();
+        SetClearedStages();
         SetCurrentStage();
         SetPlayerPositions();
     }
@@ -83,7 +83,7 @@ public class StageSelectManager : MonoBehaviour
     /// <summary>
     /// Goes through each stage in this gameobject's children and sets them to be cleared or not cleared based on if they have been cleared in the save file
     /// </summary>
-    private void SetStages()
+    private void SetClearedStages()
     {
         //Set clear status for all stages
         bool clearedStageBefore = false;
@@ -95,10 +95,12 @@ public class StageSelectManager : MonoBehaviour
                 stage.ClearStage();
                 clearedStageBefore = true;
             }
+            /*
             else if (loadedSaveFile.clearedStages.Contains(stage.GetParentStage()))
             {
                 stage.EnableStage(); //enable the stage if the parent stage has been cleared (as this stage is optional)
             }
+            */
             else
             {
                 //If the stage before was a cleared stage, we enable this stage as well as it is a new stage for the player to enter

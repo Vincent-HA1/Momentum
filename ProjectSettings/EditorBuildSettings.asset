@@ -12,12 +12,33 @@ EditorBuildSettings:
     path: Assets/Scenes/StageSelect.unity
     guid: 95f8aaf28982f624b804f118aae13359
   - enabled: 1
-    path: Assets/Scenes/TestStage.unity
-    guid: 4009badc900786343afe95b7556f5e9f
+    path: Assets/Scenes/Stages/1-1.unity
+    guid: 510f71a78aa06a643898747e9a08ae23
   - enabled: 1
-    path: Assets/Scenes/Main.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Stages/1-2.unity
+    guid: 25253aa398428b344a381e28d9796586
   - enabled: 1
-    path: Assets/Scenes/MechanicsTestScene.unity
-    guid: 8a20e1535f2cffb4aa1f1d5520e404e7
+    path: Assets/Scenes/Stages/1-3.unity
+    guid: 70bc8359d4033fc4988238784f26bc1e
+  - enabled: 1
+    path: Assets/Scenes/Stages/2-1.unity
+    guid: fd9eedf705a7bbd419dbd67e82562f7d
+  - enabled: 1
+    path: Assets/Scenes/Stages/2-2.unity
+    guid: f1eda99bc2519ec46b086fc83deba786
+  - enabled: 1
+    path: Assets/Scenes/Stages/2-3.unity
+    guid: 0b31c73744a6b4e458040074d911363a
+  - enabled: 1
+    path: Assets/Scenes/Stages/3-1.unity
+    guid: eca17b7f981559944b5bf4c2d15e1ac4
+  - enabled: 1
+    path: Assets/Scenes/Stages/3-2.unity
+    guid: 578620e64d5fbd846b4b3e7d5d18616e
+  - enabled: 1
+    path: Assets/Scenes/Stages/3-3.unity
+    guid: 1db0786ccc23e0b4b8555a2ef9136ccf
+  - enabled: 1
+    path: Assets/Scenes/Stages/3-4.unity
+    guid: f6d9850de938a8f4892078dee2479eaf
   m_configObjects: {}
