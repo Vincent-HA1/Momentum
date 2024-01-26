@@ -8,6 +8,7 @@ public class PlayerSave
     public string lastStageEntered;
     public string nextStage;
     public DateTime playTime;
+    public bool shownEndGameMessage;
 
     public PlayerSave(List<string> newClearedStages, DateTime newPlayTime)
     {

@@ -12,6 +12,7 @@ using System;
 public class StageSelectManager : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private TMPro.TextMeshProUGUI endGameMessage;
     [SerializeField] private UIInputs uiInputs;
     [SerializeField] private PlayerInput playerInput;
     [SerializeField] private Transform Player;
@@ -88,6 +89,7 @@ public class StageSelectManager : MonoBehaviour
         //Set clear status for all stages
         bool clearedStageBefore = false;
         allStages = GetComponentsInChildren<Stage>().ToList();
+        CheckForAllStagesCleared();
         foreach (Stage stage in allStages)
         {
             if (loadedSaveFile.clearedStages.Contains(stage.stageName))
@@ -111,6 +113,39 @@ public class StageSelectManager : MonoBehaviour
             loadedSaveFile.nextStage = allStages[0].stageName;
         }
         SaveManager.SaveGame(loadedSaveFile); //save the file (to update the new next stage)
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    private void CheckForAllStagesCleared()
+    {
+        int clearedStagesCount = loadedSaveFile.clearedStages.Count;
+        if (clearedStagesCount == allStages.Count && !loadedSaveFile.shownEndGameMessage)
+        {
+            //all stages have been completed
+            //show end game message
+            StartCoroutine(ShowEndScreen());
+            loadedSaveFile.shownEndGameMessage = true;
+        }
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator ShowEndScreen()
+    {
+        yield return new WaitForSeconds(0.5f);//not meant to be here
+        //prevent all input
+        uiInputs.DeactivateInput();
+        endGameMessage.gameObject.SetActive(true);
+        yield return new WaitForSeconds(3);
+        endGameMessage.gameObject.SetActive(false);
+        sceneFadeAnimator.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(0.5f);
+        SceneManager.LoadScene("TitleScreen");
+        
     }
 
     /// <summary>

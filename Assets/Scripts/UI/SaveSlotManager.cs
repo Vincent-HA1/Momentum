@@ -11,21 +11,13 @@ using System;
 public class SaveSlotManager : MonoBehaviour
 {
     [Header("Save Slot References")]
-    [SerializeField] private TMPro.TextMeshProUGUI file1Playtime;
-    [SerializeField] private TMPro.TextMeshProUGUI file1Stage;
-    [SerializeField] private Button file1Button;
-    [SerializeField] private Button file1DeleteButton;
-    [SerializeField] private TMPro.TextMeshProUGUI file2Playtime;
-    [SerializeField] private TMPro.TextMeshProUGUI file2Stage;
-    [SerializeField] private Button file2Button;
-    [SerializeField] private Button file2DeleteButton;
-    [SerializeField] private TMPro.TextMeshProUGUI file3Playtime;
-    [SerializeField] private TMPro.TextMeshProUGUI file3Stage;
-    [SerializeField] private Button file3Button;
-    [SerializeField] private Button file3DeleteButton;
+    [SerializeField] private SaveSlot saveSlot1;
+    [SerializeField] private SaveSlot saveSlot2;
+    [SerializeField] private SaveSlot saveSlot3;
 
-    //[Tooltip("The first save file the UI should hover over to begin with (should just be the leftmost save slot)")]
-    //[SerializeField] private Button file1Button;
+
+    [Tooltip("The first save file the UI should hover over to begin with (should just be the leftmost save slot)")]
+    [SerializeField] private Button file1Button;
 
     [Header("Other references")]
     [SerializeField] private Animator sceneFadeAnimator;
@@ -87,57 +79,31 @@ public class SaveSlotManager : MonoBehaviour
         //Fill out file 1 save slot info
         if (file1Save != null)
         {
-            file1Playtime.text = file1Save.playTime.ToShortTimeString();
-            file1Stage.text = file1Save.nextStage;
-            file1DeleteButton.interactable = true;
+            saveSlot1.SetSaveSlot(file1Save.playTime.ToShortTimeString(), file1Save.nextStage, false, file1Save.shownEndGameMessage);
         }
         else
         {
-            file1Playtime.text = new DateTime().ToShortTimeString();
-            file1Stage.text = "----";
-            file1DeleteButton.interactable = false;
-            SetDownNavigationToDoNothing(file1Button);
+            saveSlot1.SetSaveSlot(new DateTime().ToShortTimeString(), "----", true);
         }
         //Fill out file 2 save slot info
         if (file2Save != null)
         {
-            file2Playtime.text = file2Save.playTime.ToShortTimeString();
-            file2Stage.text = file2Save.nextStage;
-            file2DeleteButton.interactable = true;
+            saveSlot2.SetSaveSlot(file2Save.playTime.ToShortTimeString(), file2Save.nextStage, false, file2Save.shownEndGameMessage);
+
         }
         else
         {
-            file2Playtime.text = new DateTime().ToShortTimeString();
-            file2Stage.text = "----";
-            file2DeleteButton.interactable = false;
-            SetDownNavigationToDoNothing(file2Button);
+            saveSlot2.SetSaveSlot(new DateTime().ToShortTimeString(), "----", true);
         }
         //Fill out file 3 save slot info
         if (file3Save != null)
         {
-            file3Playtime.text = file3Save.playTime.ToShortTimeString();
-            file3Stage.text = file3Save.nextStage;
-            file3DeleteButton.interactable = true;
+            saveSlot3.SetSaveSlot(file3Save.playTime.ToShortTimeString(), file3Save.nextStage, false, file3Save.shownEndGameMessage);
         }
         else
         {
-            file3Playtime.text = new DateTime().ToShortTimeString();
-            file3Stage.text = "----";
-            file3DeleteButton.interactable = false;
-            SetDownNavigationToDoNothing(file3Button);
+            saveSlot3.SetSaveSlot(new DateTime().ToShortTimeString(), "----", true);
         }
-    }
-
-    /// <summary>
-    /// Makes the down navigation of this button go to itself (meaning the down direction doesn't do anything).
-    /// This is needed to make sure when an element is set to uninteractable, the navigation to it is removed
-    /// </summary>
-    /// <param name="button">The button which navigation's being set</param>
-    private void SetDownNavigationToDoNothing(Button button)
-    {
-        Navigation nav = button.navigation;
-        nav.selectOnDown = button;
-        button.navigation = nav;
     }
 
     private void Update()
