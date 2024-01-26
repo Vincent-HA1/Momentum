@@ -7,6 +7,7 @@ public class TitleScreen : MonoBehaviour
     [SerializeField] private UIInputs uiInputs;
     [SerializeField] private GameObject TitleMenu;
     [SerializeField] private GameObject SaveSlots;
+    [SerializeField] private SaveSlotManager saveSlotManager;
 
     private bool inTitleScreen = false;
     // Start is called before the first frame update
@@ -19,17 +20,21 @@ public class TitleScreen : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //If L is pressed (prompted in the title screen), show save files
-        if (uiInputs.confirmPressed && inTitleScreen)
+        if (!saveSlotManager.promptOpen)
         {
-            //open menu
-            OpenSaveMenu();
+            //If L is pressed (prompted in the title screen), show save files
+            if (uiInputs.confirmPressed && inTitleScreen)
+            {
+                //open menu
+                OpenSaveMenu();
+            }
+            //When back button pressed, go back to title screen
+            if (uiInputs.returnPressed)
+            {
+                ReturnToTitleScreen();
+            }
         }
-        //When back button pressed, go back to title screen
-        if (uiInputs.returnPressed)
-        {
-            ReturnToTitleScreen();
-        }
+
     }
 
 

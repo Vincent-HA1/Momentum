@@ -106,6 +106,10 @@ public class StageSelectManager : MonoBehaviour
                 }
             }
         }
+        if (loadedSaveFile.nextStage == null)
+        {
+            loadedSaveFile.nextStage = allStages[0].stageName;
+        }
         SaveManager.SaveGame(loadedSaveFile); //save the file (to update the new next stage)
     }
 
