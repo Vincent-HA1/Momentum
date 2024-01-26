@@ -102,9 +102,11 @@ public class StageSelectManager : MonoBehaviour
                 {
                     clearedStageBefore = false; //set to false now because only 1 stage should be unlocked at a time
                     stage.EnableStage();
+                    loadedSaveFile.nextStage = stage.stageName; //set the next stage to be the stage that was just unlocked
                 }
             }
         }
+        SaveManager.SaveGame(loadedSaveFile); //save the file (to update the new next stage)
     }
 
     /// <summary>

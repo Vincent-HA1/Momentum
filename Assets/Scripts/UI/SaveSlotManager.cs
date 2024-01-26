@@ -74,7 +74,7 @@ public class SaveSlotManager : MonoBehaviour
             file1Playtime.text = file1Save.playTime.ToShortTimeString();
             if (file1Save.clearedStages.Count > 0)
             {
-                file1Stage.text = file1Save.clearedStages[file1Save.clearedStages.Count - 1];
+                file1Stage.text = file1Save.nextStage;//clearedStages[file1Save.clearedStages.Count - 1];
             }
             else
             {
@@ -87,7 +87,7 @@ public class SaveSlotManager : MonoBehaviour
             file2Playtime.text = file2Save.playTime.ToShortTimeString();
             if (file2Save.clearedStages.Count > 0)
             {
-                file2Stage.text = file2Save.clearedStages[file2Save.clearedStages.Count - 1];
+                file2Stage.text = file2Save.nextStage;//clearedStages[file2Save.clearedStages.Count - 1];
             }
             else
             {
@@ -100,7 +100,7 @@ public class SaveSlotManager : MonoBehaviour
             file3Playtime.text = file3Save.playTime.ToShortTimeString();
             if (file3Save.clearedStages.Count > 0)
             {
-                file3Stage.text = file3Save.clearedStages[file3Save.clearedStages.Count - 1];
+                file3Stage.text = file3Save.nextStage;//clearedStages[file3Save.clearedStages.Count - 1];
             }
             else
             {

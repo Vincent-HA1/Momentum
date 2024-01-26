@@ -6,6 +6,7 @@ public class PlayerSave
 {
     public List<string> clearedStages;
     public string lastStageEntered;
+    public string nextStage;
     public DateTime playTime;
 
     public PlayerSave(List<string> newClearedStages, DateTime newPlayTime)
