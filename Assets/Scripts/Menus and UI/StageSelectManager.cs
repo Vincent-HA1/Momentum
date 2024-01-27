@@ -210,7 +210,7 @@ public class StageSelectManager : MonoBehaviour
     /// </summary>
     void PressStage()
     {
-        if (uiInputs.confirmPressed)
+        if (uiInputs.confirmPressed && !inTransition)
         {
             LoadStage();
         }
@@ -291,12 +291,14 @@ public class StageSelectManager : MonoBehaviour
         sceneFadeAnimator.SetTrigger("FadeOut");
         eventSystem.enabled = false; //don't allow player to select and move to new icons 
         inTransition = true;
+        uiInputs.DeactivateInput(); //don't allow input
         yield return new WaitForSeconds(0.5f);
         currentWorld = currentStage.world;
         SwitchWorld?.Invoke(currentWorld);
         sceneFadeAnimator.SetTrigger("FadeIn");
         eventSystem.enabled = true;
         inTransition = false;
+        uiInputs.EnableInput();///allow input
     }
 
 }

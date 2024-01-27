@@ -181,8 +181,8 @@
                 {
                     "name": "WASD",
                     "id": "0e1feff3-6dad-4474-a1b6-776204329224",
-                    "path": "2DVector",
-                    "interactions": "Press",
+                    "path": "CustomVector2",
+                    "interactions": "",
                     "processors": "",
                     "groups": "",
                     "action": "Move",
@@ -190,7 +190,7 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "up",
+                    "name": "Up",
                     "id": "281df0b8-5631-40d2-abba-e5c9a0ee6ce7",
                     "path": "<Keyboard>/w",
                     "interactions": "",
@@ -201,7 +201,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "down",
+                    "name": "Down",
                     "id": "83e4ab18-682c-41a3-8e64-8a409876223c",
                     "path": "<Keyboard>/s",
                     "interactions": "",
@@ -212,7 +212,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "left",
+                    "name": "Left",
                     "id": "405b0ed6-a904-45f3-95e5-b70bb1dce656",
                     "path": "<Keyboard>/a",
                     "interactions": "",
@@ -223,7 +223,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "right",
+                    "name": "Right",
                     "id": "5e18c39b-1f50-4df1-8764-067424fa4beb",
                     "path": "<Keyboard>/d",
                     "interactions": "",

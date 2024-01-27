@@ -6161,6 +6161,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   endGameMessage: {fileID: 724609276}
   uiInputs: {fileID: 1988983769}
+  pauseInputs: {fileID: 1988983770}
   playerInput: {fileID: 1988983767}
   Player: {fileID: 8884130178046043021}
   sceneFadeAnimator: {fileID: 2032692650}

@@ -27,11 +27,12 @@ public class CameraController : MonoBehaviour
     }
 
     /// <summary>
-    /// Sets the initial rotation to be the rotation of the camera to begin with
+    /// Sets the initial rotation to be the rotation of the camera to begin with, and set the start position of the camera to be where the player is
     /// </summary>
     private void InitialiseCamera()
     {
         initialRotation = transform.rotation;
+        startCameraPosition = Player.position + offset;
     }
 
     // Update is called once per frame
