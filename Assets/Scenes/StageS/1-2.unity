@@ -34886,9 +34886,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You can now store momentum. Hold K to start charging. When released after
-    being charged, you will be propelled in the opposite direction to your current
-    movement (shown by the arrow). Use this in the air to move further than usual. '
+  m_text: "You can now store momentum. Hold K to start charging. \n\nWhen released
+    after being charged, you will be propelled in the opposite direction to your
+    current movement (shown by the arrow). \n\nUse this in the air to move further
+    than usual. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: e73a58f6e2794ae7b1b7e50b7fb811b0, type: 2}
