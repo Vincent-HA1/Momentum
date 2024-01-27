@@ -10,14 +10,18 @@ public class PauseManager : MonoBehaviour
     [Header("References")]
     [SerializeField] private PauseInputs pauseInputs;
     [SerializeField] private GameObject PauseMenu;
+    [SerializeField] private GameObject ControlsPanel; 
     [SerializeField] private Animator sceneFadeAnimator;
     [SerializeField] private Button ContinueButton;
     [SerializeField] private Button QuitButton;
+    [SerializeField] private Button ControlsButton;
     [SerializeField] private EventSystem eventSystem;
 
     [Header("Attributes")]
     [SerializeField] private string sceneToQuitTo;
     public static bool isPaused = false;
+
+    private bool inControlsPanel = false;
 
     // Start is called before the first frame update
     void Start()
@@ -26,13 +30,14 @@ public class PauseManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Turns the pause menu off initially and adds event listeners to the on click events of the continue and quit buttons.
+    /// Turns the pause menu off initially and adds event listeners to the on click events of the continue, quit, and controls buttons.
     /// </summary>
     void SetUpPauseMenu()
     {
         PauseMenu.SetActive(false);
         ContinueButton.onClick.AddListener(UnPause);
         QuitButton.onClick.AddListener(ReturnToPreviousScene);
+        ControlsButton.onClick.AddListener(OpenControlsPanel);
     }
 
     // Update is called once per frame
@@ -43,8 +48,9 @@ public class PauseManager : MonoBehaviour
 
     /// <summary>
     /// Checks the pause inputs and pauses and unpauses accordingly.
-    /// The pause button can also unpause if the game is already paused
-    /// Otherwise, the unpause/return button also unpauses the game
+    /// The pause button can unpause if the game is already paused
+    /// If in the controls panel, return button closes the panel 
+    /// Otherwise, the unpause/return button will unpauses the game from the pause menu
     /// </summary>
     private void CheckForPauseInputs()
     {
@@ -60,11 +66,19 @@ public class PauseManager : MonoBehaviour
                 Pause();
             }
         }
-        //Unpause button unpauses the game
-        else if (pauseInputs.unPausePressed && isPaused)
+        else if (inControlsPanel)
+        {
+            if (pauseInputs.returnPressed)
+            {
+                BackToPauseMenu();
+            }
+        }
+        //Return button unpauses the game
+        else if (pauseInputs.returnPressed && isPaused)
         {
             UnPause();
         }
+
     }
 
     /// <summary>
@@ -75,6 +89,7 @@ public class PauseManager : MonoBehaviour
     {
         Time.timeScale = 0;
         PauseMenu.SetActive(true);
+        ControlsPanel.SetActive(false);
         EventSystem.current.SetSelectedGameObject(null);
         EventSystem.current.SetSelectedGameObject(ContinueButton.gameObject);
         isPaused = true;
@@ -86,9 +101,33 @@ public class PauseManager : MonoBehaviour
     private void UnPause()
     {
         PauseMenu.SetActive(false);
+        ControlsPanel.SetActive(false);
         isPaused = false;
+        inControlsPanel = false;
         Time.timeScale = 1;
     }
+
+    /// <summary>
+    /// Deactivates the pause menu and shows the control panel
+    /// </summary>
+    private void OpenControlsPanel()
+    {
+        print("open contros");
+        ControlsPanel.SetActive(true);
+        PauseMenu.SetActive(false);
+        inControlsPanel = true;
+    }
+
+    /// <summary>
+    /// Closes the control panel, sets the bool to false, and reopens the pause menu
+    /// </summary>
+    private void BackToPauseMenu()
+    {
+        ControlsPanel.SetActive(false);
+        PauseMenu.SetActive(true);
+        inControlsPanel = false;
+    }
+
 
     /// <summary>
     /// Run when the quit button is clicked. Returns to the previous scene. The scene returned to is typed in manually using sceneToQuitTo

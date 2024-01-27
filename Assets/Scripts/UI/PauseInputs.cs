@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class PauseInputs : MonoBehaviour
 {
     public bool pausePressed { get; private set; }
-    public bool unPausePressed { get; private set; }
+    public bool returnPressed { get; private set; }
 
     private PlayerInput inputHandler;
     void Start()
@@ -68,13 +68,13 @@ public class PauseInputs : MonoBehaviour
     /// <param name="context"></param>
     public void OnUnPause(InputAction.CallbackContext context)
     {
-        unPausePressed = context.ReadValueAsButton();
+        returnPressed = context.ReadValueAsButton();
     }
 
     private void LateUpdate()
     {
         //Turn off the relevant input bools at the end of each frame so they don't stay true
         pausePressed = false;
-        unPausePressed = false;
+        returnPressed = false;
     }
 }
