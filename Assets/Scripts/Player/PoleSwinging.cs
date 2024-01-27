@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using System;
 
@@ -9,7 +8,6 @@ public class PoleSwinging : MonoBehaviour
     /// Invoked when the player jumps off the pole. Passes in the direction of the jump (as it is different for a vertical/horizontal pole)
     /// </summary>
     public Action<Vector3> OnJumpOffPole;
-    private bool jumpedOffPole = false;
     public bool isOnPole { get; private set; } =  false;
 
     [Header("Attributes")]
@@ -34,7 +32,7 @@ public class PoleSwinging : MonoBehaviour
     private Transform currentPole;
     private float playerDir;
     private Vector3 poleJumpDir = new Vector3(0.3f, 2.5f, 0.3f);
-
+    private bool jumpedOffPole = false;
     private Vector3 poleDirectionOfRotation;
 
     //References for components on the player 

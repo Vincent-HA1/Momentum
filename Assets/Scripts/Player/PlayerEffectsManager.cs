@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerEffectsManager : MonoBehaviour
@@ -9,7 +7,6 @@ public class PlayerEffectsManager : MonoBehaviour
     [SerializeField] private GameObject PlayerDeathEffect;
 
     private MeshRenderer meshRenderer;
-    //private PlayerController playerController;
     // Start is called before the first frame update
     void Start()
     {
@@ -22,7 +19,6 @@ public class PlayerEffectsManager : MonoBehaviour
     private void GetReferences()
     {
         meshRenderer = GetComponent<MeshRenderer>();
-        //playerController = GetComponent<PlayerController>();
     }
 
     /// <summary>

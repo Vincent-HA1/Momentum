@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -19,6 +18,10 @@ public class PauseManager : MonoBehaviour
 
     [Header("Attributes")]
     [SerializeField] private string sceneToQuitTo;
+
+    /// <summary>
+    /// Whether the game is paused. If so, nothing should be playing
+    /// </summary>
     public static bool isPaused = false;
 
     private bool inControlsPanel = false;

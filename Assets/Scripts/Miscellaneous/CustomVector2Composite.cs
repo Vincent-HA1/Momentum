@@ -5,7 +5,10 @@ using UnityEngine.InputSystem.Utilities;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.Composites;
 
-//A custom composite class based on the Vector2Composite
+/// <summary>
+/// A custom composite class based on the Vector2Composite. Deals with the player holding two opposite directions at the same time. 
+/// Instead of cancelling the directions out, it uses the most recent direction. E.g. when holding A, if you hold D, the player will go right instead of not moving.
+/// </summary>
 
 // Use InputBindingComposite<TValue> as a base class for a composite that returns
 // values of type TValue.
@@ -76,11 +79,13 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
         if (leftIsPressed && !leftPressedBefore) leftPressedTime = Time.time;
         if (rightIsPressed && !rightPressedBefore) rightPressedTime = Time.time;
 
+        //Set the bools to the pressed values of each key
         upPressedBefore = upIsPressed;
         downPressedBefore = downIsPressed;
         rightPressedBefore = rightIsPressed;
         leftPressedBefore = leftIsPressed;
 
+        //Check if right and left are held. If they are, take the most recent one
         if (rightIsPressed && leftIsPressed)
         {
             if (rightPressedTime < leftPressedTime)
@@ -93,6 +98,7 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
             }
 
         }
+        //Check if up and left are down. If they are, take the most recent one
         if (downIsPressed && upIsPressed)
         {
             if (downPressedTime < upPressedTime)
@@ -105,10 +111,8 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
             }
         }
 
-
+        //Return the final vector based on the pressed bools
         return DpadControl.MakeDpadVector(upIsPressed, downIsPressed, leftIsPressed, rightIsPressed, mode == Vector2Composite.Mode.DigitalNormalized);
-
-        //... do some processing and return value
     }
 
     // This method computes the current actuation of the binding as a whole.

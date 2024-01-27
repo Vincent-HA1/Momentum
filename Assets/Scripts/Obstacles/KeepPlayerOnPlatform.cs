@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class KeepPlayerOnPlatform : MonoBehaviour
@@ -36,6 +34,25 @@ public class KeepPlayerOnPlatform : MonoBehaviour
     }
 
     /// <summary>
+    /// Checks if the player is standing on the platform
+    /// If so, stores the player's transform (to make them a child)
+    /// </summary>
+    private void CheckForPlayer()
+    {
+        var halfBoxSize = platformSize / 2; //get the halfExtents by dividing by two. 
+        Collider[] colliders = Physics.OverlapBox(meshRenderer.bounds.center + new Vector3(0, 0.1f, 0), halfBoxSize, Quaternion.identity, playerLayer, QueryTriggerInteraction.Ignore); //have the box start slightly above the center to check a bit above the platform
+        if (colliders.Length > 0)
+        {
+            playerTransform = colliders[0].transform;
+            playerOnThePlatform = true;
+        }
+        else
+        {
+            playerOnThePlatform = false;
+        }
+    }
+
+    /// <summary>
     /// Keeps the player on the platform if they are on it by setting the transform parent of the player to this transform.
     /// When the player gets off, it sets their parent to null again.
     /// </summary>
@@ -55,23 +72,6 @@ public class KeepPlayerOnPlatform : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Checks if the player is standing on the platform
-    /// If so, stores the player's transform (to make them a child)
-    /// </summary>
-    private void CheckForPlayer()
-    {
-        var halfBoxSize = platformSize / 2; //get the halfExtents by dividing by two. 
-        Collider[] colliders = Physics.OverlapBox(meshRenderer.bounds.center + new Vector3(0, 0.1f, 0), halfBoxSize, Quaternion.identity, playerLayer, QueryTriggerInteraction.Ignore); //have the box start slightly above the center to check a bit above the platform
-        if (colliders.Length > 0)
-        {
-            playerTransform = colliders[0].transform;
-            playerOnThePlatform = true;
-        }
-        else
-        {
-            playerOnThePlatform = false;
-        }
-    }
+
 
 }

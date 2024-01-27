@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -28,7 +27,7 @@ public class ObstacleManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Run Reset function on every obstacle
+    /// Run Reset function on every obstacle, resetting their state
     /// </summary>
     public void ResetAllObstacles()
     {

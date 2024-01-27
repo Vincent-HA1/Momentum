@@ -24,7 +24,9 @@ public class PickupManager : MonoBehaviour
     /// </summary>
     public event Action AllPickupsCollected;
 
-    //When a star is picked up
+    /// <summary>
+    /// Run when a star is picked up 
+    /// </summary>
     public event Action PickedUpStar;
     private void Start()
     {

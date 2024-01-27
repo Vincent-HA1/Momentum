@@ -1,11 +1,18 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.SceneManagement;
 
 public class TimerManager : MonoBehaviour
 {
+    [Header("References")]
+    [SerializeField] private TMPro.TextMeshProUGUI timerDisplay;
+
+    [Header("Attributes")]
+    [Tooltip("The length of the timer in seconds")]
+    [SerializeField] private float timerLength;
+    [Tooltip("Indicates whether this stage requires a timer. If not, set this to false")]
+    [SerializeField] private bool useTimerInStage;
+
     /// <summary>
     /// Shows when the time limit has passed
     /// </summary>
@@ -18,15 +25,6 @@ public class TimerManager : MonoBehaviour
     private bool timerAlmostElapsed = false;
 
     private bool stageCompleted = false;
-
-    [Header("References")]
-    [SerializeField] private TMPro.TextMeshProUGUI timerDisplay;
-
-    [Header("Attributes")]
-    [Tooltip("The length of the timer in seconds")]
-    [SerializeField] private float timerLength;
-    [Tooltip("Indicates whether this stage requires a timer. If not, set this to false")]
-    [SerializeField] private bool useTimerInStage;
 
     private void Awake()
     {

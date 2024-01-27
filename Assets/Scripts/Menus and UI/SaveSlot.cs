@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +11,7 @@ public class SaveSlot : MonoBehaviour
     [SerializeField] private Image completedIcon;
 
     /// <summary>
-    /// Sets the text and icons for the save slot. 
+    /// Sets the text and icons for this save slot. 
     /// </summary>
     /// <param name="playTime">The save file playtime</param>
     /// <param name="nextStage">The next stage that the player has unlocked</param>

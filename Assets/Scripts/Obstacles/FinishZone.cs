@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using System;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -31,7 +29,6 @@ public class FinishZone : MonoBehaviour
     /// <param name="other">The collider this object is colliding with</param>
     private void OnTriggerEnter(Collider other)
     {
-        print(other);
         if(other.tag=="Player")
         {
             EnterFinishZone?.Invoke();

@@ -13,7 +13,11 @@ public class CutscenePlayer : MonoBehaviour
         pd.stopped += ReactivateInput;
     }
 
-    void ReactivateInput(PlayableDirector playableDiretctor)
+    /// <summary>
+    /// Turn input back on for the player
+    /// </summary>
+    /// <param name="playableDirector">The playable director that has stopped</param>
+    void ReactivateInput(PlayableDirector playableDirector)
     {
         playerInputs.EnableInput();
     }

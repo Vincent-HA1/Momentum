@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
@@ -93,6 +91,7 @@ public class TimerPlatform : MonoBehaviour, ImpermanentObstacles
 
 
     /// <summary>
+    /// Inherited from ImpermanentObstacles
     /// The reset function for the timer platform. Renables the platform and resets the timer, as well as sets the bool that signifies the player's presence to false
     /// Also resets the timer circle graphic
     /// </summary>
