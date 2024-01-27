@@ -115,7 +115,6 @@ public class PauseManager : MonoBehaviour
     /// </summary>
     private void OpenControlsPanel()
     {
-        print("open contros");
         ControlsPanel.SetActive(true);
         PauseMenu.SetActive(false);
         inControlsPanel = true;

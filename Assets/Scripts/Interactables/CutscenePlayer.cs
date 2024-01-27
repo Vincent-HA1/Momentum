@@ -7,6 +7,8 @@ public class CutscenePlayer : MonoBehaviour
     [SerializeField] private PlayerInputs playerInputs;
     private PlayableDirector pd;
 
+    private bool cutscenePlayed = false;
+
     private void Start()
     {
         pd = GetComponent<PlayableDirector>();
@@ -24,16 +26,16 @@ public class CutscenePlayer : MonoBehaviour
 
     /// <summary>
     /// Handles collision with player
-    /// When the player collides with the finish zone, invoke the event (to check if the stage should end)
+    /// When the player collides with the cutscene area, play the cutscene (if it hasn't played already)
     /// </summary>
     /// <param name="other">The collider this object is colliding with</param>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (other.tag == "Player" && !cutscenePlayed)
         {
             playerInputs.DeactivateInput();
             pd.Play();
-
+            cutscenePlayed = true; 
         }
     }
 
