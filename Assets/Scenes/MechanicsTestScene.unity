@@ -666,8 +666,8 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8192
-  platformSize: {x: 3, y: 0.9, z: 3.3}
   timerDuration: 2
+  canvas: {fileID: 0}
   redTimerCircle: {fileID: 991579013}
 --- !u!64 &18706249
 MeshCollider:
@@ -11352,6 +11352,7 @@ MonoBehaviour:
   maxMoveSpeed: 3
   acceleration: 1.5
   angleOfSwing: 45
+  axisOfRotation: {x: 0, y: 0, z: 0}
 --- !u!43 &248720784
 Mesh:
   m_ObjectHideFlags: 0
@@ -51739,8 +51740,8 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8192
-  platformSize: {x: 3, y: 0.9, z: 3.3}
   timerDuration: 2
+  canvas: {fileID: 0}
   redTimerCircle: {fileID: 1673442729}
 --- !u!64 &494552157
 MeshCollider:
@@ -120389,6 +120390,7 @@ MonoBehaviour:
   maxMoveSpeed: 3
   acceleration: 1.5
   angleOfSwing: 45
+  axisOfRotation: {x: 0, y: 0, z: 0}
 --- !u!64 &1295724299
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -125045,6 +125047,7 @@ MonoBehaviour:
   maxMoveSpeed: 3
   acceleration: 1.5
   angleOfSwing: 45
+  axisOfRotation: {x: 0, y: 0, z: 0}
 --- !u!43 &1353530772
 Mesh:
   m_ObjectHideFlags: 0
@@ -130454,17 +130457,17 @@ PrefabInstance:
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -16
+      value: 8.7
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 19.1
+      value: 21.56
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: 142
+      value: -16.1
       objectReference: {fileID: 0}
     - target: {fileID: 7171989417446411264, guid: 09076d347ab51ad49bdc02c157bb8b8d,
         type: 3}
@@ -131879,6 +131882,7 @@ MonoBehaviour:
   maxMoveSpeed: 3
   acceleration: 1.5
   angleOfSwing: 45
+  axisOfRotation: {x: 0, y: 0, z: 0}
 --- !u!64 &1623714644
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -138912,8 +138916,8 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8192
-  platformSize: {x: 3, y: 0.9, z: 3.3}
   timerDuration: 2
+  canvas: {fileID: 0}
   redTimerCircle: {fileID: 43178203}
 --- !u!64 &1790740661
 MeshCollider:
@@ -140820,7 +140824,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 859377329b919d840b14a2b51ebf55a9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -142129,6 +142133,7 @@ MonoBehaviour:
   pickupManager: {fileID: 1514225055}
   uiManager: {fileID: 1254719020}
   teleportManager: {fileID: 0}
+  obstacleManager: {fileID: 0}
   fallManager: {fileID: 0}
   timerManager: {fileID: 0}
   finishZone: {fileID: 0}
@@ -143220,7 +143225,7 @@ Mesh:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: pb_Mesh100058
+  m_Name: pb_Mesh20264
   serializedVersion: 10
   m_SubMeshes:
   - serializedVersion: 2
@@ -144176,8 +144181,8 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 8192
-  platformSize: {x: 3, y: 0.9, z: 3.3}
   timerDuration: 2
+  canvas: {fileID: 0}
   redTimerCircle: {fileID: 1676441441}
 --- !u!64 &2144246160
 MeshCollider:
