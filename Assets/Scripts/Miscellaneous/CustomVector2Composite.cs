@@ -138,6 +138,6 @@ public class CustomVector2Composite : InputBindingComposite<Vector2>
         InputSystem.RegisterBindingComposite<CustomVector2Composite>();
     }
 
-    [RuntimeInitializeOnLoadMethod]
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Init() { } // Trigger static constructor.
 }

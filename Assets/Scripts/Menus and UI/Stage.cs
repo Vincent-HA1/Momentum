@@ -15,12 +15,7 @@ public class Stage : MonoBehaviour
     /// <summary>
     /// The name of the stage. It is set to the name of the scene this stage loads
     /// </summary>
-    public string stageName { get; private set; }
-    /// <summary>
-    /// The actual scene that this stage loads. 
-    /// </summary>
-    public Object scene;
-
+    public string stageName;//{ get; private set; }
     /// <summary>
     /// Whether the player can enter this stage (i.e. they have cleared the stages before it).
     /// </summary>
@@ -39,7 +34,7 @@ public class Stage : MonoBehaviour
     private void InitialiseStage()
     {
         stageButton = GetComponent<Button>();
-        stageName = scene.name;
+        //stageName = scene.name;
     }
     
     /// <summary>

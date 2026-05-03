@@ -29,7 +29,7 @@ public class FinishZone : MonoBehaviour
     /// <param name="other">The collider this object is colliding with</param>
     private void OnTriggerEnter(Collider other)
     {
-        if(other.tag=="Player")
+        if(other.CompareTag("Player"))
         {
             EnterFinishZone?.Invoke();
             if (stageCleared)

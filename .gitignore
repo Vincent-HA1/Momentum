@@ -5,7 +5,7 @@
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
-/[Bb]uild/
+/[Bb]uilds/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 
@@ -28,6 +28,7 @@ Thumbs.db
 *.userprefs
 *.pidb
 *.booproj
+.vs/
 
 # Unity3D generated meta files
 *.pidb.meta

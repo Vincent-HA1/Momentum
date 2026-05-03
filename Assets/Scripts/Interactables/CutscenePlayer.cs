@@ -31,7 +31,7 @@ public class CutscenePlayer : MonoBehaviour
     /// <param name="other">The collider this object is colliding with</param>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player" && !cutscenePlayed)
+        if (other.CompareTag("Player") && !cutscenePlayed)
         {
             playerInputs.DeactivateInput();
             pd.Play();

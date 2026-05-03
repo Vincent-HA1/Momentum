@@ -13,7 +13,7 @@ public class FallManager : MonoBehaviour
     /// <param name="other">The collider that is colliding with this object</param>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
             FallOffStage?.Invoke();
         }

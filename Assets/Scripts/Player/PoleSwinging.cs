@@ -10,28 +10,30 @@ public class PoleSwinging : MonoBehaviour
     public Action<Vector3> OnJumpOffPole;
     public bool isOnPole { get; private set; } =  false;
 
-    [Header("Attributes")]
+    [Header("Pole Swinging Attributes")]
     [Tooltip("The layers that count as a pole")]
     [SerializeField] private LayerMask poleLayers;
     [Tooltip("The radius of the pole check.")]
     [SerializeField] private float poleCheckRadius = 0.8f;
     [Tooltip("The force of the jump off the pole. Increase to make the jump larger")]
     [SerializeField] private float poleJumpForce = 15;
+    [SerializeField] private float rotSpeed = 10;
+    [SerializeField] private float verticalSpeedOnPole = 5;
+    [SerializeField] private float rotAcceleration = 20;
+    [SerializeField] private float _maxRotSpeed = 10;
+    [SerializeField] private Vector3 poleJumpDir = new Vector3(0.3f, 2.5f, 0.3f);
+
 
     //These two variables are used to restrict the movement of the player on the respective poles
     private float horizontalPoleHalfWidth;
     private float verticalPoleHalfHeight; 
 
-    private float rotSpeed = 10;
-    private float verticalSpeedOnPole = 5;
-    private float rotAcceleration = 20;
-    private float _maxRotSpeed = 10;
+
     private bool setUpPoleDetails = false;
     private float angleOnPole;
     private Vector3 startingPositionOnPole;
     private Transform currentPole;
     private float playerDir;
-    private Vector3 poleJumpDir = new Vector3(0.3f, 2.5f, 0.3f);
     private bool jumpedOffPole = false;
     private Vector3 poleDirectionOfRotation;
 
@@ -81,7 +83,7 @@ public class PoleSwinging : MonoBehaviour
                 SetUpPoleDetails();
             }
             //Move and rotate based on what type of pole the player is on
-            if(currentPole.tag=="Vertical Pole")
+            if(currentPole.CompareTag("Vertical Pole"))
             {
                 MoveAndRotateOnVerticalPole();
             }
@@ -106,7 +108,7 @@ public class PoleSwinging : MonoBehaviour
         currentPole = GetPole(); //get the pole the player has got on
         MeshRenderer poleMesh = currentPole.GetComponent<MeshRenderer>(); //get the mesh
         //Different starting positions based on if the pole is vertical or horizontal.
-        if (currentPole.tag == "Vertical Pole")
+        if (currentPole.CompareTag("Vertical Pole"))
         {
             verticalPoleHalfHeight = poleMesh.bounds.size.y / 2; //set the halfHeight
             startingPositionOnPole = new Vector3(currentPole.position.x - 0.4f, Mathf.Clamp(transform.position.y, currentPole.position.y - verticalPoleHalfHeight + characterController.radius, currentPole.position.y + verticalPoleHalfHeight - characterController.radius), currentPole.position.z - 0.3f);

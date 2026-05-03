@@ -16,7 +16,7 @@ public class PickupCollisions : MonoBehaviour
     /// <param name="other"> The collider that has collided with this one</param>
     private void OnTriggerEnter(Collider other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
             pickup.GetPickedUp();
         }

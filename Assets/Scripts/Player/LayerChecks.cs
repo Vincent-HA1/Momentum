@@ -10,6 +10,8 @@ public class LayerChecks : MonoBehaviour
     [SerializeField] private float groundOffset = -0.5f;
     [Tooltip("The radius of any grounded layer check.")]
     [SerializeField] private float groundCheckRadius = 0.1f;
+    [Tooltip("Length of time a wall slide direction is valid for (i.e. how long is the direction of the wall saved for wall jumping)")]
+    [SerializeField] private float wallSlideBufferDuration = 0.3f;
     [Tooltip("The layers that count as ground")]
     [SerializeField] private LayerMask groundLayers;
     [Tooltip("The layers that count as walls")]
@@ -35,7 +37,6 @@ public class LayerChecks : MonoBehaviour
     CharacterController characterController;
 
     private float wallSlideBuffer = 0;
-    private float wallSlideBufferDuration = 0.3f;
     // Start is called before the first frame update
     void Start()
     {
