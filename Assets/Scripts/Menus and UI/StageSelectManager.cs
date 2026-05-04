@@ -17,6 +17,7 @@ public class StageSelectManager : MonoBehaviour
     [SerializeField] private Transform Player;
     [SerializeField] private Animator sceneFadeAnimator;
     [SerializeField] private EventSystem eventSystem;
+    [SerializeField] private InputActionAsset playerInputAsset;
 
     [Header("Attributes")]
     [SerializeField] private float playerMoveSpeed = 5;
@@ -187,7 +188,8 @@ public class StageSelectManager : MonoBehaviour
             //This allows UI control to go back to this script again
             if (eventSystemInputs.enabled)
             {
-                eventSystemInputs.enabled = false;
+                //eventSystemInputs.DeactivateModule();
+                //eventSystemInputs.enabled = false;
                 eventSystem.SetSelectedGameObject(currentStage.gameObject); //highlight the current stage again
             }
             MovePlayerToStage();
@@ -199,8 +201,12 @@ public class StageSelectManager : MonoBehaviour
             //This is disabled normally because this script manually simulates UI control (and so having it enabled will interfere)
             if (!eventSystemInputs.enabled)
             {
-                eventSystemInputs.enabled = true;
+                //eventSystemInputs.enabled = true;
+                //eventSystemInputs.ActivateModule();
+                //Set the action asset again, because it disappears when the component is deactivated
+                //eventSystemInputs.actionsAsset = playerInputAsset;
             }
+            //eventSystemInputs.ActivateModule();
         }
 
     }

@@ -11,7 +11,8 @@
                     "id": "8e4d5c7a-fd5f-4ace-8b3b-7313f526e3aa",
                     "expectedControlType": "Vector2",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "",
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Jump/Confirm",
@@ -19,7 +20,8 @@
                     "id": "2497b8df-4258-4724-b4f1-1cfc597adf5c",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "Press"
+                    "interactions": "Press",
+                    "initialStateCheck": false
                 },
                 {
                     "name": "StoreMomentum/Return",
@@ -27,15 +29,17 @@
                     "id": "4bdc64bd-5b28-45ff-b1a6-fd60c0e65710",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "",
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Pause",
                     "type": "Button",
                     "id": "6cebdf50-6e42-4fd9-9aae-34feed59e5a7",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Press"
+                    "interactions": "Press",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -126,6 +130,17 @@
                     "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "490c0372-7948-45d0-b20a-037217461e8c",
+                    "path": "<Keyboard>/p",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -139,7 +154,8 @@
                     "id": "9cafa2da-438b-466e-97cc-94a254345464",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "Press"
+                    "interactions": "Press",
+                    "initialStateCheck": false
                 },
                 {
                     "name": "Move",
@@ -147,7 +163,8 @@
                     "id": "45ab1ad5-803c-49bf-b5d2-818ccd1aa1a3",
                     "expectedControlType": "Vector2",
                     "processors": "",
-                    "interactions": ""
+                    "interactions": "",
+                    "initialStateCheck": true
                 },
                 {
                     "name": "Return",
@@ -155,7 +172,8 @@
                     "id": "7e6c7517-77b2-4cfd-bfe9-779f5e8fc835",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "Press"
+                    "interactions": "Press",
+                    "initialStateCheck": false
                 },
                 {
                     "name": "Pause",
@@ -163,7 +181,8 @@
                     "id": "7776b0f8-031e-4282-8a05-ed0453c7f2ee",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "Press"
+                    "interactions": "Press",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
