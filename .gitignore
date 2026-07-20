@@ -5,10 +5,14 @@
 /[Ll]ibrary/
 /[Tt]emp/
 /[Oo]bj/
+/[Kk]eys/
 /[Bb]uilds/
 /[Rr]ecordings/
+/[Ss]creenshots/
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
+
+.vsconfig
 
 # OS X only:
 .DS_Store
